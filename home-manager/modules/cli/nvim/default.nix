@@ -59,7 +59,6 @@
 
         # Editing enhancements
         conform-nvim
-        gitsigns-nvim
         indent-blankline-nvim
         mini-clue
         mini-pairs

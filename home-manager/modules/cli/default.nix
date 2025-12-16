@@ -9,6 +9,7 @@
     ./fastfetch.nix
     ./fish.nix
     ./git.nix
+    ./helix.nix
     ./mime.nix
     ./mpd.nix
     ./nh.nix

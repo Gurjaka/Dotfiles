@@ -12,7 +12,6 @@
     ./modules/${drivers}.nix
     ./modules/boot.nix
     ./modules/console.nix
-    ./modules/dwl
     ./modules/networking.nix
     ./modules/users.nix
     ./modules/xserver.nix

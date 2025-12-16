@@ -39,6 +39,7 @@
         let g:nord_bold = v:false
       '';
     };
+    helix = "nord";
   };
 
   everforest = {
@@ -76,6 +77,7 @@
         let g:everforest_italic = v:false
       '';
     };
+    helix = "everforest_dark";
   };
 
   kanagawa = {
@@ -112,6 +114,7 @@
       settings = ''
       '';
     };
+    helix = "kanagawa";
   };
 
   gruvbox = {
@@ -152,5 +155,6 @@
         let g:gruvbox_invert_selection = 0
       '';
     };
+    helix = "gruvbox";
   };
 }
