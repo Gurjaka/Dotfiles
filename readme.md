@@ -15,7 +15,7 @@
 ---
 
 <p align="center">
-<a href="https://gurjaka.github.io/Dotfiles/" target="_blank">📚 View Documentation</a>
+<a href="https://gurjaka.codeberg.page/Dotfiles/" target="_blank">📚 View Documentation</a>
 </p>
 
 ---
