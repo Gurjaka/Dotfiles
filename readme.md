@@ -4,12 +4,6 @@
 
 # <samp>Gurjaka's Dotfiles</samp>
 
-![GitHub Repo stars](https://img.shields.io/github/stars/Gurjaka/Dotfiles?style=for-the-badge&labelColor=2e3440&color=5e81ac)
-![GitHub last commit](https://img.shields.io/github/last-commit/Gurjaka/Dotfiles?style=for-the-badge&labelColor=2f383e&color=a7c080)
-![GitHub repo size](https://img.shields.io/github/repo-size/Gurjaka/Dotfiles?style=for-the-badge&labelColor=2f383e&color=e4a68c)
-
----
-
 ### <samp>Welcome to my NixOS Dotfiles repository! Here, you'll find my personal configuration files for NixOS, tailored to create an efficient and productive development environment.</samp>
 
 ---
@@ -27,9 +21,10 @@
 ## <samp>🔧 Installation</samp>
 
 ### ❄️  <samp>NixOS</samp>
+
 `I` Clone the repository in home directory: 
 ```bash
-git clone https://github.com/Gurjaka/Dotfiles.git ~/
+git clone https://codeberg.org/Gurjaka/Dotfiles.git ~/
 ```
 
 `II` Modify flake.nix to set Hostname, Username, and Drivers in `~/Dotfiles/flake.nix`
@@ -49,43 +44,44 @@ nix run home-manager -- switch --flake ~/Dotfiles#USERNAME
 
 ## 📑 <samp>DETAILS</samp>
 
-### <samp>🛠️ System</samp>
-
 <img alt="Qtile floatting" src="docs/assets/qtile_floating.png" width="400px" align="right"/>
 
-- Linux Kernel: [Zen](https://github.com/zen-kernel/zen-kernel)
-- Desktop Environment: [Qtile](http://www.qtile.org)
-- Terminal Emulator: [Foot](https://codeberg.org/dnkl/foot) and [Ghostty](https://ghostty.org/)
-- Shell: [Fish](https://fishshell.com/) and [Zsh](https://www.zsh.org/)
-- Compositor: [Qtile Wayland](https://docs.qtile.org/en/stable/manual/wayland.html)
-- Notifier: [SwayNC](https://github.com/ErikReider/SwayNotificationCenter)
+### <samp>System & Core</samp>
 
-### <samp>Dev</samp>
-<img alt="Qtile floatting2" src="docs/assets/qtile_floating2.png" width="400px" align="right"/>
+- **OS**: [NixOS](https://nixos.org/)
+- **Window Manager**: [Qtile](http://www.qtile.org)
+- **Kernel**: [Zen](https://github.com/zen-kernel/zen-kernel) / [Xanmod](https://xanmod.org/)
+- **Shell**: [Fish](https://fishshell.com/) & [Zsh](https://www.zsh.org/)
+- **Notifier**: [SwayNC](https://github.com/ErikReider/SwayNotificationCenter)
 
-- Browser: [Firefox](https://www.firefox.com/en-US/)
-- GUI Text Editor: [VSCode](https://code.visualstudio.com/)
-- TUI Text Editor: [Neovim](https://neovim.io/)
-- TUI Commit Helper: [Lazygit](https://github.com/jesseduffield/lazygit)
-
-### <samp>Other Utilities</samp>
-
-- TUI File manager: [Yazi](https://yazi-rs.github.io/)
-- GUI File manager: [Thunar](https://docs.xfce.org/xfce/thunar/start)
-- Resource monitor: [Btop](https://github.com/aristocratos/btop)
-- screenshot tool: [Flameshot](https://flameshot.org)
+### <samp>Desktop Applications</samp>
 
 <img alt="Qtile tilling" src="docs/assets/qtile_tiling.png" width="400px" align="right"/>
 
+- **Browser**: [Firefox](https://www.firefox.com/)
+- **File Manager**: [Thunar](https://docs.xfce.org/xfce/thunar/start)
+- **PDF Viewer**: [Zathura](https://pwmt.org/projects/zathura/)
+- **Media Player**: [mpv](https://mpv.io/)
+- **Image Viewer**: [Eye of GNOME](https://wiki.gnome.org/Apps/EyeOfGnome)
+- **Application Launcher**: [Fuzzel](https://codeberg.org/dnkl/fuzzel)
+
+### <samp>CLI Tools</samp>
+
+<img alt="Qtile floatting2" src="docs/assets/qtile_floating2.png" width="400px" align="right"/>
+
+- **Editor**: [Neovim](https://neovim.io/)
+- **Terminal**: [Foot](https://codeberg.org/dnkl/foot)
+- **File Manager**: [Yazi](https://yazi-rs.github.io/)
+
+<br><br><br>
 ## 🎨 <samp>Colors</samp>
 
 <table align="center">
-<br><br><br><br><br><br><br>
   <tr>
     <td align="center">
       <samp>
-        This configuration blends the <a href="https://www.nordtheme.com/">❄️ Nord</a>
-        theme's icy calmness with the earthy tones of <a href="https://github.com/sainnhe/everforest">🌲 Everforest</a>.
+        This configuration blends the <a href="https.www.nordtheme.com/">❄️ Nord</a>
+        theme's icy calmness with the earthy tones of <a href="https://codeberg.org/sainnhe/everforest">🌲 Everforest</a>.
       </samp>
     </td>
   </tr>
@@ -95,7 +91,7 @@ nix run home-manager -- switch --flake ~/Dotfiles#USERNAME
   <table>
     <tr>
       <td align="center">
-        <a href="https://www.nordtheme.com/docs/colors-and-palettes" target="_blank">
+        <a href="https.www.nordtheme.com/docs/colors-and-palettes" target="_blank">
           <img src="https://raw.githubusercontent.com/nordtheme/assets/main/static/images/artworks/coloring/cards.svg?sanitize=true" width="400px" alt="Nord color palette cards"/>
         </a>
         <p><samp>Nord Palette</samp></p>
@@ -115,6 +111,6 @@ nix run home-manager -- switch --flake ~/Dotfiles#USERNAME
   <picture>
     <source srcset="https://raw.githubusercontent.com/nordtheme/assets/main/static/images/elements/separators/iceberg/footer/dark/spaced.svg?sanitize=true" width="100%" media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)" />
     <source srcset="https://raw.githubusercontent.com/nordtheme/assets/main/static/images/elements/separators/iceberg/footer/light/spaced.svg?sanitize=true" width="100%" media="(prefers-color-scheme: dark)" />
-    <img src="https://raw.githubusercontent.com/nordtheme/assets/main/static/images/elements/separators/iceberg/footer/dark/spaced.svg?sanitize=true" width="100%" />
+    <img src="https.raw.githubusercontent.com/nordtheme/assets/main/static/images/elements/separators/iceberg/footer/dark/spaced.svg?sanitize=true" width="100%" />
   </picture>
 </p>

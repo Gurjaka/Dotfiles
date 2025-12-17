@@ -54,15 +54,15 @@
       "locked": {
         "lastModified": 1748089115,
         "narHash": "sha256-a7RDUIlXvE0TXTWQG/nMYKkmy2+QWQuYW15t1u2M30s=",
-        "owner": "Gurjaka",
-        "repo": "Everforest-Wallpapers",
+        "ref": "refs/heads/main",
         "rev": "8bd12f5c80dc53e8a395161f540d615dbbf6af81",
-        "type": "github"
+        "revCount": 5,
+        "type": "git",
+        "url": "https://codeberg.org/Gurjaka/Everforest-Wallpapers"
       },
       "original": {
-        "owner": "Gurjaka",
-        "repo": "Everforest-Wallpapers",
-        "type": "github"
+        "type": "git",
+        "url": "https://codeberg.org/Gurjaka/Everforest-Wallpapers"
       }
     },
     "flake-compat": {
@@ -108,21 +108,22 @@
       "locked": {
         "lastModified": 1764766507,
         "narHash": "sha256-+JSE2NWS/21LaUtSvOWJCKH61SAYoSrtU4gtAG2XRCk=",
-        "owner": "Gurjaka",
-        "repo": "focus-mode",
+        "ref": "refs/heads/main",
         "rev": "346c5e0e88910eabfc691761bfaecc0b418ecf04",
-        "type": "github"
+        "revCount": 22,
+        "type": "git",
+        "url": "https://codeberg.org/Gurjaka/focus-mode"
       },
       "original": {
-        "owner": "Gurjaka",
-        "repo": "focus-mode",
-        "type": "github"
+        "type": "git",
+        "url": "https://codeberg.org/Gurjaka/focus-mode"
       }
     },
     "ghostty": {
       "inputs": {
         "flake-compat": "flake-compat",
         "flake-utils": "flake-utils",
+        "home-manager": "home-manager_2",
         "nixpkgs": [
           "nixpkgs"
         ],
@@ -130,11 +131,11 @@
         "zon2nix": "zon2nix"
       },
       "locked": {
-        "lastModified": 1765644088,
-        "narHash": "sha256-GLeGfeCVPX+Jf2+BOKOXMYlvePG7Zm3i+LYcJ6lMCR0=",
+        "lastModified": 1765913271,
+        "narHash": "sha256-1LqUHXmStf/UOvTDx6EN1/LUg+0mlHd2f66nm78KKBM=",
         "owner": "ghostty-org",
         "repo": "ghostty",
-        "rev": "1805a9cb87aa08a721575842389e426e15bbada2",
+        "rev": "4883fd938e90c4f88cc66cb0b24da8eb2d9304fa",
         "type": "github"
       },
       "original": {
@@ -187,15 +188,37 @@
     "home-manager_2": {
       "inputs": {
         "nixpkgs": [
+          "ghostty",
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1765606130,
-        "narHash": "sha256-KOP4QnkiRwiD5KEOr6ceF67rfTP1OqPmCCft6xDC3k4=",
+        "lastModified": 1755776884,
+        "narHash": "sha256-CPM7zm6csUx7vSfKvzMDIjepEJv1u/usmaT7zydzbuI=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "d787ec69c3216ea33be1c0424fe65cb23aa8fb31",
+        "rev": "4fb695d10890e9fc6a19deadf85ff79ffb78da86",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "ref": "release-25.05",
+        "repo": "home-manager",
+        "type": "github"
+      }
+    },
+    "home-manager_3": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1765860045,
+        "narHash": "sha256-7Lxp/PfOy4h3QIDtmWG/EgycaswqRSkDX4DGtet14NE=",
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "rev": "09de9577d47d8bffb11c449b6a3d24e32ac16c99",
         "type": "github"
       },
       "original": {
@@ -213,24 +236,24 @@
       "locked": {
         "lastModified": 1757169467,
         "narHash": "sha256-wvtyqTNlI0A0mYf0O2QwJz+ef5BqVclWwEuZyCH6tOI=",
-        "owner": "Gurjaka",
-        "repo": "Kanagawa-Wallpapers",
+        "ref": "refs/heads/main",
         "rev": "93318b580e1256f776eb3d73d9c66d4a13354d67",
-        "type": "github"
+        "revCount": 2,
+        "type": "git",
+        "url": "https://codeberg.org/Gurjaka/Kanagawa-Wallpapers"
       },
       "original": {
-        "owner": "Gurjaka",
-        "repo": "Kanagawa-Wallpapers",
-        "type": "github"
+        "type": "git",
+        "url": "https://codeberg.org/Gurjaka/Kanagawa-Wallpapers"
       }
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1765472234,
-        "narHash": "sha256-9VvC20PJPsleGMewwcWYKGzDIyjckEz8uWmT0vCDYK0=",
+        "lastModified": 1765779637,
+        "narHash": "sha256-KJ2wa/BLSrTqDjbfyNx70ov/HdgNBCBBSQP3BIzKnv4=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "2fbfb1d73d239d2402a8fe03963e37aab15abe8b",
+        "rev": "1306659b587dc277866c7b69eb97e5f07864d8c4",
         "type": "github"
       },
       "original": {
@@ -249,25 +272,25 @@
       "locked": {
         "lastModified": 1761488974,
         "narHash": "sha256-nbHgCdMdQ6sJ9G6z1OISe+S2J3tE7EnhNLdev2eNUEQ=",
-        "owner": "Gurjaka",
-        "repo": "Nord-Wallpapers",
+        "ref": "refs/heads/main",
         "rev": "f2adda8ab86677114e1cddca63d0cf05f6fc2ea5",
-        "type": "github"
+        "revCount": 19,
+        "type": "git",
+        "url": "https://codeberg.org/Gurjaka/Nord-Wallpapers"
       },
       "original": {
-        "owner": "Gurjaka",
-        "repo": "Nord-Wallpapers",
-        "type": "github"
+        "type": "git",
+        "url": "https://codeberg.org/Gurjaka/Nord-Wallpapers"
       }
     },
     "qtile-extras-flake": {
       "flake": false,
       "locked": {
-        "lastModified": 1763847677,
-        "narHash": "sha256-hDbNp9izcv8oaLkBbyjsY7vWZpC3vbuMlXi14cMOC3M=",
+        "lastModified": 1765736434,
+        "narHash": "sha256-CtmTZmUQlqkDPd++n3fPbRB4z1NA4ZxnmIR84IjsURw=",
         "owner": "elparaguayo",
         "repo": "qtile-extras",
-        "rev": "4893258e95eaf27005e01a4257326493d68d4a17",
+        "rev": "2c75da9aac7877f8ce6c12c14a6f879bc71a913e",
         "type": "github"
       },
       "original": {
@@ -283,11 +306,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1765616447,
-        "narHash": "sha256-pggSXywcG7pwMUZwk0UD7dxyOqIQp9TGOAU/sbEhuts=",
+        "lastModified": 1765750189,
+        "narHash": "sha256-HChThQWILvEvgx3P2MKo1EV2MpNZFvVnJ5uUj4M0amg=",
         "owner": "qtile",
         "repo": "qtile",
-        "rev": "9e6f1d6d12013e4d1c71c5333e660c8a1db393f4",
+        "rev": "b219d2742be3a64df99c984c6e6a462a8b101185",
         "type": "github"
       },
       "original": {
@@ -303,7 +326,7 @@
         "focus-mode": "focus-mode",
         "ghostty": "ghostty",
         "gruvbox-wallpapers": "gruvbox-wallpapers",
-        "home-manager": "home-manager_2",
+        "home-manager": "home-manager_3",
         "kanagawa-wallpapers": "kanagawa-wallpapers",
         "nixpkgs": "nixpkgs",
         "nord-wallpapers": "nord-wallpapers",
@@ -320,11 +343,11 @@
         "systems": "systems_3"
       },
       "locked": {
-        "lastModified": 1765082296,
-        "narHash": "sha256-EcefoixU9ht+P6QB/TfjLY9E3MdJVfeSec6G8Ges0pA=",
+        "lastModified": 1765687197,
+        "narHash": "sha256-5aJgT+lEC7ypuAGE3DQLj3LzYDQ+kRG6MnkVr3ZF9RU=",
         "owner": "Gerg-L",
         "repo": "spicetify-nix",
-        "rev": "ac4927ea1ec7e7ea3635a1d8b933106a596c4356",
+        "rev": "fa6a5dde9d95bf7b8f075ff5aceeb1d97fa9043a",
         "type": "github"
       },
       "original": {

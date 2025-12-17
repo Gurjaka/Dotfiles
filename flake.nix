@@ -22,7 +22,7 @@
         timezone = "Asia/Tbilisi"; # select timezone
         locale = "en_US.UTF-8"; # select locale
         shell = "fish"; # zsh/fish/bash
-        colorscheme = "gruvbox"; # check themes.nix
+        colorscheme = "nord"; # check themes.nix
         font = "JetBrainsMono Nerd Font";
       };
 
@@ -113,22 +113,22 @@
     # };
 
     focus-mode = {
-      url = "github:Gurjaka/focus-mode";
+      url = "git+https://codeberg.org/Gurjaka/focus-mode";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nord-wallpapers = {
-      url = "github:Gurjaka/Nord-Wallpapers";
+      url = "git+https://codeberg.org/Gurjaka/Nord-Wallpapers";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     everforest-wallpapers = {
-      url = "github:Gurjaka/Everforest-Wallpapers";
+      url = "git+https://codeberg.org/Gurjaka/Everforest-Wallpapers";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     kanagawa-wallpapers = {
-      url = "github:Gurjaka/Kanagawa-Wallpapers";
+      url = "git+https://codeberg.org/Gurjaka/Kanagawa-Wallpapers";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
