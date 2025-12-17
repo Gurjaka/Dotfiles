@@ -1,0 +1,27 @@
+name: Deploy MkDocs to Codeberg Pages
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: codeberg-small
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Install MkDocs and dependencies
+        run: |
+          pip install mkdocs mkdocs-material
+
+      - name: Deploy MkDocs site
+        run: mkdocs gh-deploy --remote-name origin --remote-branch pages --force
+        env:
+          GITEA_TOKEN: ${{ secrets.GITEA_TOKEN }}

@@ -1,0 +1,28 @@
+name: Nix Flake Check
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  flake-check:
+    runs-on: codeberg-small
+    steps:
+      - name: Checkout repository
+        uses: https://github.com/actions/checkout@v4
+      
+      - name: Install Nix
+        uses: https://github.com/cachix/install-nix-action@v27
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+          nix_path: nixpkgs=channel:nixos-unstable
+
+      - name: Run nix flake check
+        run: nix flake check --print-build-logs
+      
+      - name: Check Nix formatting
+        run: |
+          nix fmt
+          git diff --exit-code -- '*.nix'

@@ -14,7 +14,7 @@
 
 ---
 
-<img alt="Repository Banner" src="docs/assets/banner.png" width="900px">
+<img alt="Repository Banner" src="docs/assets/banner.jpg" width="900px">
 <img alt="Qtile window manager base" src="docs/assets/qtile_base.png" width="900px">
 </div>
 
@@ -76,18 +76,17 @@ nix run home-manager -- switch --flake ~/Dotfiles#USERNAME
 <br><br><br>
 ## 🎨 <samp>Colors</samp>
 
+
+<div align="center">
 <table align="center">
   <tr>
     <td align="center">
       <samp>
         This configuration blends the <a href="https.www.nordtheme.com/">❄️ Nord</a>
-        theme's icy calmness with the earthy tones of <a href="https://codeberg.org/sainnhe/everforest">🌲 Everforest</a>.
       </samp>
     </td>
   </tr>
 </table>
-
-<div align="center">
   <table>
     <tr>
       <td align="center">
@@ -95,13 +94,6 @@ nix run home-manager -- switch --flake ~/Dotfiles#USERNAME
           <img src="https://raw.githubusercontent.com/nordtheme/assets/main/static/images/artworks/coloring/cards.svg?sanitize=true" width="400px" alt="Nord color palette cards"/>
         </a>
         <p><samp>Nord Palette</samp></p>
-      </td>
-      <td align="center">
-      <br><br><br><br>
-        <a href="https://github.com/sainnhe/everforest" target="_blank">
-          <img src="https://user-images.githubusercontent.com/58662350/214382352-cd7a4f63-e6ef-4575-82c0-a8b72aa37c0c.png" width="400px" alt="Everforest color palette"/>
-        </a>
-        <p><samp>Everforest Palette</samp></p>
       </td>
     </tr>
   </table>

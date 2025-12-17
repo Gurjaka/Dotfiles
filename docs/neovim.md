@@ -14,7 +14,7 @@ Welcome to the heart of my terminal editing workflow — Neovim, fully pimped an
 
 ## 🎨 Theme & Appearance 🌈
 
-* **Nord & Everforest** ❄️🌲: I blend the calm, cool Nord colorscheme with the cozy, organic Everforest palette.
+* **Nord** ❄️: The primary theme is Nord, for its cool, clean, and focused aesthetic.
 * **Custom Settings** ⚙️:
 
   * `g:nord_contrast = true` 🔳 — enhanced contrast for better readability

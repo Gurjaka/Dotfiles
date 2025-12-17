@@ -2,7 +2,6 @@
 
 <h1>Gurjaka's Dotfiles 🧩✨</h1>
 
-<img alt="TBC-Logo" src="assets/banner.png" />
 <br><br>
 <strong>Welcome to my personal dotfiles repository!</strong>
 <br><br>
@@ -12,55 +11,33 @@ Here you’ll find my <strong>minimal</strong>, <strong>suckless</strong>, and <
 
 ---
 
-## ⚙️ System Overview 🖥️🔧
+## 📑 <samp>DETAILS</samp>
 
-![qtile base](./assets/qtile_base.png) 
+### <samp>System & Core</samp>
+<img alt="Qtile floatting" src="assets/qtile_floating.png" width="400px" align="right"/>
 
-This setup is built to be **modern**, **efficient**, and **elegant**, with a focus on **keyboard-driven workflows** and **reproducible environments**:
+- **OS**: [NixOS](https://nixos.org/)
+- **Window Manager**: [Qtile](http://www.qtile.org)
+- **Kernel**: [Zen](https://github.com/zen-kernel/zen-kernel) / [Xanmod](https://xanmod.org/)
+- **Shell**: [Fish](https://fishshell.com/) & [Zsh](https://www.zsh.org/)
+- **Notifier**: [SwayNC](https://github.com/ErikReider/SwayNotificationCenter)
 
-- **Linux Kernel** 🐧  
-  Powered by the [Zen kernel](https://github.com/zen-kernel/zen-kernel), optimized for _desktop responsiveness_, _gaming performance_, and _low latency_. It’s the core that keeps everything running **smooth and fast**.
+### <samp>Desktop Applications</samp>
+<img alt="Qtile tilling" src="assets/qtile_tiling.png" width="400px" align="right"/>
 
-- **Window Manager** 🪟🎛️  
-  Using [Qtile](http://www.qtile.org) with an experimental Wayland backend. Qtile is a **dynamic tiling window manager written in Python**, designed for total keyboard control and customization. The Wayland backend delivers modern, secure, and smooth graphical performance.
+- **Browser**: [Firefox](https://www.firefox.com/)
+- **File Manager**: [Thunar](https:/.xfce.org/xfce/thunar/start)
+- **PDF Viewer**: [Zathura](https://pwmt.org/projects/zathura/)
+- **Media Player**: [mpv](https://mpv.io/)
+- **Image Viewer**: [Eye of GNOME](https://wiki.gnome.org/Apps/EyeOfGnome)
+- **Application Launcher**: [Fuzzel](https://codeberg.org/dnkl/fuzzel)
 
-- **Terminal Emulators** 🖱️⌨️  
-  - [`Foot`](https://codeberg.org/dnkl/foot): A Wayland-native, minimal terminal emulator with great performance.  
-  - [`Kitty`](https://sw.kovidgoyal.net/kitty/): GPU-accelerated, feature-rich terminal for daily use.
+### <samp>CLI Tools</samp>
+<img alt="Qtile floatting2" src="assets/qtile_floating2.png" width="400px" align="right"/>
 
-- **Shells** 🐚  
-  I primarily use [`Fish`](https://fishshell.com/) for its user-friendly features and smart completions, alongside [`Zsh`](https://www.zsh.org/) for compatibility and scripting power.
-
-- **Notifier** 🔔  
-  [`SwayNC`](https://github.com/ErikReider/SwayNotificationCenter) handles notifications seamlessly within the Wayland ecosystem, keeping distractions minimal and information clear.
-
----
-
-## 💻 Development Tools Overview 🔨🛠️
-
-![qtile floating](assets/qtile_floating.png) 
-
-The environment is designed for **fast**, **distraction-free coding** and system management:
-
-- **Browser** 🌐  
-  [`Firefox`](https://www.firefox.com/en-US/) — a privacy-focused, open-source browser that respects user freedom.
-
-- **Editors** ✍️  
-  - GUI: [`VSCode`](https://code.visualstudio.com/) for heavy lifting and GUI convenience.  
-  - Terminal: [`Neovim`](https://neovim.io/) with custom plugin setups, LSP integration, and thematic consistency for an efficient terminal editing experience.
-
-- **Git Helper** 🔄  
-  [`Lazygit`](https://github.com/jesseduffield/lazygit) offers a fast, intuitive interface for managing Git workflows right in your terminal.
-
-- **File Managers** 📁  
-  - Terminal: [`Yazi`](https://yazi-rs.github.io/) for quick file navigation without leaving the keyboard.  
-  - GUI: [`Thunar`](https://docs.xfce.org/xfce/thunar/start) for graphical file operations when needed.
-
-- **System Monitor** 📊  
-  [`Btop`](https://github.com/aristocratos/btop) provides an interactive and visually appealing resource monitor.
-
-- **Screenshot Tool** 📸  
-  [`Flameshot`](https://flameshot.org) for customizable screenshots with ease.
+- **Editor**: [Neovim](https://neovim.io/)
+- **Terminal**: [Foot](https://codeberg.org/dnkl/foot)
+- **File Manager**: [Yazi](https://yazi-rs.github.io/)/[Lf](https://github.com/gokcehan/lf)
 
 ---
 
@@ -68,7 +45,7 @@ The environment is designed for **fast**, **distraction-free coding** and system
 
 This dotfiles collection is a harmonious blend of aesthetics and function:
 
-> Visual style inspired by the ❄️ [Nord](https://www.nordtheme.com/) theme’s icy calmness combined with the 🌲 [Everforest](https://github.com/sainnhe/everforest) palette’s warm, organic tones — creating a balanced and visually comfortable workspace.
+> Visual style inspired by the ❄️ [Nord](https://www.nordtheme.com/) theme’s icy calmness.
 
 **Core values:**
 
@@ -86,32 +63,14 @@ This dotfiles collection is a harmonious blend of aesthetics and function:
 
 ---
 
-<table align="center">
-  <tr>
-    <td align="center">
-      <samp>
-        This configuration blends the <a href="https://www.nordtheme.com/">❄️ Nord</a>
-        theme's icy calmness with the earthy tones of <a href="https://github.com/sainnhe/everforest">🌲 Everforest</a>.
-      </samp>
-    </td>
-  </tr>
-</table>
-
 <div align="center">
   <table>
     <tr>
       <td align="center">
-        <a href="https://www.nordtheme.com/docs/colors-and-palettes" target="_blank">
+        <a href="https://www.nordtheme.com/colors-and-palettes" target="_blank">
           <img src="https://raw.githubusercontent.com/nordtheme/assets/main/static/images/artworks/coloring/cards.svg?sanitize=true" width="400px" alt="Nord color palette cards"/>
         </a>
         <p><samp>Nord Palette</samp></p>
-      </td>
-      <td align="center">
-      <br><br><br><br>
-        <a href="https://github.com/sainnhe/everforest" target="_blank">
-          <img src="https://user-images.githubusercontent.com/58662350/214382352-cd7a4f63-e6ef-4575-82c0-a8b72aa37c0c.png" width="400px" alt="Everforest color palette"/>
-        </a>
-        <p><samp>Everforest Palette</samp></p>
       </td>
     </tr>
   </table>
@@ -121,7 +80,7 @@ This dotfiles collection is a harmonious blend of aesthetics and function:
   <picture>
     <source srcset="https://raw.githubusercontent.com/nordtheme/assets/main/static/images/elements/separators/iceberg/footer/dark/spaced.svg?sanitize=true" width="100%" media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)" />
     <source srcset="https://raw.githubusercontent.com/nordtheme/assets/main/static/images/elements/separators/iceberg/footer/light/spaced.svg?sanitize=true" width="100%" media="(prefers-color-scheme: dark)" />
-    <img src="https://raw.githubusercontent.com/nordtheme/assets/main/static/images/elements/separators/iceberg/footer/dark/spaced.svg?sanitize=true" width="100%" />
+    <img src="https.raw.githubusercontent.com/nordtheme/assets/main/static/images/elements/separators/iceberg/footer/dark/spaced.svg?sanitize=true" width="100%" />
   </picture>
 </p>
 

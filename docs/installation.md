@@ -3,7 +3,7 @@
 ## 🧊 Step 0: Base NixOS Installation
 
 To begin, install a minimal NixOS setup. Follow the official guide below:  
-📚 **[NixOS Btrfs Installation Guide](https://wiki.nixos.org/wiki/Btrfs)**
+📚 **[NixOS Installation Guide](https://nixos.org/manual/nixos/stable/index.html#ch-installation)**
 
 Once you're done and have rebooted into your system, proceed with the steps below.
 
@@ -12,7 +12,7 @@ Once you're done and have rebooted into your system, proceed with the steps belo
 ## 🚀 Step 1: Clone Dotfiles
 
 ```bash
-git clone https://github.com/Gurjaka/Dotfiles.git ~/
+git clone https://codeberg.org/Gurjaka/Dotfiles.git ~/Dotfiles
 ```
 
 ---
@@ -73,13 +73,13 @@ If you are using secrets (like API tokens, SSH keys, etc.), your dotfiles may in
 
 After setup, verify the following:
 
-* 🎨 Theme applied (Nord/Everforest)
+* 🎨 Theme applied (Nord)
 * 🧠 Qtile working with custom bar + widgets
-* 🖥️ Terminal (Kitty / Foot) themed and functional
+* 🖥️ Terminal (Foot) themed and functional
 * 🐟 Fish or Zsh shell initialized properly
 * 💡 Notification daemon (`SwayNC`) running on Wayland
 * 🔤 Neovim opens with correct LSPs and theme
-* 🧾 Scripts and aliases available in terminal (`alias`, `l`, `hs`, etc.)
+* 🧾 Scripts and aliases available in terminal (`showalias` to see them)
 
 ---
 

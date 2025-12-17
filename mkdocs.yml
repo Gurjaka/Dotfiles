@@ -1,14 +1,14 @@
 site_name: Gurjaka's Dotfiles
 site_description: My minimal, suckless, Wayland-first dotfiles and setup configs
 site_author: Gurami Esartia
-repo_url: https://github.com/Gurjaka/Dotfiles
+repo_url: https://codeberg.org/Gurjaka/Dotfiles
 
 theme:
   name: material
   palette:
     - scheme: slate
-      primary: blue grey
-      accent: cyan
+      primary: custom
+      accent: custom
   font:
     text: Roboto
     code: Fira Code

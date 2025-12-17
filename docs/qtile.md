@@ -17,11 +17,11 @@ This is the heart of my keyboard-driven workflow: **Qtile**, a dynamic tiling wi
 
 ### Mod Key & Core Apps 🔑  
 - `mod4` (Super/Windows key) as the main modifier.  
-- Terminal: Wayland uses `footclient` 🦶; X11 falls back to `kitty` 🐱.  
-- Browser: `librewolf` 🦊 — privacy-focused and open source.  
-- Launcher: `rofi -show drun` 🚀 for app launching.  
+- Terminal: `footclient` 🦶.  
+- Browser: `firefox` 🦊.  
+- Launcher: `fuzzel` 🚀 for app launching.  
 - File manager: `thunar` 📁.  
-- Editor: `nvim` inside terminal ✍️.  
+- Editor: `nvim` inside `footclient` ✍️.  
 - Notification center: `swaync-client` 🔔.
 
 ### Autostart Hooks 🔥
@@ -29,21 +29,23 @@ This is the heart of my keyboard-driven workflow: **Qtile**, a dynamic tiling wi
 On startup, the config launches essential services and utilities to keep the system smooth and ready:
 
 - 🎧 `systemctl --user restart pipewire` — Audio server for sound management  
+- 👻 `systemctl --user restart app-com.mitchellh.ghostty.service` — Ghostty terminal service
 - 🔵 `blueman-applet` — Bluetooth tray applet for easy device control  
 - 💾 `udiskie` — Automatic mounting for removable drives  
 - 📸 `flameshot` — Screenshot tool ready to capture on demand  
 - 🎯 `focus-mode` — Custom script to minimize distractions and enhance productivity  
-- 📊 `conky -c ~/.config/conky/conky-qtile.conf` — System monitor with stats and info displayed
+- 🎵 `mpDris2` & `mpd-notify` — MPD integration for notifications and media controls
 
 **If running on Wayland:**
 
+- 🌅 `systemctl restart --user wlsunset.service` — Day/night light filter
 - 🦶 `foot --server` — Start Foot terminal server for Wayland native terminal  
-- 🖼️ `swww-daemon` — Wallpaper daemon to manage backgrounds smoothly  
-- 🎨 `wallrandom` — Script to randomize wallpapers on startup  
+- 🖼️ `swww-daemon` & `wallrandom` — Wallpaper daemon and randomizer script
+- 🔔 `swaync` — Notification daemon
 
 **If host is desktop:**
 
-- 🦊 `librewolf` — Launch privacy-focused browser  
+- 🦊 `firefox` — Launch browser  
 - 🎮 `discord --disable-gpu` — Start Discord with GPU acceleration disabled for stability  
 
 ### Fullscreen Rules 🎬  
@@ -58,17 +60,16 @@ Certain apps like `flameshot` 📸 automatically open fullscreen to avoid interr
 - Resize: `mod + ctrl + j/k` 📏 to shrink or grow windows.  
 - Toggle fullscreen: `mod + f` 🖥️.  
 - Toggle floating: `mod + shift + space` 🌊.  
-- Spawn terminal, browser, launcher, file manager, editor, color picker 🎨, screenshot tool 📸, and notification center 🔔 with easy combos.  
-- Volume 🔊, brightness 🌞, media 🎵 keys mapped for quick control.  
-- Special `mod + m` toggles Do Not Disturb mode 🚫🔔 via a custom function.
+- Spawn terminal, browser, launcher, file manager, editor, with easy combos.
+- Volume 🔊, brightness 🌞, media 🎵 keys mapped for quick control.
 
 ---
 
 ## 🗂️ Groups & Workspaces
 
-- Numeric groups `0-9` 🔢 plus a scratchpad with dropdowns for Spotify 🎧 and terminal 🦶.  
+- Numeric groups `0-9` 🔢 plus a scratchpad with dropdowns for Music (`rmpc`) 🎧 and terminal 🦶.  
 - Specific matching rules send apps to designated groups automatically:  
-  - Browsers (Firefox, Librewolf, Vivaldi) 🌐 go to group 2.  
+  - Browsers (Firefox, Vivaldi, Librewolf, Brave) 🌐 go to group 2.  
   - Obsidian notes app 📝 to group 4.  
   - Discord 🎮 to group 9.  
   - Steam 🎲 to group 0.
@@ -79,17 +80,16 @@ Certain apps like `flameshot` 📸 automatically open fullscreen to avoid interr
 
 ## 🖥️ Layouts
 
-- Using mostly **MonadTall** 🏢 for tiling — clean and efficient vertical stacking.  
-- Other layouts like Columns 🟦, Max 🔲, Stack 🗂️, Bsp 🌿, etc. are commented out but ready to be enabled.
+- **MonadTall** 🏢 for tiling — clean and efficient vertical stacking.  
+- **Max** 🔲 for fullscreen applications.
 
 ---
 
 ## 📊 Widgets & Bar
 
-- Stylish powerline decorations ⚡ with custom colors matching my theme 🎨.  
-- Shows current group, layout, window name 🪟, search box 🔍, system tray 🛎️, memory 🧠, battery 🔋, volume 🔉, keyboard layout ⌨️, and clock ⏰.  
-- Responsive to laptop 💻 vs desktop 🖥️ (some widgets get removed on laptop).  
-- Interactive logos and click callbacks (e.g., open NixOS Wiki 📚 on logo click).
+- Stylish powerline decorations ⚡ with custom colors matching the active theme 🎨.  
+- Shows current group, layout, window name 🪟, search box 🔍, system tray 🛎️, memory 🧠, battery 🔋(on laptop), volume 🔉, keyboard layout ⌨️, and clock ⏰.  
+- Interactive logo that opens the NixOS Wiki 📚 on click.
 
 ---
 

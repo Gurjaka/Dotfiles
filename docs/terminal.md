@@ -42,7 +42,7 @@ My terminal is the command center 🕹️ for everything — fast, minimal, and 
 ## 🎨 Visual & Accessibility
 
 * **Color Schemes**
-  Consistent with the dotfiles’ overall Nord + Everforest theme for eye comfort and clarity. 🎨❄️🌲
+  Consistent with the dotfiles’ overall Nord theme for eye comfort and clarity. 🎨❄️
 
 * **Fonts & Glyphs**
   JetBrains Mono Nerd Font with ligatures and icons for a slick coding experience. 🔠✨

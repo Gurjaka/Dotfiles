@@ -1,23 +1,33 @@
 # 🎨 Wallpaper Integration ✨🖼️
 
-My dotfiles include seamless support for both **🌌 Nord** and **🌲 Everforest** wallpapers, dynamically managed through Nix flakes and tightly coupled with the current color scheme. Beautiful wallpapers, automatically in sync with your system theme. 🌈🚀
+My dotfiles include seamless support for **🌌 Nord**, **🌲 Everforest**, **🌊 Kanagawa**, and **📦 Gruvbox** wallpapers, dynamically managed through Nix flakes and tightly coupled with the current color scheme. Beautiful wallpapers, automatically in sync with your system theme. 🌈🚀
 
 ---
 
 ## 📦 Flake Inputs 🧊🌿
 
-Both wallpaper collections are added as inputs in `flake.nix`:
+All wallpaper collections are added as inputs in `flake.nix`:
 
 ```nix
 {
   inputs = {
     nord-wallpapers = {
-      url = "github:Gurjaka/Nord-Wallpapers";
+      url = "git+https://codeberg.org/Gurjaka/Nord-Wallpapers";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     everforest-wallpapers = {
-      url = "github:Gurjaka/Everforest-Wallpapers";
+      url = "git+https://codeberg.org/Gurjaka/Everforest-Wallpapers";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    kanagawa-wallpapers = {
+      url = "git+https://codeberg.org/Gurjaka/Kanagawa-Wallpapers";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    gruvbox-wallpapers = {
+      url = "github:Gurjaka/gruvbox-wallpapers";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -31,16 +41,26 @@ Both wallpaper collections are added as inputs in `flake.nix`:
 In `home-manager/modules/theme/wallpapers.nix`, the contents of each repo are symlinked into `~/.config/wallpapers/`:
 
 ```nix
-{ inputs, pkgs, ... }:
-
 {
+  inputs,
+  pkgs,
+  ...
+}: {
   home.file = {
     ".config/wallpapers/nord/" = {
-      source = inputs.nord-wallpapers.packages."${pkgs.system}".default;
+      source = inputs.nord-wallpapers.packages."${pkgs.stdenv.hostPlatform.system}".default;
       recursive = true;
     };
     ".config/wallpapers/everforest/" = {
-      source = inputs.everforest-wallpapers.packages."${pkgs.system}".default;
+      source = inputs.everforest-wallpapers.packages."${pkgs.stdenv.hostPlatform.system}".default;
+      recursive = true;
+    };
+    ".config/wallpapers/kanagawa/" = {
+      source = inputs.kanagawa-wallpapers.packages."${pkgs.stdenv.hostPlatform.system}".default;
+      recursive = true;
+    };
+    ".config/wallpapers/gruvbox/" = {
+      source = inputs.gruvbox-wallpapers.packages."${pkgs.stdenv.hostPlatform.system}".default;
       recursive = true;
     };
   };
@@ -105,8 +125,10 @@ wallrandom
 
 ## 📚 Related Repositories
 
-* 🌌 [Nord Wallpapers](https://github.com/Gurjaka/Nord-Wallpapers) — minimal & icy
-* 🌲 [Everforest Wallpapers](https://github.com/Gurjaka/Everforest-Wallpapers) — warm & cozy
+* 🌌 [Nord Wallpapers](https://codeberg.org/Gurjaka/Nord-Wallpapers)
+* 🌲 [Everforest Wallpapers](https://codeberg.org/Gurjaka/Everforest-Wallpapers)
+* 🌊 [Kanagawa Wallpapers](https://codeberg.org/Gurjaka/Kanagawa-Wallpapers)
+* 📦 [Gruvbox Wallpapers](https://github.com/Gurjaka/gruvbox-wallpapers)
 
 These collections are handcrafted and curated with aesthetics and compatibility in mind. 🎨🧘‍♂️
 
