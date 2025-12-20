@@ -13,8 +13,8 @@ pkgs.writeShellScriptBin "wallrandom" ''
 
   RANDOMPICS=''${PICS[ $RANDOM % ''${#PICS[@]} ]}
 
-  swww query || swww-daemon
+  ${pkgs.swww}/bin/swww query || swww-daemon
 
   #change-wallpaper using swww
-  swww img ''${DIR}/''${RANDOMPICS} --transition-fps 165 --transition-type grow  --transition-pos 0.2,0.2 --transition-duration 1
+  ${pkgs.swww}/bin/swww img ''${DIR}/''${RANDOMPICS} --transition-fps 165 --transition-type grow  --transition-pos 0.2,0.2 --transition-duration 1
 ''

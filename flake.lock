@@ -52,11 +52,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1748089115,
-        "narHash": "sha256-a7RDUIlXvE0TXTWQG/nMYKkmy2+QWQuYW15t1u2M30s=",
+        "lastModified": 1766083107,
+        "narHash": "sha256-H2eGLqXZTI9uKWJ6i/h9HyPEDxKlRjTlJ7+qyvXLgTU=",
         "ref": "refs/heads/main",
-        "rev": "8bd12f5c80dc53e8a395161f540d615dbbf6af81",
-        "revCount": 5,
+        "rev": "a4a56d4995a059c9851f15d8d4c7ee01c8466074",
+        "revCount": 6,
         "type": "git",
         "url": "https://codeberg.org/Gurjaka/Everforest-Wallpapers"
       },
@@ -131,11 +131,11 @@
         "zon2nix": "zon2nix"
       },
       "locked": {
-        "lastModified": 1765913271,
-        "narHash": "sha256-1LqUHXmStf/UOvTDx6EN1/LUg+0mlHd2f66nm78KKBM=",
+        "lastModified": 1766169546,
+        "narHash": "sha256-thWNoT7qZyKpuKsjj7rQcnB8SQIHoaGsZCvkXx0rmdM=",
         "owner": "ghostty-org",
         "repo": "ghostty",
-        "rev": "4883fd938e90c4f88cc66cb0b24da8eb2d9304fa",
+        "rev": "73a93abf7b3449bb57fe3e8bc0a04d56b85e7ac0",
         "type": "github"
       },
       "original": {
@@ -214,11 +214,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1765860045,
-        "narHash": "sha256-7Lxp/PfOy4h3QIDtmWG/EgycaswqRSkDX4DGtet14NE=",
+        "lastModified": 1766171975,
+        "narHash": "sha256-47Ee0bTidhF/3/sHuYnWRuxcCrrm0mBNDxBkOTd3wWQ=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "09de9577d47d8bffb11c449b6a3d24e32ac16c99",
+        "rev": "bb35f07cc95a73aacbaf1f7f46bb8a3f40f265b5",
         "type": "github"
       },
       "original": {
@@ -234,11 +234,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1757169467,
-        "narHash": "sha256-wvtyqTNlI0A0mYf0O2QwJz+ef5BqVclWwEuZyCH6tOI=",
+        "lastModified": 1766083142,
+        "narHash": "sha256-AqJYgXqNXzITpzdhltYgdjszDm+qeETZE7U4RmZWWrA=",
         "ref": "refs/heads/main",
-        "rev": "93318b580e1256f776eb3d73d9c66d4a13354d67",
-        "revCount": 2,
+        "rev": "0b4c81e622157780b2c97b4f06338d2f52425be9",
+        "revCount": 3,
         "type": "git",
         "url": "https://codeberg.org/Gurjaka/Kanagawa-Wallpapers"
       },
@@ -249,11 +249,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1765779637,
-        "narHash": "sha256-KJ2wa/BLSrTqDjbfyNx70ov/HdgNBCBBSQP3BIzKnv4=",
+        "lastModified": 1766070988,
+        "narHash": "sha256-G/WVghka6c4bAzMhTwT2vjLccg/awmHkdKSd2JrycLc=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "1306659b587dc277866c7b69eb97e5f07864d8c4",
+        "rev": "c6245e83d836d0433170a16eb185cefe0572f8b8",
         "type": "github"
       },
       "original": {
@@ -270,11 +270,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1761488974,
-        "narHash": "sha256-nbHgCdMdQ6sJ9G6z1OISe+S2J3tE7EnhNLdev2eNUEQ=",
+        "lastModified": 1766083067,
+        "narHash": "sha256-tLJ3nQtrFdRSmnsLDSvO+FxpaZn4saJK02A2T6QyH18=",
         "ref": "refs/heads/main",
-        "rev": "f2adda8ab86677114e1cddca63d0cf05f6fc2ea5",
-        "revCount": 19,
+        "rev": "3da2300d03012c8610e4c0e269511a79cd24cf70",
+        "revCount": 20,
         "type": "git",
         "url": "https://codeberg.org/Gurjaka/Nord-Wallpapers"
       },
@@ -286,11 +286,11 @@
     "qtile-extras-flake": {
       "flake": false,
       "locked": {
-        "lastModified": 1765736434,
-        "narHash": "sha256-CtmTZmUQlqkDPd++n3fPbRB4z1NA4ZxnmIR84IjsURw=",
+        "lastModified": 1765927204,
+        "narHash": "sha256-FpKajMRglLq/OozRO8e3ohiSDaAGWyH/6r395WxIMjo=",
         "owner": "elparaguayo",
         "repo": "qtile-extras",
-        "rev": "2c75da9aac7877f8ce6c12c14a6f879bc71a913e",
+        "rev": "359964520a9dcd2c7e12680bfc53e359d74c489b",
         "type": "github"
       },
       "original": {
@@ -306,11 +306,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1765750189,
-        "narHash": "sha256-HChThQWILvEvgx3P2MKo1EV2MpNZFvVnJ5uUj4M0amg=",
+        "lastModified": 1766244271,
+        "narHash": "sha256-EJCuBP1u4XgGmM0zMR+oX8ypI7uTckqc9pcrfcWaKsY=",
         "owner": "qtile",
         "repo": "qtile",
-        "rev": "b219d2742be3a64df99c984c6e6a462a8b101185",
+        "rev": "1f43e70630b1efbe530d015f806d7d5d6ed25e33",
         "type": "github"
       },
       "original": {

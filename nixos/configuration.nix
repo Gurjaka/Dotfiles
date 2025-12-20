@@ -45,11 +45,6 @@
     };
   };
 
-  services.angrr = {
-    enable = true;
-    period = "2weeks";
-  };
-
   # Set your time zone.
   time.timeZone = "${timezone}";
 

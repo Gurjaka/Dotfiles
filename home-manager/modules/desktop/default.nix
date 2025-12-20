@@ -1,17 +1,14 @@
 {pkgs, ...}: {
   imports = [
-    # ./yt-music
     ./alacritty.nix
     ./brave.nix
-    ./conky.nix
     ./cursor.nix
     ./discord
-    ./firefox.nix
+    ./firefox
     ./flameshot.nix
     ./foot.nix
     ./fuzzel.nix
     ./ghostty.nix
-    ./gimp.nix
     ./kitty.nix
     ./librewolf.nix
     ./mangohud.nix
@@ -19,12 +16,9 @@
     ./pretty.nix
     ./qtile
     ./rofi.nix
-    ./spotify.nix
     ./sway.nix
     ./swaync.nix
     ./vivaldi
-    ./vscode.nix
-    ./wofi.nix
     ./wlsunset.nix
     ./zathura.nix
   ];

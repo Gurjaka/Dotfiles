@@ -47,7 +47,7 @@ def autostart() -> None:
             --expire-time=5000
     """).strip()
 
-    desktop_commands = [APPS["browser"], "discord --disable-gpu"]
+    desktop_commands = [APPS["browser"], "discord"]
 
     commands = base_commands
     if IS_WAYLAND:

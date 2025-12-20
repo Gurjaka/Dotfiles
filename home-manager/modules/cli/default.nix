@@ -1,9 +1,7 @@
 {pkgs, ...}: {
   imports = [
-    ./bat.nix
     ./bash.nix
     ./btop.nix
-    ./cava.nix
     ./direnv.nix
     ./focus-mode.nix
     ./fastfetch.nix
@@ -14,7 +12,6 @@
     ./mpd.nix
     ./nh.nix
     ./nvim
-    ./lf
     ./scripts
     ./starship.nix
     ./ruff.nix
