@@ -4,7 +4,7 @@
   ...
 }: {
   programs.helix = {
-    enable = true;
+    enable = false;
     settings = {
       theme = selectedTheme.helix;
       editor = {

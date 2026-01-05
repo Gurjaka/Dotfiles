@@ -38,7 +38,6 @@
     # Media Tools
     ani-cli
     brightnessctl
-    cmatrix
     eza
     htop
     manga-cli

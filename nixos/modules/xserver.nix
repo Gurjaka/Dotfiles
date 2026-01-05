@@ -16,6 +16,7 @@
           (qtile-extras.overridePythonAttrs (oldAttrs: {
             src = inputs.qtile-extras-flake.outPath;
             doCheck = false;
+            patches = [];
             propagatedBuildInputs =
               (oldAttrs.propagatedBuildInputs or [])
               ++ (with pkgs.python3Packages; [anyio]);

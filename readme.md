@@ -49,7 +49,7 @@ nix run home-manager -- switch --flake ~/Dotfiles#USERNAME
 ### <samp>System & Core</samp>
 
 - **OS**: [NixOS](https://nixos.org/)
-- **Window Manager**: [Qtile](http://www.qtile.org)
+- **Window Manager**: [Qtile](https://www.qtile.org)
 - **Kernel**: [Zen](https://github.com/zen-kernel/zen-kernel) / [Xanmod](https://xanmod.org/)
 - **Shell**: [Fish](https://fishshell.com/) & [Zsh](https://www.zsh.org/)
 - **Notifier**: [SwayNC](https://github.com/ErikReider/SwayNotificationCenter)
@@ -82,7 +82,7 @@ nix run home-manager -- switch --flake ~/Dotfiles#USERNAME
   <tr>
     <td align="center">
       <samp>
-        This configuration blends the <a href="https.www.nordtheme.com/">❄️ Nord</a>
+        This configuration blends the <a href="https://www.nordtheme.com/">❄️ Nord</a>
       </samp>
     </td>
   </tr>
@@ -90,7 +90,7 @@ nix run home-manager -- switch --flake ~/Dotfiles#USERNAME
   <table>
     <tr>
       <td align="center">
-        <a href="https.www.nordtheme.com/docs/colors-and-palettes" target="_blank">
+        <a href="https://www.nordtheme.com/docs/colors-and-palettes" target="_blank">
           <img src="https://raw.githubusercontent.com/nordtheme/assets/main/static/images/artworks/coloring/cards.svg?sanitize=true" width="400px" alt="Nord color palette cards"/>
         </a>
         <p><samp>Nord Palette</samp></p>
@@ -103,6 +103,6 @@ nix run home-manager -- switch --flake ~/Dotfiles#USERNAME
   <picture>
     <source srcset="https://raw.githubusercontent.com/nordtheme/assets/main/static/images/elements/separators/iceberg/footer/dark/spaced.svg?sanitize=true" width="100%" media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)" />
     <source srcset="https://raw.githubusercontent.com/nordtheme/assets/main/static/images/elements/separators/iceberg/footer/light/spaced.svg?sanitize=true" width="100%" media="(prefers-color-scheme: dark)" />
-    <img src="https.raw.githubusercontent.com/nordtheme/assets/main/static/images/elements/separators/iceberg/footer/dark/spaced.svg?sanitize=true" width="100%" />
+    <img src="https://raw.githubusercontent.com/nordtheme/assets/main/static/images/elements/separators/iceberg/footer/dark/spaced.svg?sanitize=true" width="100%" />
   </picture>
 </p>

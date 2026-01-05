@@ -27,7 +27,7 @@
     # File Management
     eog
     qbittorrent
-    xfce.thunar
+    thunar
 
     # Media Tools
     imv

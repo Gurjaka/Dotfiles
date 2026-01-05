@@ -17,7 +17,7 @@ Here you’ll find my <strong>minimal</strong>, <strong>suckless</strong>, and <
 <img alt="Qtile floatting" src="assets/qtile_floating.png" width="400px" align="right"/>
 
 - **OS**: [NixOS](https://nixos.org/)
-- **Window Manager**: [Qtile](http://www.qtile.org)
+- **Window Manager**: [Qtile](https://www.qtile.org)
 - **Kernel**: [Zen](https://github.com/zen-kernel/zen-kernel) / [Xanmod](https://xanmod.org/)
 - **Shell**: [Fish](https://fishshell.com/) & [Zsh](https://www.zsh.org/)
 - **Notifier**: [SwayNC](https://github.com/ErikReider/SwayNotificationCenter)
@@ -80,7 +80,7 @@ This dotfiles collection is a harmonious blend of aesthetics and function:
   <picture>
     <source srcset="https://raw.githubusercontent.com/nordtheme/assets/main/static/images/elements/separators/iceberg/footer/dark/spaced.svg?sanitize=true" width="100%" media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)" />
     <source srcset="https://raw.githubusercontent.com/nordtheme/assets/main/static/images/elements/separators/iceberg/footer/light/spaced.svg?sanitize=true" width="100%" media="(prefers-color-scheme: dark)" />
-    <img src="https.raw.githubusercontent.com/nordtheme/assets/main/static/images/elements/separators/iceberg/footer/dark/spaced.svg?sanitize=true" width="100%" />
+    <img src="https://raw.githubusercontent.com/nordtheme/assets/main/static/images/elements/separators/iceberg/footer/dark/spaced.svg?sanitize=true" width="100%" />
   </picture>
 </p>
 
