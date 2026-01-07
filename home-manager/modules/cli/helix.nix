@@ -1,12 +1,7 @@
-{
-  pkgs,
-  selectedTheme,
-  ...
-}: {
+{pkgs, ...}: {
   programs.helix = {
     enable = false;
     settings = {
-      theme = selectedTheme.helix;
       editor = {
         line-number = "relative";
         scrolloff = 8;

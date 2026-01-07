@@ -1,18 +1,9 @@
 {
   config,
-  themes,
-  selectedTheme,
   font,
   ...
 }: {
-  dconf = {
-    enable = true;
-    settings = {
-      "org/gnome/desktop/interface" = {
-        color-scheme = "prefer-dark";
-      };
-    };
-  };
+  dconf.enable = true;
 
   gtk = {
     enable = true;
@@ -25,34 +16,11 @@
         "file://${home}/Dotfiles"
         "file://${home}/Downloads"
       ];
-      extraConfig = {
-        gtk-application-prefer-dark-theme = 1;
-      };
-    };
-
-    gtk4 = {
-      extraConfig = {
-        gtk-application-prefer-dark-theme = 1;
-      };
     };
 
     font = {
       name = font;
       size = 12;
     };
-
-    theme = {
-      package = selectedTheme.gtk.package;
-      name = selectedTheme.gtk.name;
-    };
-
-    iconTheme = {
-      package = selectedTheme.icon.package;
-      name = selectedTheme.icon.name;
-    };
   };
-
-  home.packages =
-    map (theme: theme.gtk.package) (builtins.attrValues themes)
-    ++ map (theme: theme.icon.package) (builtins.attrValues themes);
 }

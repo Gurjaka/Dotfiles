@@ -1,7 +1,7 @@
 {
   inputs,
   pkgs,
-  selectedTheme,
+  junaTheme,
   font,
   ...
 }: {
@@ -15,23 +15,23 @@
     pad_y = 25
 
     [palette]
-    background = "${selectedTheme.colors.base01}FF"
-    color0 = "${selectedTheme.colors.base05}FF"
-    color1 = "${selectedTheme.colors.base11}FF"
-    color2 = "${selectedTheme.colors.base14}FF"
-    color3 = "${selectedTheme.colors.base13}FF"
-    color4 = "${selectedTheme.colors.base09}FF"
-    color5 = "${selectedTheme.colors.base15}FF"
-    color6 = "${selectedTheme.colors.base08}FF"
-    color7 = "${selectedTheme.colors.base07}FF"
-    color8 = "${selectedTheme.colors.base03}FF"
-    color9 = "${selectedTheme.colors.base11}FF"
-    color10 = "${selectedTheme.colors.base14}FF"
-    color11 = "${selectedTheme.colors.base13}FF"
-    color12 = "${selectedTheme.colors.base09}FF"
-    color13 = "${selectedTheme.colors.base15}FF"
-    color14 = "${selectedTheme.colors.base07}FF"
-    color15 = "${selectedTheme.colors.base06}FF"
+    background = "${junaTheme.colors.base01}FF"
+    color0 = "${junaTheme.colors.base05}FF"
+    color1 = "${junaTheme.colors.base11}FF"
+    color2 = "${junaTheme.colors.base14}FF"
+    color3 = "${junaTheme.colors.base13}FF"
+    color4 = "${junaTheme.colors.base09}FF"
+    color5 = "${junaTheme.colors.base15}FF"
+    color6 = "${junaTheme.colors.base08}FF"
+    color7 = "${junaTheme.colors.base07}FF"
+    color8 = "${junaTheme.colors.base03}FF"
+    color9 = "${junaTheme.colors.base11}FF"
+    color10 = "${junaTheme.colors.base14}FF"
+    color11 = "${junaTheme.colors.base13}FF"
+    color12 = "${junaTheme.colors.base09}FF"
+    color13 = "${junaTheme.colors.base15}FF"
+    color14 = "${junaTheme.colors.base07}FF"
+    color15 = "${junaTheme.colors.base06}FF"
   '';
 
   # home.packages = [

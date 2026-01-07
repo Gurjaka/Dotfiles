@@ -1,6 +1,6 @@
 {
   pkgs,
-  selectedTheme,
+  junaTheme,
   font,
   ...
 }: {
@@ -38,7 +38,7 @@
         --dms-background: off;
         --dms-background-image-url: url("");
         --dms-background-image-size: cover;
-        --dms-background-color: linear-gradient(70deg, ${selectedTheme.colors.base08}, ${selectedTheme.colors.base15}, ${selectedTheme.colors.base11});
+        --dms-background-color: linear-gradient(70deg, ${junaTheme.colors.base08}, ${junaTheme.colors.base15}, ${junaTheme.colors.base11});
 
         --background-image: off;
         --background-image-url: url("");
@@ -47,7 +47,7 @@
         --remove-bg-layer: off;
         --panel-blur: off;
         --blur-amount: 12px;
-        --bg-floating: ${selectedTheme.colors.base00};
+        --bg-floating: ${junaTheme.colors.base00};
 
         --flipped-chatbar: on;
         --chatbar-height: 47px;
@@ -58,80 +58,80 @@
     :root {
         --colors: on;
 
-        --text-0: ${selectedTheme.colors.base00};
-        --text-1: ${selectedTheme.colors.base06};
-        --text-2: ${selectedTheme.colors.base05};
-        --text-3: ${selectedTheme.colors.base05};
-        --text-4: ${selectedTheme.colors.base04};
-        --text-5: ${selectedTheme.colors.base03};
+        --text-0: ${junaTheme.colors.base00};
+        --text-1: ${junaTheme.colors.base06};
+        --text-2: ${junaTheme.colors.base05};
+        --text-3: ${junaTheme.colors.base05};
+        --text-4: ${junaTheme.colors.base04};
+        --text-5: ${junaTheme.colors.base03};
 
-        --bg-1: ${selectedTheme.colors.base03};
-        --bg-2: ${selectedTheme.colors.base02};
-        --bg-3: ${selectedTheme.colors.base00};
-        --bg-4: ${selectedTheme.colors.base01};
+        --bg-1: ${junaTheme.colors.base03};
+        --bg-2: ${junaTheme.colors.base02};
+        --bg-3: ${junaTheme.colors.base00};
+        --bg-4: ${junaTheme.colors.base01};
 
-        --hover: color-mix(in srgb, ${selectedTheme.colors.base06} 5%, transparent);
-        --active: color-mix(in srgb, ${selectedTheme.colors.base06} 8%, transparent);
-        --active-2: color-mix(in srgb, ${selectedTheme.colors.base06} 12%, transparent);
-        --message-hover: color-mix(in srgb, ${selectedTheme.colors.base06} 3%, transparent);
+        --hover: color-mix(in srgb, ${junaTheme.colors.base06} 5%, transparent);
+        --active: color-mix(in srgb, ${junaTheme.colors.base06} 8%, transparent);
+        --active-2: color-mix(in srgb, ${junaTheme.colors.base06} 12%, transparent);
+        --message-hover: color-mix(in srgb, ${junaTheme.colors.base06} 3%, transparent);
 
-        --accent-1: ${selectedTheme.colors.base08};
-        --accent-2: ${selectedTheme.colors.base11};
-        --accent-3: ${selectedTheme.colors.base12};
-        --accent-4: ${selectedTheme.colors.base13};
-        --accent-5: ${selectedTheme.colors.base14};
-        --accent-new: ${selectedTheme.colors.base09};
+        --accent-1: ${junaTheme.colors.base08};
+        --accent-2: ${junaTheme.colors.base11};
+        --accent-3: ${junaTheme.colors.base12};
+        --accent-4: ${junaTheme.colors.base13};
+        --accent-5: ${junaTheme.colors.base14};
+        --accent-new: ${junaTheme.colors.base09};
 
-        --mention: linear-gradient(to right, color-mix(in srgb, ${selectedTheme.colors.base11}, transparent 90%) 40%, transparent);
-        --mention-hover: linear-gradient(to right, color-mix(in srgb, ${selectedTheme.colors.base11}, transparent 95%) 40%, transparent);
-        --reply: linear-gradient(to right, color-mix(in srgb, ${selectedTheme.colors.base04}, transparent 90%) 40%, transparent);
-        --reply-hover: linear-gradient(to right, color-mix(in srgb, ${selectedTheme.colors.base04}, transparent 95%) 40%, transparent);
+        --mention: linear-gradient(to right, color-mix(in srgb, ${junaTheme.colors.base11}, transparent 90%) 40%, transparent);
+        --mention-hover: linear-gradient(to right, color-mix(in srgb, ${junaTheme.colors.base11}, transparent 95%) 40%, transparent);
+        --reply: linear-gradient(to right, color-mix(in srgb, ${junaTheme.colors.base04}, transparent 90%) 40%, transparent);
+        --reply-hover: linear-gradient(to right, color-mix(in srgb, ${junaTheme.colors.base04}, transparent 95%) 40%, transparent);
 
-        --online: ${selectedTheme.colors.base14};
-        --dnd: ${selectedTheme.colors.base11};
-        --idle: ${selectedTheme.colors.base10};
-        --streaming: ${selectedTheme.colors.base13};
-        --offline: ${selectedTheme.colors.base03};
+        --online: ${junaTheme.colors.base14};
+        --dnd: ${junaTheme.colors.base11};
+        --idle: ${junaTheme.colors.base10};
+        --streaming: ${junaTheme.colors.base13};
+        --offline: ${junaTheme.colors.base03};
 
-        --border-light: color-mix(in srgb, ${selectedTheme.colors.base06} 5%, transparent);
-        --border: color-mix(in srgb, ${selectedTheme.colors.base06} 10%, transparent);
-        --button-border: color-mix(in srgb, ${selectedTheme.colors.base06} 10%, transparent);
+        --border-light: color-mix(in srgb, ${junaTheme.colors.base06} 5%, transparent);
+        --border: color-mix(in srgb, ${junaTheme.colors.base06} 10%, transparent);
+        --button-border: color-mix(in srgb, ${junaTheme.colors.base06} 10%, transparent);
 
-        --red-1: ${selectedTheme.colors.base08};
-        --red-2: ${selectedTheme.colors.base08};
-        --red-3: ${selectedTheme.colors.base08};
-        --red-4: ${selectedTheme.colors.base08};
-        --red-5: ${selectedTheme.colors.base08};
+        --red-1: ${junaTheme.colors.base08};
+        --red-2: ${junaTheme.colors.base08};
+        --red-3: ${junaTheme.colors.base08};
+        --red-4: ${junaTheme.colors.base08};
+        --red-5: ${junaTheme.colors.base08};
 
-        --green-1: ${selectedTheme.colors.base11};
-        --green-2: ${selectedTheme.colors.base11};
-        --green-3: ${selectedTheme.colors.base11};
-        --green-4: ${selectedTheme.colors.base11};
-        --green-5: ${selectedTheme.colors.base11};
+        --green-1: ${junaTheme.colors.base11};
+        --green-2: ${junaTheme.colors.base11};
+        --green-3: ${junaTheme.colors.base11};
+        --green-4: ${junaTheme.colors.base11};
+        --green-5: ${junaTheme.colors.base11};
 
-        --blue-1: ${selectedTheme.colors.base13};
-        --blue-2: ${selectedTheme.colors.base13};
-        --blue-3: ${selectedTheme.colors.base13};
-        --blue-4: ${selectedTheme.colors.base13};
-        --blue-5: ${selectedTheme.colors.base13};
+        --blue-1: ${junaTheme.colors.base13};
+        --blue-2: ${junaTheme.colors.base13};
+        --blue-3: ${junaTheme.colors.base13};
+        --blue-4: ${junaTheme.colors.base13};
+        --blue-5: ${junaTheme.colors.base13};
 
-        --yellow-1: ${selectedTheme.colors.base10};
-        --yellow-2: ${selectedTheme.colors.base10};
-        --yellow-3: ${selectedTheme.colors.base10};
-        --yellow-4: ${selectedTheme.colors.base10};
-        --yellow-5: ${selectedTheme.colors.base10};
+        --yellow-1: ${junaTheme.colors.base10};
+        --yellow-2: ${junaTheme.colors.base10};
+        --yellow-3: ${junaTheme.colors.base10};
+        --yellow-4: ${junaTheme.colors.base10};
+        --yellow-5: ${junaTheme.colors.base10};
 
-        --orange-1: ${selectedTheme.colors.base09};
-        --orange-2: ${selectedTheme.colors.base09};
-        --orange-3: ${selectedTheme.colors.base09};
-        --orange-4: ${selectedTheme.colors.base09};
-        --orange-5: ${selectedTheme.colors.base09};
+        --orange-1: ${junaTheme.colors.base09};
+        --orange-2: ${junaTheme.colors.base09};
+        --orange-3: ${junaTheme.colors.base09};
+        --orange-4: ${junaTheme.colors.base09};
+        --orange-5: ${junaTheme.colors.base09};
 
-        --purple-1: ${selectedTheme.colors.base14};
-        --purple-2: ${selectedTheme.colors.base14};
-        --purple-3: ${selectedTheme.colors.base14};
-        --purple-4: ${selectedTheme.colors.base14};
-        --purple-5: ${selectedTheme.colors.base14};
+        --purple-1: ${junaTheme.colors.base14};
+        --purple-2: ${junaTheme.colors.base14};
+        --purple-3: ${junaTheme.colors.base14};
+        --purple-4: ${junaTheme.colors.base14};
+        --purple-5: ${junaTheme.colors.base14};
 
         /* Bind internal Discord variables to our dynamic theme */
         --text-muted: var(--text-3);

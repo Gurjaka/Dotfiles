@@ -1,4 +1,4 @@
-{selectedTheme, ...}: {
+{junaTheme, ...}: {
   services.swaync = {
     enable = true;
     settings = {
@@ -66,9 +66,9 @@
       };
     };
     style = ''
-      @define-color cc-bg ${selectedTheme.colors.base01};
-      @define-color noti-bg ${selectedTheme.colors.base01};
-      @define-color noti-bg-darker ${selectedTheme.colors.base00};
+      @define-color cc-bg ${junaTheme.colors.base01};
+      @define-color noti-bg ${junaTheme.colors.base01};
+      @define-color noti-bg-darker ${junaTheme.colors.base00};
       @define-color noti-bg-hover rgb(27, 27, 43);
       @define-color noti-bg-focus rgba(27, 27, 27, 0.6);
       @define-color text-color #f9f5d7;
@@ -106,7 +106,7 @@
       }
 
       .notification-action {
-          color: ${selectedTheme.colors.base10};
+          color: ${junaTheme.colors.base10};
           border-top: none;
           border-radius: 0px;
           background: #32302F;
@@ -121,18 +121,18 @@
       .summary {
           padding-top: 7px;
           font-size: 13px;
-          color: ${selectedTheme.colors.base09};
+          color: ${junaTheme.colors.base09};
       }
 
       .time {
           font-size: 11px;
-          color: ${selectedTheme.colors.base09};
+          color: ${junaTheme.colors.base09};
           margin-right: 24px
       }
 
       .body {
           font-size: 12px;
-          color: ${selectedTheme.colors.base09};
+          color: ${junaTheme.colors.base09};
       }
 
       row {
@@ -166,7 +166,7 @@
       }
 
       .widget-title {
-          color: ${selectedTheme.colors.base09};
+          color: ${junaTheme.colors.base09};
           background: @noti-bg-darker;
           padding: 5px 10px;
           margin: 10px 10px 5px 10px;
@@ -177,7 +177,7 @@
 
       .widget-title>button {
           font-size: 1rem;
-          color: ${selectedTheme.colors.base09};
+          color: ${junaTheme.colors.base09};
           text-shadow: none;
           background: @noti-bg;
           box-shadow: none;
@@ -186,8 +186,8 @@
       }
 
       .widget-title>button:hover {
-          background: ${selectedTheme.colors.base09};
-          color: ${selectedTheme.colors.base09};
+          background: ${junaTheme.colors.base09};
+          color: ${junaTheme.colors.base09};
       }
 
       .widget-dnd {
@@ -197,17 +197,17 @@
 
           border-radius: 4px;
           font-size: large;
-          color: ${selectedTheme.colors.base09};
+          color: ${junaTheme.colors.base09};
       }
 
       .widget-dnd>switch {
           border-radius: 4px;
 
-          background: ${selectedTheme.colors.base01};
+          background: ${junaTheme.colors.base01};
       }
 
       .widget-dnd>switch:checked {
-          background: ${selectedTheme.colors.base10};
+          background: ${junaTheme.colors.base10};
 
       }
 

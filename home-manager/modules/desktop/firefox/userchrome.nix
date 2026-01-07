@@ -1,7 +1,7 @@
 {
   user,
   font,
-  selectedTheme,
+  junaTheme,
   ...
 }: {
   programs.firefox.profiles.${user}.userChrome = ''
@@ -54,27 +54,27 @@
       --pf-browser-radius: max(5px, calc(var(--pf-window-radius) - (var(--pf-separation) / 2)));
 
       /* colors */
-      --pf-accent-color: ${selectedTheme.colors.base08};
+      --pf-accent-color: ${junaTheme.colors.base08};
       --pf-accent-text-color: color-mix(in srgb, var(--pf-accent-color), var(--pf-text-color) 30%);
       --pf-browser-bgcolor-mix: light-dark(white, black);
       --pf-browser-bgcolor: color-mix(in oklab, var(--pf-accent-color), var(--pf-browser-bgcolor-mix) var(--pf-browser-contrast));
       --pf-browser-bgcolor-transparent: light-dark(rgba(255, 255, 255, 0.6), rgba(0, 0, 0, 0.6));
       --pf-browser-opacity: 50%;
       --pf-browser-contrast: 25%;
-      --pf-sidebar-bgcolor-1: light-dark(${selectedTheme.colors.base06}, ${selectedTheme.colors.base00});
-      --pf-sidebar-bgcolor-2: light-dark(${selectedTheme.colors.base06}, ${selectedTheme.colors.base00});
-      --pf-panel-bgcolor: light-dark(${selectedTheme.colors.base06}, ${selectedTheme.colors.base00});
+      --pf-sidebar-bgcolor-1: light-dark(${junaTheme.colors.base06}, ${junaTheme.colors.base00});
+      --pf-sidebar-bgcolor-2: light-dark(${junaTheme.colors.base06}, ${junaTheme.colors.base00});
+      --pf-panel-bgcolor: light-dark(${junaTheme.colors.base06}, ${junaTheme.colors.base00});
       --pf-panel-bgcolor-transparent: light-dark(rgba(255, 255, 255, 0.875), rgba(25, 26, 26, 0.925));
-      --pf-text-color: ${selectedTheme.colors.base05};
-      --pf-text-color-inactive: ${selectedTheme.colors.base03};
-      --pf-icon-color: light-dark(rgba(91, 91, 102, 0.9), ${selectedTheme.colors.base05});
+      --pf-text-color: ${junaTheme.colors.base05};
+      --pf-text-color-inactive: ${junaTheme.colors.base03};
+      --pf-icon-color: light-dark(rgba(91, 91, 102, 0.9), ${junaTheme.colors.base05});
       --pf-icon-color-active: color-mix(in srgb, var(--pf-icon-color), var(--toolbar-color) 60%);
-      --pf-menu-color: ${selectedTheme.colors.base06};
-      --pf-toolbar-bgcolor: ${selectedTheme.colors.base01};
-      --pf-toolbar-bgcolor-hover: ${selectedTheme.colors.base02};
-      --pf-toolbar-bgcolor-active: ${selectedTheme.colors.base03};
-      --pf-toolbar-bgcolor-inactive: ${selectedTheme.colors.base01};
-      --pf-urlbar-bgcolor: light-dark(${selectedTheme.colors.base06}, ${selectedTheme.colors.base00});
+      --pf-menu-color: ${junaTheme.colors.base06};
+      --pf-toolbar-bgcolor: ${junaTheme.colors.base01};
+      --pf-toolbar-bgcolor-hover: ${junaTheme.colors.base02};
+      --pf-toolbar-bgcolor-active: ${junaTheme.colors.base03};
+      --pf-toolbar-bgcolor-inactive: ${junaTheme.colors.base01};
+      --pf-urlbar-bgcolor: light-dark(${junaTheme.colors.base06}, ${junaTheme.colors.base00});
       --pf-urlbar-bgcolor-transparent: light-dark(rgba(255, 255, 255, 0.875), rgba(25, 26, 26, 0.925));
       --pf-urlbar-border: inset 0 0 0 1px light-dark(rgba(0, 0, 0, 0.125), rgba(255, 255, 255, 0.15)), 0 0 0 1px light-dark(rgba(0, 0, 0, 0.0125), black);
       --pf-border-color: color-mix(in srgb, currentColor, transparent 87%);
@@ -82,9 +82,9 @@
       --pf-shadow-large: 0 4px 8px rgba(0, 0, 0, 0.075), 0 24px 48px rgba(0, 0, 0, 0.175);
 
       /* traffic lights */
-      --pf-tl-min-color: ${selectedTheme.colors.base13};
-      --pf-tl-max-color: ${selectedTheme.colors.base14};
-      --pf-tl-close-color: ${selectedTheme.colors.base11};
+      --pf-tl-min-color: ${junaTheme.colors.base13};
+      --pf-tl-max-color: ${junaTheme.colors.base14};
+      --pf-tl-close-color: ${junaTheme.colors.base11};
       --pf-tl-border: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.15));
       --pf-tl-mono: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.15));
 

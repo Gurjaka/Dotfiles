@@ -48,6 +48,7 @@
     "everforest-wallpapers": {
       "inputs": {
         "nixpkgs": [
+          "juna",
           "nixpkgs"
         ]
       },
@@ -131,11 +132,11 @@
         "zon2nix": "zon2nix"
       },
       "locked": {
-        "lastModified": 1767313275,
-        "narHash": "sha256-yp3n4aKlG1lZDkQl3sDD7smjNjGFeEErVaiQlorzxrk=",
+        "lastModified": 1767821852,
+        "narHash": "sha256-CHjTyd/3ZnletnYcoZfC8wnRqzbZEwkilyx23/swlv8=",
         "owner": "ghostty-org",
         "repo": "ghostty",
-        "rev": "1c2db85aa41c7d929cb23b408229e297dce2758a",
+        "rev": "891f442041f3c767c1c851fb46c1877fe64e6406",
         "type": "github"
       },
       "original": {
@@ -147,6 +148,7 @@
     "gruvbox-wallpapers": {
       "inputs": {
         "nixpkgs": [
+          "juna",
           "nixpkgs"
         ]
       },
@@ -214,11 +216,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1767619743,
-        "narHash": "sha256-N0kK1JqxIjFl7hPAfhkW6C9AO7feYJUWLPyqJO2VuQQ=",
+        "lastModified": 1767811801,
+        "narHash": "sha256-QICeGwbXfqtaOZmgh6BrSBB72drPuHO3pjuyh+x8eIY=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "a65c04965c841eb01ba401f5162f12bc8d52014f",
+        "rev": "c068188a8e5c277f7bc8671557a7568864b57515",
         "type": "github"
       },
       "original": {
@@ -227,9 +229,34 @@
         "type": "github"
       }
     },
+    "juna": {
+      "inputs": {
+        "everforest-wallpapers": "everforest-wallpapers",
+        "gruvbox-wallpapers": "gruvbox-wallpapers",
+        "kanagawa-wallpapers": "kanagawa-wallpapers",
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "nord-wallpapers": "nord-wallpapers"
+      },
+      "locked": {
+        "lastModified": 1767822987,
+        "narHash": "sha256-hH/dT91QE5Opt/5XVRr3fb8XfqQ9Y7+gio1U0FZwzbg=",
+        "ref": "refs/heads/main",
+        "rev": "b65cff78606a4c4e368cbd6bf52d27b391cc8f59",
+        "revCount": 22,
+        "type": "git",
+        "url": "https://codeberg.org/Gurjaka/juna"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://codeberg.org/Gurjaka/juna"
+      }
+    },
     "kanagawa-wallpapers": {
       "inputs": {
         "nixpkgs": [
+          "juna",
           "nixpkgs"
         ]
       },
@@ -249,11 +276,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1767379071,
-        "narHash": "sha256-EgE0pxsrW9jp9YFMkHL9JMXxcqi/OoumPJYwf+Okucw=",
+        "lastModified": 1767767207,
+        "narHash": "sha256-Mj3d3PfwltLmukFal5i3fFt27L6NiKXdBezC1EBuZs4=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "fb7944c166a3b630f177938e478f0378e64ce108",
+        "rev": "5912c1772a44e31bf1c63c0390b90501e5026886",
         "type": "github"
       },
       "original": {
@@ -266,6 +293,7 @@
     "nord-wallpapers": {
       "inputs": {
         "nixpkgs": [
+          "juna",
           "nixpkgs"
         ]
       },
@@ -306,11 +334,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1767547384,
-        "narHash": "sha256-wmE+Z/DKY51BprqVPdmCzH1AH9gvnZi9MM+KAWzgXss=",
+        "lastModified": 1767750085,
+        "narHash": "sha256-z1pDXzvaaDrFOlynMyCDZKPbmvIHBqTH1U2WZONWYwk=",
         "owner": "qtile",
         "repo": "qtile",
-        "rev": "0b1886dd6348a264b6d45711ae0162e2af12ec94",
+        "rev": "8badb082e310a826841f8dc5e2dd1e25932123b8",
         "type": "github"
       },
       "original": {
@@ -322,14 +350,11 @@
     "root": {
       "inputs": {
         "agenix": "agenix",
-        "everforest-wallpapers": "everforest-wallpapers",
         "focus-mode": "focus-mode",
         "ghostty": "ghostty",
-        "gruvbox-wallpapers": "gruvbox-wallpapers",
         "home-manager": "home-manager_3",
-        "kanagawa-wallpapers": "kanagawa-wallpapers",
+        "juna": "juna",
         "nixpkgs": "nixpkgs",
-        "nord-wallpapers": "nord-wallpapers",
         "qtile-extras-flake": "qtile-extras-flake",
         "qtile-flake": "qtile-flake",
         "spicetify-nix": "spicetify-nix"

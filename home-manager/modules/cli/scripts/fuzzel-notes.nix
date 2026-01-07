@@ -1,4 +1,4 @@
-{pkgs}:
+{pkgs, ...}:
 pkgs.writeShellScriptBin "fuzzel-notes" ''
   DIR="$HOME/Documents/Notes"
   mkdir -p "$DIR"

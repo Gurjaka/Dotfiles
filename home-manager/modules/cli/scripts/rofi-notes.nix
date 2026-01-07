@@ -1,4 +1,4 @@
-{pkgs}:
+{pkgs, ...}:
 pkgs.writeShellScriptBin "rofi-notes" ''
   DIR="$HOME/Documents/Notes"
   mkdir -p "$DIR"

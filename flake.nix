@@ -33,14 +33,11 @@
         userName = "Gurjaka"; # define git username
       };
 
-      themes = import ./themes {inherit pkgs;};
-      selectedTheme = themes."${system_settings.colorscheme}";
-
       propagated_args =
         system_settings
         // user_info
         // {
-          inherit inputs themes selectedTheme;
+          inherit inputs;
         };
 
       nixos_modules = with inputs; [
@@ -50,9 +47,11 @@
       ];
 
       homeManager_modules = with inputs; [
+        ./themes/juna.nix
         ./home-manager/home.nix
         spicetify-nix.homeManagerModules.default
         focus-mode.homeManagerModules.default
+        juna.homeManagerModules.default
       ];
     });
   in {
@@ -93,7 +92,7 @@
     };
 
     qtile-flake = {
-      url = "github:qtile/qtile";
+      url = "github:qtile/qtile/";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -117,23 +116,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nord-wallpapers = {
-      url = "git+https://codeberg.org/Gurjaka/Nord-Wallpapers";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    everforest-wallpapers = {
-      url = "git+https://codeberg.org/Gurjaka/Everforest-Wallpapers";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    kanagawa-wallpapers = {
-      url = "git+https://codeberg.org/Gurjaka/Kanagawa-Wallpapers";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    gruvbox-wallpapers = {
-      url = "github:Gurjaka/gruvbox-wallpapers";
+    juna = {
+      url = "git+https://codeberg.org/Gurjaka/juna";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

@@ -1,4 +1,4 @@
-{pkgs}:
+{pkgs, ...}:
 pkgs.writeShellScriptBin "nixflow" ''
   export WORKFLOW=.github/workflows
   mkdir -p $WORKFLOW

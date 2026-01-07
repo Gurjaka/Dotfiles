@@ -2,7 +2,7 @@
   user,
   pkgs,
   font,
-  selectedTheme,
+  junaTheme,
   ...
 }: {
   imports = [
@@ -268,7 +268,7 @@
 
         @-moz-document url(chrome://browser/content/browser.xul), url(about:newtab), url(about:home) {
             :root {
-              --pf-accent-color: ${selectedTheme.colors.base15};            --pf-bg-blur: blur(64px);
+              --pf-accent-color: ${junaTheme.colors.base15};            --pf-bg-blur: blur(64px);
             --pf-border-color: light-dark(rgba(21, 21, 21, 0.15), rgba(255, 255, 255, 0.125)) !important;
             --pf-border-color-alt: light-dark(rgba(21, 21, 21, 0.075), rgba(255, 255, 255, 0.075)) !important;
 

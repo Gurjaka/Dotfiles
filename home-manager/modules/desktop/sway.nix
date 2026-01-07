@@ -1,7 +1,7 @@
 {
   lib,
   pkgs,
-  selectedTheme,
+  junaTheme,
   ...
 }: let
   mod = "mod4";
@@ -64,18 +64,18 @@ in {
       };
       colors = {
         focused = {
-          background = selectedTheme.colors.base02;
-          border = selectedTheme.colors.base10;
-          childBorder = selectedTheme.colors.base10;
-          indicator = selectedTheme.colors.base08;
-          text = selectedTheme.colors.base04;
+          background = junaTheme.colors.base02;
+          border = junaTheme.colors.base10;
+          childBorder = junaTheme.colors.base10;
+          indicator = junaTheme.colors.base08;
+          text = junaTheme.colors.base04;
         };
         unfocused = {
-          background = selectedTheme.colors.base01;
-          border = selectedTheme.colors.base03;
-          childBorder = selectedTheme.colors.base03;
-          indicator = selectedTheme.colors.base09;
-          text = selectedTheme.colors.base04;
+          background = junaTheme.colors.base01;
+          border = junaTheme.colors.base03;
+          childBorder = junaTheme.colors.base03;
+          indicator = junaTheme.colors.base09;
+          text = junaTheme.colors.base04;
         };
       };
       modes = {

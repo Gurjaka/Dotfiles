@@ -1,4 +1,4 @@
-{pkgs}:
+{pkgs, ...}:
 pkgs.writeShellScriptBin "cformat" ''
   cat > .clang-format << 'EOF'
   ---

@@ -7,7 +7,7 @@
 in {
   services = {
     mpd = {
-      enable = true;
+      enable = false;
       musicDirectory = mus;
       network.listenAddress = "any";
       # network.startWhenNeeded = true;

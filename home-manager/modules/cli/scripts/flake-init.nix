@@ -1,4 +1,4 @@
-{pkgs}:
+{pkgs, ...}:
 pkgs.writeShellScriptBin "flake-init" ''
   cat > flake.nix << 'EOF'
   {
