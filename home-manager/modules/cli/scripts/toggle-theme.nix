@@ -48,9 +48,6 @@ in
     echo "Applying configuration for $selected..."
     nh home switch "$FLAKE_DIR"
 
-    find ~/.config/ghostty 2>/dev/null | ${pkgs.entr}/bin/entr pkill -SIGUSR2 ghostty &
-    killall entr || true
-
     swaync-client -rs || true
 
     qtile cmd-obj -o root -f reload_config || true

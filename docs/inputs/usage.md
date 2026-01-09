@@ -6,7 +6,7 @@ Welcome to the cheat sheet of how I actually use my machine on a daily basis —
 
 ## 🖥️ Desktop Environment (Wayland + Qtile) 🎛️🌐
 
-I use **Qtile Wayland** as my main compositor + WM — custom-built with my own config. I’ve decorated it with the 🔷 **Nord theme**, powerline widgets, and intuitive keybindings.
+I use **Qtile Wayland** as my main compositor + WM — custom-built with my own config. It's themed using the Juna system, with 🔷 **Nord** as the default, and features powerline widgets and intuitive keybindings.
 
 ### 📂 Workspace Usage
 

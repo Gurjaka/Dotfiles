@@ -14,15 +14,33 @@ Welcome to the heart of my terminal editing workflow — Neovim, fully pimped an
 
 ## 🎨 Theme & Appearance 🌈
 
-* **Nord** ❄️: The primary theme is Nord, for its cool, clean, and focused aesthetic.
-* **Custom Settings** ⚙️:
+This Neovim setup integrates seamlessly with the global **Juna theming system**. The colorscheme automatically synchronizes with your active system-wide theme, ensuring a consistent look and feel across all applications.
 
-  * `g:nord_contrast = true` 🔳 — enhanced contrast for better readability
-  * `g:nord_borders = false` 🚫 — minimal borders for clean UI
-  * `g:nord_disable_background = false` 🖼️ — keep the background
-  * `g:nord_italic = false` 🚫 — no italics to avoid distractions
-  * `g:nord_uniform_diff_background = true` 🎨 — consistent diff backgrounds
-  * `g:nord_bold = false` ✖️ — subtle bold text
+### Key Features:
+
+*   **Dynamic Theming**: Your Neovim theme will always match your selected Juna theme.
+*   **Automatic Reloading**: When you change your system theme using the `toggle-theme` script, all running Neovim instances will automatically update their colorscheme.
+*   **Default Theme**: By default, the setup uses **Nord** ❄️ for its cool, clean, and focused aesthetic.
+
+### Example Theme Settings (for Nord)
+
+Juna automatically applies theme-specific settings. Here is an example of the settings applied for the Nord theme:
+
+*   `g:nord_contrast = true` 🔳 — enhanced contrast for better readability
+*   `g:nord_borders = false` 🚫 — minimal borders for clean UI
+*   `g:nord_disable_background = false` 🖼️ — keep the background
+*   `g:nord_italic = false` 🚫 — no italics to avoid distractions
+*   `g:nord_uniform_diff_background = true` 🎨 — consistent diff backgrounds
+*   `g:nord_bold = false` ✖️ — subtle bold text
+
+---
+
+## 🧩 Juna Integration
+
+The integration with Juna is configured in the `themes/juna.nix` file and provides several options:
+
+*   `installAllThemes`: Set to `true` to install all available Neovim themes from Juna, allowing for instant theme switching within Neovim.
+*   `themeAutoReload`: Enabled by default, this feature ensures that any theme change at the system level is immediately reflected in all running Neovim instances without requiring a restart.
 
 ---
 

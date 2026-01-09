@@ -22,7 +22,7 @@
         timezone = "Asia/Tbilisi"; # select timezone
         locale = "en_US.UTF-8"; # select locale
         shell = "fish"; # zsh/fish/bash
-        colorscheme = "nord"; # check themes.nix
+        colorscheme = "nord"; # check https://gurjaka.codeberg.page/Juna/themes.html
         font = "JetBrainsMono Nerd Font";
       };
 
@@ -57,6 +57,14 @@
   in {
     formatter = forAllSystems (pkgs: pkgs.alejandra);
 
+    packages = forAllSystems (pkgs: let
+      docs = import ./docs/default.nix {
+        inherit pkgs inputs;
+      };
+    in {
+      docs-html = docs.html;
+    });
+
     nixosConfigurations = mkFlatConfigurations supportedSystems flake_attributes (
       system: systemAttrs: {
         # Host config
@@ -83,6 +91,11 @@
 
     home-manager = {
       url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    ndg = {
+      url = "github:feel-co/ndg";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

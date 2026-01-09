@@ -73,7 +73,7 @@ If you are using secrets (like API tokens, SSH keys, etc.), your dotfiles may in
 
 After setup, verify the following:
 
-* 🎨 Theme applied (Nord)
+* 🎨 Theme applied (defaulting to Nord, managed by Juna)
 * 🧠 Qtile working with custom bar + widgets
 * 🖥️ Terminal (Foot) themed and functional
 * 🐟 Fish or Zsh shell initialized properly

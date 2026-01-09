@@ -132,11 +132,11 @@
         "zon2nix": "zon2nix"
       },
       "locked": {
-        "lastModified": 1767821852,
-        "narHash": "sha256-CHjTyd/3ZnletnYcoZfC8wnRqzbZEwkilyx23/swlv8=",
+        "lastModified": 1767910577,
+        "narHash": "sha256-2V8ygh2QEsTA1DejXYMi23ERpz2Ts+vAenUnKEH5fuM=",
         "owner": "ghostty-org",
         "repo": "ghostty",
-        "rev": "891f442041f3c767c1c851fb46c1877fe64e6406",
+        "rev": "30a2fb685a4a5d2463fbed4d86932061e1d6fa91",
         "type": "github"
       },
       "original": {
@@ -216,11 +216,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1767811801,
-        "narHash": "sha256-QICeGwbXfqtaOZmgh6BrSBB72drPuHO3pjuyh+x8eIY=",
+        "lastModified": 1767909183,
+        "narHash": "sha256-u/bcU0xePi5bgNoRsiqSIwaGBwDilKKFTz3g0hqOBAo=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "c068188a8e5c277f7bc8671557a7568864b57515",
+        "rev": "cd6e96d56ed4b2a779ac73a1227e0bb1519b3509",
         "type": "github"
       },
       "original": {
@@ -234,17 +234,18 @@
         "everforest-wallpapers": "everforest-wallpapers",
         "gruvbox-wallpapers": "gruvbox-wallpapers",
         "kanagawa-wallpapers": "kanagawa-wallpapers",
+        "ndg": "ndg",
         "nixpkgs": [
           "nixpkgs"
         ],
         "nord-wallpapers": "nord-wallpapers"
       },
       "locked": {
-        "lastModified": 1767822987,
-        "narHash": "sha256-hH/dT91QE5Opt/5XVRr3fb8XfqQ9Y7+gio1U0FZwzbg=",
+        "lastModified": 1767916251,
+        "narHash": "sha256-Ojl3UJYclZgjR0w3+s6xQaQwTjUWSNb0Zy/dkYPyno4=",
         "ref": "refs/heads/main",
-        "rev": "b65cff78606a4c4e368cbd6bf52d27b391cc8f59",
-        "revCount": 22,
+        "rev": "c38265c29b04fd3d852703894838c2f9291cf7b5",
+        "revCount": 25,
         "type": "git",
         "url": "https://codeberg.org/Gurjaka/juna"
       },
@@ -272,6 +273,47 @@
       "original": {
         "type": "git",
         "url": "https://codeberg.org/Gurjaka/Kanagawa-Wallpapers"
+      }
+    },
+    "ndg": {
+      "inputs": {
+        "nixpkgs": [
+          "juna",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1767593010,
+        "narHash": "sha256-HBbiH1btKHD4VNc5vINCtifTIJlu6kQnB83x3WnoB4M=",
+        "owner": "feel-co",
+        "repo": "ndg",
+        "rev": "1887ff66e0e3c8bd2eb9f8059421937bd7aa2689",
+        "type": "github"
+      },
+      "original": {
+        "owner": "feel-co",
+        "repo": "ndg",
+        "type": "github"
+      }
+    },
+    "ndg_2": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1767972352,
+        "narHash": "sha256-+8E5833G1oUeOe1x5y3sfG56o9o1ww1NOVrG2V8utiY=",
+        "owner": "feel-co",
+        "repo": "ndg",
+        "rev": "05b763972c24a5be69f0dd891205ee9b2dc7b68a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "feel-co",
+        "repo": "ndg",
+        "type": "github"
       }
     },
     "nixpkgs": {
@@ -354,6 +396,7 @@
         "ghostty": "ghostty",
         "home-manager": "home-manager_3",
         "juna": "juna",
+        "ndg": "ndg_2",
         "nixpkgs": "nixpkgs",
         "qtile-extras-flake": "qtile-extras-flake",
         "qtile-flake": "qtile-flake",

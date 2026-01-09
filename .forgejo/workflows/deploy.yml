@@ -1,27 +1,46 @@
-name: Deploy MkDocs to Codeberg Pages
+name: "Build and deploy documentation"
 
 on:
   push:
     branches:
       - main
+    paths:
+      - .forgejo/workflows/deploy.yml
+      - docs/**
+      - flake.nix
+      - flake.lock
 
 jobs:
-  deploy:
+  publish:
     runs-on: codeberg-small
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: https://github.com/actions/checkout@v4
         with:
-          python-version: '3.x'
+          fetch-depth: 0
 
-      - name: Install MkDocs and dependencies
+      - uses: https://github.com/cachix/install-nix-action@v30
+        with:
+          nix_path: nixpkgs=channel:nixos-unstable
+          extra_nix_config: |
+            substituters = https://cache.nixos.org/ https://dotfiles-web.cachix.org
+            trusted-public-keys = cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= dotfiles-web.cachix.org-1:KOEUMzpjCL8hG4BXjzoKO/1RC6rxeW4DRL82+FCyD7g=
+
+      - name: Build HTML documentation
         run: |
-          pip install mkdocs mkdocs-material
+          nix build .#docs-html -Lv --max-jobs 1 --cores 1
+          mkdir -p ./public
+          cp -rvL result/share/doc/* ./public/
+          touch ./public/.nojekyll
 
-      - name: Deploy MkDocs site
-        run: mkdocs gh-deploy --remote-name origin --remote-branch pages --force
+      - name: Deploy to Codeberg Pages
         env:
-          GITEA_TOKEN: ${{ secrets.GITEA_TOKEN }}
+          CB_TOKEN: ${{ secrets.GITEA_TOKEN }}
+        run: |
+          cd public
+          git init
+          git config user.name "juna-bot"
+          git config user.email "bot@juna.org"
+          git checkout -b pages
+          git add .
+          git commit -m "deploy: ${GITHUB_SHA::8}"
+          git push -f https://Gurjaka:$CB_TOKEN@codeberg.org/Gurjaka/Dotfiles.git pages

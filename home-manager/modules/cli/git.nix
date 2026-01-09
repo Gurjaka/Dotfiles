@@ -17,6 +17,7 @@
       ".direnv/"
       "__pycache__/"
       "result/"
+      "result"
       ".cache/"
       ".ccls-cache/"
       ".clangd"

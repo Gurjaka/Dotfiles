@@ -1,6 +1,6 @@
 <div align="center">
 
-<img alt="Nix-Snowflake" src="docs/assets/nix-snowflake.svg" width="120px"/>
+<img alt="Nix-Snowflake" src="assets/nix-snowflake.svg" width="120px"/>
 
 # <samp>Gurjaka's Dotfiles</samp>
 
@@ -14,8 +14,8 @@
 
 ---
 
-<img alt="Repository Banner" src="docs/assets/banner.jpg" width="900px">
-<img alt="Qtile window manager base" src="docs/assets/qtile_base.png" width="900px">
+<img alt="Repository Banner" src="assets/banner.jpg" width="900px">
+<img alt="Qtile window manager base" src="assets/qtile_base.png" width="900px">
 </div>
 
 ## <samp>🔧 Installation</samp>
@@ -44,7 +44,7 @@ nix run home-manager -- switch --flake ~/Dotfiles#USERNAME
 
 ## 📑 <samp>DETAILS</samp>
 
-<img alt="Qtile floatting" src="docs/assets/qtile_floating.png" width="400px" align="right"/>
+<img alt="Qtile floatting" src="assets/qtile_floating.png" width="400px" align="right"/>
 
 ### <samp>System & Core</samp>
 
@@ -56,7 +56,7 @@ nix run home-manager -- switch --flake ~/Dotfiles#USERNAME
 
 ### <samp>Desktop Applications</samp>
 
-<img alt="Qtile tilling" src="docs/assets/qtile_tiling.png" width="400px" align="right"/>
+<img alt="Qtile tilling" src="assets/qtile_tiling.png" width="400px" align="right"/>
 
 - **Browser**: [Firefox](https://www.firefox.com/)
 - **File Manager**: [Thunar](https://docs.xfce.org/xfce/thunar/start)
@@ -67,37 +67,31 @@ nix run home-manager -- switch --flake ~/Dotfiles#USERNAME
 
 ### <samp>CLI Tools</samp>
 
-<img alt="Qtile floatting2" src="docs/assets/qtile_floating2.png" width="400px" align="right"/>
+<img alt="Qtile floatting2" src="assets/qtile_floating2.png" width="400px" align="right"/>
 
 - **Editor**: [Neovim](https://neovim.io/)
 - **Terminal**: [Foot](https://codeberg.org/dnkl/foot)
 - **File Manager**: [Yazi](https://yazi-rs.github.io/)
 
 <br><br><br>
-## 🎨 <samp>Colors</samp>
-
+## 🎨 <samp>Theming with Juna</samp>
 
 <div align="center">
 <table align="center">
   <tr>
     <td align="center">
       <samp>
-        This configuration blends the <a href="https://www.nordtheme.com/">❄️ Nord</a>
+        These dotfiles are Nord-centric by default,
+        but leverage the powerful <a href="https://codeberg.org/Gurjaka/juna">Juna theming system</a>
+        to provide dynamic and consistent theming across your entire setup.
+        You can easily switch between a variety of available themes specified in Juna.
       </samp>
     </td>
   </tr>
 </table>
-  <table>
-    <tr>
-      <td align="center">
-        <a href="https://www.nordtheme.com/docs/colors-and-palettes" target="_blank">
-          <img src="https://raw.githubusercontent.com/nordtheme/assets/main/static/images/artworks/coloring/cards.svg?sanitize=true" width="400px" alt="Nord color palette cards"/>
-        </a>
-        <p><samp>Nord Palette</samp></p>
-      </td>
-    </tr>
-  </table>
 </div>
+
+For more details on how to manage and switch themes, please refer to the <a href="https://gurjaka.codeberg.page/Dotfiles/theming-guide.html">theming guide</a>.
 
 <p align="center">
   <picture>

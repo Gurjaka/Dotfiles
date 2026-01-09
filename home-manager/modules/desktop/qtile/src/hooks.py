@@ -38,14 +38,7 @@ def autostart() -> None:
         "swaync",
     ]
 
-    notify_cmd = textwrap.dedent(f"""
-        notify-send \
-            "{colors["theme"]} Theme" \
-            "$(sed -n "/{colors["theme"]} = {{/,/}};/s/.*message *= *\\"\\(.*\\)\\";.*/\\1/p" "{home}/Dotfiles/themes/default.nix")" \
-            --icon="{home}/Dotfiles/themes/icons/{colors["theme"]}.svg" \
-            --urgency=normal \
-            --expire-time=5000
-    """).strip()
+
 
     desktop_commands = [APPS["browser"], "discord"]
 
@@ -55,7 +48,7 @@ def autostart() -> None:
     if HOST == "desktop":
         commands.extend(desktop_commands)
 
-    commands.append(notify_cmd)
+
 
     for cmd in commands:
         subprocess.Popen(

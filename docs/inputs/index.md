@@ -2,9 +2,8 @@
 
 <h1>Gurjaka's Dotfiles 🧩✨</h1>
 
-<br><br>
 <strong>Welcome to my personal dotfiles repository!</strong>
-<br><br>
+
 Here you’ll find my <strong>minimal</strong>, <strong>suckless</strong>, and <strong>Wayland-first</strong> configuration for <strong>NixOS</strong> and daily dev tools — carefully crafted to boost <strong>productivity</strong> <strong>speed</strong>, and <strong>maintainability</strong> 🚀💻
 
 </div>
@@ -43,9 +42,9 @@ Here you’ll find my <strong>minimal</strong>, <strong>suckless</strong>, and <
 
 ## 🎨 Theme & Philosophy 🎭🌈
 
-This dotfiles collection is a harmonious blend of aesthetics and function:
+This dotfiles collection is a harmonious blend of aesthetics and function, powered by the [Juna theming system](https://codeberg.org/Gurjaka/juna).
 
-> Visual style inspired by the ❄️ [Nord](https://www.nordtheme.com/) theme’s icy calmness.
+> While the visual style is inspired by the ❄️ [Nord](https://www.nordtheme.com/) theme’s icy calmness (our default), Juna allows for dynamic theme switching across your entire system.
 
 **Core values:**
 
@@ -63,29 +62,6 @@ This dotfiles collection is a harmonious blend of aesthetics and function:
 
 ---
 
-<div align="center">
-  <table>
-    <tr>
-      <td align="center">
-        <a href="https://www.nordtheme.com/colors-and-palettes" target="_blank">
-          <img src="https://raw.githubusercontent.com/nordtheme/assets/main/static/images/artworks/coloring/cards.svg?sanitize=true" width="400px" alt="Nord color palette cards"/>
-        </a>
-        <p><samp>Nord Palette</samp></p>
-      </td>
-    </tr>
-  </table>
-</div>
-
-<p align="center">
-  <picture>
-    <source srcset="https://raw.githubusercontent.com/nordtheme/assets/main/static/images/elements/separators/iceberg/footer/dark/spaced.svg?sanitize=true" width="100%" media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)" />
-    <source srcset="https://raw.githubusercontent.com/nordtheme/assets/main/static/images/elements/separators/iceberg/footer/light/spaced.svg?sanitize=true" width="100%" media="(prefers-color-scheme: dark)" />
-    <img src="https://raw.githubusercontent.com/nordtheme/assets/main/static/images/elements/separators/iceberg/footer/dark/spaced.svg?sanitize=true" width="100%" />
-  </picture>
-</p>
-
----
-
 ## 🚀 What’s Next?
 
 Dive into the sections to explore:
@@ -98,4 +74,4 @@ Dive into the sections to explore:
 
 ---
 
-*— Gurami Esartia ✌️*
+*— Gurjaka ✌️*

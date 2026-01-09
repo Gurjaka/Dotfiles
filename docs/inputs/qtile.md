@@ -1,6 +1,6 @@
 # Qtile Window Manager 🪟⚡
 
-This is the heart of my keyboard-driven workflow: **Qtile**, a dynamic tiling window manager written in Python 🐍 — customized heavily to work perfectly with Wayland 🚀 and my NixOS setup ❄️.
+This is the heart of my keyboard-driven workflow: **Qtile**, a dynamic tiling window manager written in Python 🐍 — customized heavily to work perfectly with Wayland 🚀 and my NixOS setup ❄️. It integrates seamlessly with the Juna theming system, ensuring a consistent and dynamic visual experience.
 
 ---
 

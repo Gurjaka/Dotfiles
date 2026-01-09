@@ -42,7 +42,10 @@
 
       fuzzel.enable = true;
 
-      ghostty.enable = true;
+      ghostty = {
+        enable = false;
+        liveThemeReload = true;
+      };
 
       kitty.enable = true;
 
