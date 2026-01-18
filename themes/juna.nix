@@ -1,4 +1,5 @@
 {
+  pkgs,
   colorscheme,
   shell,
   ...
@@ -30,14 +31,17 @@
     };
 
     desktop = {
-      alacritty.enable = true;
+      alacritty = {
+        enable = true;
+        forceJunaOverride = true;
+      };
 
       flameshot.enable = true;
 
       foot = {
         enable = true;
         liveThemeReload = true;
-        userShell = "/usr/bin/env ${shell}";
+        userShell = "${pkgs.${shell}}/bin/${shell}";
       };
 
       fuzzel.enable = true;

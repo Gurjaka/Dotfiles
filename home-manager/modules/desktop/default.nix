@@ -26,6 +26,7 @@
   home.packages = with pkgs; [
     # File Management
     eog
+    localsend
     qbittorrent
     thunar
 
@@ -41,5 +42,8 @@
     # Networking
     networkmanagerapplet
     wl-clipboard
+
+    # Communication
+    telegram-desktop
   ];
 }

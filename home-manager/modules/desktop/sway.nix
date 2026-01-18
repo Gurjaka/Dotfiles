@@ -1,14 +1,14 @@
 {
   lib,
+  config,
   pkgs,
   junaTheme,
   ...
 }: let
   mod = "mod4";
-  swayEnabled = false;
 in {
   wayland.windowManager.sway = {
-    enable = swayEnabled;
+    enable = false;
     wrapperFeatures.gtk = true;
     xwayland = true;
     systemd.enable = false;
@@ -183,11 +183,9 @@ in {
   };
 
   home.packages = with pkgs;
-    if swayEnabled
-    then [
+    lib.mkIf config.wayland.windowManager.sway.enable [
       swaybg
       swayidle
       swaylock-effects
-    ]
-    else [];
+    ];
 }

@@ -118,7 +118,7 @@ def create_keys():
         EzKey(
             "M-S-s",
             lazy.spawn(
-                "flameshot gui -c && wl-paste --type image/png > /tmp/clip.png",
+                "flameshot gui -r | tee /tmp/clip.png | wl-copy",
                 shell=True,
             ),
         ),

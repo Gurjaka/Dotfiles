@@ -95,7 +95,7 @@
     };
 
     ndg = {
-      url = "github:feel-co/ndg";
+      url = "github:feel-co/ndg/05b763972c24a5be69f0dd891205ee9b2dc7b68a";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -105,7 +105,7 @@
     };
 
     qtile-flake = {
-      url = "github:qtile/qtile/";
+      url = "github:qtile/qtile";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

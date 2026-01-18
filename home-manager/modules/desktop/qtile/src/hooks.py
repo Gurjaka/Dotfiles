@@ -1,9 +1,6 @@
-from os.path import expanduser
 import subprocess
-import textwrap
 
 from libqtile import hook
-from theme import colors
 
 
 # Startup hook
@@ -15,8 +12,6 @@ def autostart() -> None:
     """
     from config import APPS, HOST, IS_WAYLAND
 
-    home = expanduser("~")
-
     base_commands = [
         "systemctl --user restart pipewire",
         "systemctl --user restart app-com.mitchellh.ghostty.service",
@@ -26,7 +21,6 @@ def autostart() -> None:
         "focus-mode",
         "mpDris2",
         "mpd-notify",
-        # f"conky -c {home}/.config/conky/conky-qtile.conf -U",
     ]
 
     wayland_commands = [
@@ -38,8 +32,6 @@ def autostart() -> None:
         "swaync",
     ]
 
-
-
     desktop_commands = [APPS["browser"], "discord"]
 
     commands = base_commands
@@ -47,8 +39,6 @@ def autostart() -> None:
         commands.extend(wayland_commands)
     if HOST == "desktop":
         commands.extend(desktop_commands)
-
-
 
     for cmd in commands:
         subprocess.Popen(
@@ -67,5 +57,16 @@ def force_fullscreen(client) -> None:
     """
     from config import FULLSCREEN_RULES
 
-    if any(client.match(rule) for rule in FULLSCREEN_RULES):
+    if not type(FULLSCREEN_RULES) == dict:
+        return
+
+    if client.name in FULLSCREEN_RULES.get("name", []):
         client.fullscreen = True
+        return
+
+    wm_class = client.get_wm_class()
+    if wm_class:
+        for cls in wm_class:
+            if cls in FULLSCREEN_RULES.get("wm_class", []):
+                client.fullscreen = True
+                return

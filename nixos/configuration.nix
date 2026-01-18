@@ -36,7 +36,7 @@
   };
 
   nix = {
-    gc.automatic = true;
+    gc.automatic = false;
     settings = {
       experimental-features = [
         "nix-command"

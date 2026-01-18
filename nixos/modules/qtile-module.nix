@@ -12,6 +12,6 @@ in {
   services.xserver.windowManager.qtile = {
     enable = true;
     package = inputs.qtile-flake.packages.${pkgs.stdenv.hostPlatform.system}.default;
-    extraPackages = [qtile-extras-flake];
+    extraPackages = ps: [qtile-extras-flake];
   };
 }

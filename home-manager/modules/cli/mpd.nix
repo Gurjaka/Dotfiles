@@ -1,5 +1,6 @@
 {
   pkgs,
+  lib,
   config,
   ...
 }: let
@@ -7,7 +8,7 @@
 in {
   services = {
     mpd = {
-      enable = false;
+      enable = true;
       musicDirectory = mus;
       network.listenAddress = "any";
       # network.startWhenNeeded = true;
@@ -22,22 +23,24 @@ in {
   };
 
   home.packages = with pkgs; [mpdris2];
-  xdg.configFile."mpDris2/mpDris2.conf".text = ''
-    [Connection]
-    music_dir = ${mus}
+  xdg.configFile = lib.mkIf config.services.mpd.enable {
+    "mpDris2/mpDris2.conf".text = ''
+      [Connection]
+      music_dir = ${mus}
 
-    [Bling]
-    notify = False
-    notify_paused = True
-    mmkeys = True
-    cdprev = True
+      [Bling]
+      notify = False
+      notify_paused = True
+      mmkeys = True
+      cdprev = True
 
-    [Notify]
-    urgency = 0
-    timeout = -1
-    summary =
-    body =
-    paused_summary =
-    paused_body =
-  '';
+      [Notify]
+      urgency = 0
+      timeout = -1
+      summary =
+      body =
+      paused_summary =
+      paused_body =
+    '';
+  };
 }

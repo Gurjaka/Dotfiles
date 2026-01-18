@@ -29,6 +29,12 @@
           style = "Bold Italic";
         };
       };
+
+      # For juna testing
+      colors.primary = {
+        background = "#e5e9f0";
+        foreground = "#2e3440";
+      };
     };
   };
 }

@@ -8,7 +8,10 @@
         showStartupLaunchMessage = false;
         disabledGrimWarning = true;
         showDesktopNotification = false;
+        useGrimAdapter = true;
       };
     };
   };
+
+  home.packages = [pkgs.grim];
 }
