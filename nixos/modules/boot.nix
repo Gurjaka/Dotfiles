@@ -5,6 +5,7 @@
 }: {
   boot = {
     tmp.cleanOnBoot = true;
+
     loader = {
       efi.canTouchEfiVariables = true;
       systemd-boot = {
@@ -12,6 +13,7 @@
         configurationLimit = 10;
       };
     };
+
     # Set Xanmod kernel
     kernelPackages =
       if drivers == "amd"

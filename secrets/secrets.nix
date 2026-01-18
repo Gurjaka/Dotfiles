@@ -11,4 +11,6 @@ in {
   "ente_keys.age".publicKeys = users ++ systems;
   "discord_token.age".publicKeys = users ++ systems;
   "qdrant_info.age".publicKeys = users ++ systems;
+  "bt-master.age".publicKeys = users ++ systems;
+  "bt-vault.age".publicKeys = users ++ systems;
 }

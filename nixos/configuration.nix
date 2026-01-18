@@ -1,4 +1,5 @@
 {
+  lib,
   inputs,
   drivers,
   host,
@@ -22,6 +23,7 @@
     ./modules/polkit.nix
     ./modules/gaming.nix
     ./modules/vm.nix
+    ./modules/qtile-module.nix
   ];
 
   fileSystems = {
@@ -34,7 +36,7 @@
   };
 
   nix = {
-    # gc.automatic = true;
+    gc.automatic = true;
     settings = {
       experimental-features = [
         "nix-command"
@@ -59,20 +61,16 @@
 
   # Laptop battery settings
   services = {
-    thermald.enable =
-      if host == "laptop"
-      then true
-      else false;
+    thermald.enable = lib.mkIf (host == "laptop") true;
+
     auto-cpufreq = {
-      enable =
-        if host == "laptop"
-        then true
-        else false;
+      enable = lib.mkIf (host == "laptop") true;
       settings = {
         charger = {
           governor = "performance";
           turbo = "auto";
         };
+
         battery = {
           governor = "powersave";
           turbo = "auto";

@@ -12,7 +12,7 @@
       "networkmanager"
       "gamemode"
     ]; # Enable ‘sudo’ for the user.
-    # Enable zsh for user
+
     shell = pkgs.${shell};
   };
 }

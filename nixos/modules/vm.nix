@@ -1,9 +1,4 @@
 {pkgs, ...}: {
-  environment.systemPackages = with pkgs; [
-    qemu
-    qemu_kvm
-    adwaita-icon-theme
-  ];
   programs.virt-manager.enable = true;
 
   services = {
@@ -21,4 +16,10 @@
       };
     };
   };
+
+  environment.systemPackages = with pkgs; [
+    qemu
+    qemu_kvm
+    adwaita-icon-theme
+  ];
 }
