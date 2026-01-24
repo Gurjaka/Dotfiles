@@ -70,3 +70,14 @@ def force_fullscreen(client) -> None:
             if cls in FULLSCREEN_RULES.get("wm_class", []):
                 client.fullscreen = True
                 return
+
+
+@hook.subscribe.client_managed
+def floating_windows_front(client) -> None:
+    """
+    Floating windows spawn below others (exclusive to wayland)
+    With this function we force floating windows to spawn front
+    """
+
+    if client.floating:
+        client.keep_above(enable=True)

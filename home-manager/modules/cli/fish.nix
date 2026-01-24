@@ -4,7 +4,6 @@
     interactiveShellInit = ''
       set fish_greeting # Disable greeting
       direnv hook fish | source
-      COMPLETE=fish tms | source
     '';
     loginShellInit = ''
       ssh-add

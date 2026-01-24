@@ -15,6 +15,8 @@
         "file://${home}/Documents"
         "file://${home}/Dotfiles"
         "file://${home}/Downloads"
+        "file://${home}/Dev"
+        "file://${home}/Music"
       ];
     };
 

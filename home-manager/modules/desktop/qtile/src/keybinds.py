@@ -74,15 +74,6 @@ def create_keys():
         EzKey("M-b", lazy.spawn(APPS["browser"]), desc="Exec browser"),
         EzKey("M-c", lazy.spawn(APPS["editor"]), desc="Exec editor"),
         EzKey(
-            "M-t",
-            lazy.spawn(
-                "footclient -e sh -c 'foot_live_reload & tms'"
-                if APPS["terminal"] == "footclient"
-                else f"{APPS['terminal']} -e tms",
-            ),
-            desc="Exec Tmux sessionizer",
-        ),
-        EzKey(
             "M-<Tab>",
             lazy.spawn(APPS["notification_center"]),
             desc="Exec notification center",
@@ -92,6 +83,11 @@ def create_keys():
             "M-S-n",
             lazy.spawn(f"{APPS['launcher']}-notes"),
             desc="Spawn rofi with notes script",
+        ),
+        EzKey(
+            "M-t",
+            lazy.spawn("fuzzy-tmux"),
+            desc="Exec custom fuzzy tmux-sessionizer script",
         ),
         EzKey(
             "M-C-t",

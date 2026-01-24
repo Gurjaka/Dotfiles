@@ -1,6 +1,6 @@
 {
   userEmail,
-  userName,
+  userGit,
   ...
 }: {
   programs.git = {
@@ -9,7 +9,7 @@
     settings = {
       user = {
         email = userEmail;
-        name = userName;
+        name = userGit;
       };
     };
     ignores = [

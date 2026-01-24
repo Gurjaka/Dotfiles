@@ -1,3 +1,6 @@
 __pycache__/
 wallpapers/
 site/
+.envrc
+.direnv
+result*

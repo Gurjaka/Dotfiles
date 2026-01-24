@@ -1,5 +1,7 @@
 {
   pkgs,
+  lib,
+  config,
   colorscheme,
   shell,
   ...
@@ -47,7 +49,8 @@
       fuzzel.enable = true;
 
       ghostty = {
-        enable = false;
+        enable = lib.mkIf config.programs.ghostty.enable true;
+        installAllThemes = true;
         liveThemeReload = true;
       };
 

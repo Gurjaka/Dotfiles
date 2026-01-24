@@ -3,11 +3,11 @@
   pkgs,
   ...
 }: let
-  qtile-extras-flake = pkgs.python3Packages.qtile-extras.overridePythonAttrs (oldAttrs: {
+  qtile-extras-flake = pkgs.python3Packages.qtile-extras.overridePythonAttrs {
     src = inputs.qtile-extras-flake.outPath;
     doCheck = false;
     patches = [];
-  });
+  };
 in {
   services.xserver.windowManager.qtile = {
     enable = true;

@@ -14,7 +14,7 @@
     vimAlias = true;
     vimdiffAlias = true;
 
-    extraLuaConfig = builtins.readFile ./init.lua;
+    initLua = builtins.readFile ./init.lua;
 
     plugins = with pkgs.vimPlugins; [
       # UI plugins

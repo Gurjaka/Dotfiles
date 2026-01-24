@@ -7,80 +7,99 @@
     home-manager,
     ...
   } @ inputs: let
-    supportedSystems = ["x86_64-linux"]; # System architecture
+    supportedSystems = ["x86_64-linux"];
 
     forAllSystems = f: nixpkgs.lib.genAttrs supportedSystems (system: f nixpkgs.legacyPackages.${system});
 
     mkFlatConfigurations = systems: attrs: mapFn:
-      nixpkgs.lib.foldl (acc: system: acc // (mapFn system attrs.${system})) {} systems;
+      nixpkgs.lib.foldl (acc: system: acc // (mapFn system attrs)) {} systems;
 
-    flake_attributes = forAllSystems (pkgs: rec {
-      # System settings
-      system_settings = {
-        host = "desktop"; # select hostname desktop/laptop
-        drivers = "amd"; # select drivers amd/nvidia/intel
-        timezone = "Asia/Tbilisi"; # select timezone
-        locale = "en_US.UTF-8"; # select locale
-        shell = "fish"; # zsh/fish/bash
-        colorscheme = "nord"; # check https://gurjaka.codeberg.page/Juna/themes.html
+    flakeAttrs = rec {
+      systemSettings = {
+        host = "desktop";
+        drivers = "amd";
+        timezone = "Asia/Tbilisi";
+        locale = "en_US.UTF-8";
+        shell = "fish";
+        colorscheme = "nord";
         font = "JetBrainsMono Nerd Font";
       };
 
-      # User info
-      user_info = {
-        user = "gurami"; # select user
-        userEmail = "esartia.gurika@gmail.com"; # define git email
-        userName = "Gurjaka"; # define git username
+      userInfo = {
+        user = "gurami";
+        userEmail = "esartia.gurika@gmail.com";
+        userGit = "Gurjaka";
       };
 
-      propagated_args =
-        system_settings
-        // user_info
-        // {
+      propagatedArgs =
+        {
           inherit inputs;
-        };
+        }
+        // systemSettings
+        // userInfo;
 
-      nixos_modules = with inputs; [
+      nixosModules = with inputs; [
         ./nixos/configuration.nix
         ./secrets
         agenix.nixosModules.default
       ];
 
-      homeManager_modules = with inputs; [
+      homeManagerModules = with inputs; [
         ./themes/juna.nix
         ./home-manager/home.nix
-        spicetify-nix.homeManagerModules.default
         focus-mode.homeManagerModules.default
         juna.homeManagerModules.default
       ];
-    });
+    };
   in {
     formatter = forAllSystems (pkgs: pkgs.alejandra);
 
-    packages = forAllSystems (pkgs: let
-      docs = import ./docs/default.nix {
-        inherit pkgs inputs;
-      };
-    in {
-      docs-html = docs.html;
+    packages = forAllSystems (pkgs: {
+      docsHtml = (import ./docs/default.nix {inherit pkgs inputs;}).html;
+
+      testDocs = pkgs.writeScriptBin "test-docs" ''
+        PROJECT_ROOT=$(git rev-parse --show-toplevel 2>/dev/null)
+
+        if [[ -z "$PROJECT_ROOT" ]]; then
+          echo -e "''${BOLD}''${RED}Error: Not inside a Git repository.''${RESET}"
+          exit 1
+        fi
+
+        nix build $PROJECT_ROOT#docsHtml --out-link $PROJECT_ROOT/result
+
+        ${pkgs.live-server}/bin/live-server $PROJECT_ROOT/result/share/doc -o --hard
+      '';
+
+      cachixPush = pkgs.writeScriptBin "cachix-push" ''
+        ${pkgs.cachix}/bin/cachix push dotfiles-web \
+          ${self.packages.${pkgs.stdenv.hostPlatform.system}.docsHtml}
+      '';
     });
 
-    nixosConfigurations = mkFlatConfigurations supportedSystems flake_attributes (
-      system: systemAttrs: {
-        # Host config
-        "${systemAttrs.system_settings.host}" = nixpkgs.lib.nixosSystem {
-          specialArgs = systemAttrs.propagated_args;
-          modules = systemAttrs.nixos_modules;
+    devShells = forAllSystems (pkgs: {
+      default = pkgs.mkShell {
+        packages = with self.packages.${pkgs.stdenv.hostPlatform.system}; [
+          testDocs
+          cachixPush
+        ];
+      };
+    });
+
+    nixosConfigurations = mkFlatConfigurations supportedSystems flakeAttrs (
+      system: sysAttrs: {
+        ${sysAttrs.systemSettings.host} = nixpkgs.lib.nixosSystem {
+          specialArgs = sysAttrs.propagatedArgs;
+          modules = sysAttrs.nixosModules;
         };
       }
     );
 
-    homeConfigurations = mkFlatConfigurations supportedSystems flake_attributes (
-      system: systemAttrs: {
-        ${systemAttrs.user_info.user} = home-manager.lib.homeManagerConfiguration {
+    homeConfigurations = mkFlatConfigurations supportedSystems flakeAttrs (
+      system: sysAttrs: {
+        ${sysAttrs.userInfo.user} = home-manager.lib.homeManagerConfiguration {
           pkgs = nixpkgs.legacyPackages.${system};
-          modules = systemAttrs.homeManager_modules;
-          extraSpecialArgs = systemAttrs.propagated_args;
+          modules = sysAttrs.homeManagerModules;
+          extraSpecialArgs = sysAttrs.propagatedArgs;
         };
       }
     );
@@ -134,9 +153,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    spicetify-nix = {
-      url = "github:Gerg-L/spicetify-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # juna = {
+    #   url = "git+file:///home/gurami/Dev/juna";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
   };
 }

@@ -1,7 +1,9 @@
 {
   pkgs,
   lib,
+  config,
   junaAllThemes,
+  junaTheme,
   colorscheme,
   ...
 }: {
@@ -20,7 +22,7 @@
 
     importFile = file:
       import (dir + "/${file}") {
-        inherit pkgs lib junaAllThemes colorscheme;
+        inherit pkgs lib junaAllThemes junaTheme colorscheme config;
       };
 
     packages = map importFile nixFiles;
