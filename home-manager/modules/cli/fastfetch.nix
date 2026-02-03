@@ -3,91 +3,91 @@
     enable = true;
     settings = {
       "$schema" = "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json";
+      logo = {
+        type = "small";
+        padding = {
+          top = 1;
+        };
+      };
       display = {
-        separator = " : ";
+        separator = " ";
       };
       modules = [
         {
+          key = "╭───────────╮";
           type = "custom";
-          format = "┌──────────────────────────────────────────┐";
         }
         {
-          type = "os";
-          key = "   OS";
-          keyColor = "red";
-        }
-        {
-          type = "kernel";
-          key = "   Kernel";
-          keyColor = "red";
-        }
-        {
-          type = "packages";
-          key = "   Packages";
-          keyColor = "green";
-        }
-        {
-          type = "display";
-          key = "  󰍹 Display";
-          keyColor = "green";
-        }
-        {
-          type = "wm";
-          key = "  󱂬 WM";
-          keyColor = "yellow";
-        }
-        {
-          type = "terminal";
-          key = "   Terminal";
-          keyColor = "yellow";
-        }
-        {
-          type = "custom";
-          format = "└──────────────────────────────────────────┘";
-        }
-        "break"
-        {
+          key = "│ {#31} user    {#keys}│";
           type = "title";
-          key = "  ";
+          format = "{user-name}";
         }
         {
-          type = "custom";
-          format = "┌──────────────────────────────────────────┐";
+          key = "│ {#32}󰇅 hname   {#keys}│";
+          type = "title";
+          format = "{host-name}";
         }
         {
+          type = "command";
+          key = "│ {#33}󱦟 os age  {#keys}│";
+          keyColor = "magenta";
+          text = "printf \"\\e[0m%s days\\e[0m\" \"$(( ($(date +%s) - $(stat -c %W /)) / 86400 ))\"";
+        }
+        {
+          key = "│ {#34}󰅐 uptime  {#keys}│";
+          type = "uptime";
+        }
+        {
+          key = "│ {#34}{icon} distro  {#keys}│";
+          type = "os";
+        }
+        {
+          key = "│ {#35} kernel  {#keys}│";
+          type = "kernel";
+        }
+        {
+          key = "│ {#36} wm      {#keys}│";
+          type = "wm";
+        }
+        {
+          key = "│ {#36}󰇄 desktop {#keys}│";
+          type = "de";
+        }
+        {
+          key = "│ {#31} term    {#keys}│";
+          type = "terminal";
+        }
+        {
+          key = "│ {#32} shell   {#keys}│";
+          type = "shell";
+        }
+        {
+          key = "│ {#33}󰍛 cpu     {#keys}│";
           type = "cpu";
-          format = "{1}";
-          key = "   CPU";
-          keyColor = "blue";
+          showPeCoreCount = true;
         }
         {
-          type = "gpu";
-          format = "{2}";
-          key = "   GPU";
-          keyColor = "blue";
+          key = "│ {#34}󰉉 disk    {#keys}│";
+          type = "disk";
+          folders = "/";
         }
         {
-          type = "gpu";
-          format = "{3}";
-          key = "   GPU Driver";
-          keyColor = "magenta";
-        }
-        {
+          key = "│ {#36} memory  {#keys}│";
           type = "memory";
-          key = "  󰍛 Memory";
-          keyColor = "magenta";
         }
         {
+          key = "├───────────┤";
           type = "custom";
-          format = "└──────────────────────────────────────────┘";
         }
-        "break"
         {
+          key = "│ {#39} colors  {#keys}│";
           type = "colors";
-          paddingLeft = 2;
           symbol = "circle";
         }
-        "break"
+        {
+          key = "╰───────────╯";
+          type = "custom";
+        }
       ];
     };
   };

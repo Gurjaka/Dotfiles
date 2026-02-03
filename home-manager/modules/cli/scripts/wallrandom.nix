@@ -2,19 +2,29 @@
 pkgs.writeShellScriptBin "wallrandom" ''
   set -e
 
-  FLAKE=$HOME/Dotfiles/flake.nix
-  FLAKE_DIR=$HOME/Dotfiles
+  FLAKE="$HOME/Dotfiles/flake.nix"
 
   # Detect current theme
   current=$(grep 'colorscheme = "' "$FLAKE" | sed -E 's/.*"([^"]+)".*/\1/')
 
-  DIR=$HOME/.config/wallpapers/$current
-  PICS=($(ls ''${DIR}))
+  DIR="$HOME/.config/wallpapers/$current"
 
-  RANDOMPICS=''${PICS[ $RANDOM % ''${#PICS[@]} ]}
+  shopt -s nullglob
+  PICS=("$DIR"/*.{jpg,jpeg,png,webp})
 
-  ${pkgs.swww}/bin/swww query || swww-daemon
+  if [ ''${#PICS[@]} -eq 0 ]; then
+    echo "No wallpapers found in $DIR"
+    exit 1
+  fi
 
-  #change-wallpaper using swww
-  ${pkgs.swww}/bin/swww img ''${DIR}/''${RANDOMPICS} --transition-fps 165 --transition-type grow  --transition-pos 0.2,0.2 --transition-duration 1
+  RANDOMPICS=''${PICS[RANDOM % ''${#PICS[@]}]}
+
+  ${pkgs.swww}/bin/swww query || ${pkgs.swww}/bin/swww-daemon
+
+  # 3. Always quote your variables to handle the '&' and spaces
+  ${pkgs.swww}/bin/swww img "$RANDOMPICS" \
+    --transition-fps 165 \
+    --transition-type grow \
+    --transition-pos 0.2,0.2 \
+    --transition-duration 1
 ''

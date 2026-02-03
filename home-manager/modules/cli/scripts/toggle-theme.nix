@@ -26,6 +26,10 @@ in
         "everforest") icon="🌲" ;;
         "kanagawa") icon="🌸" ;;
         "gruvbox") icon="🔥" ;;
+        "catppuccin") icon="🐱" ;;
+        "rose-pine") icon="🌷" ;;
+        "tokyonight") icon="🌃" ;;
+        "solarized") icon="🌊" ;;
         *) icon="🎨" ;;
       esac
 
@@ -38,7 +42,7 @@ in
 
     selected_with_icon=$(echo -e "$themed_list" | ${pkgs.fuzzel}/bin/fuzzel --dmenu --prompt "Select theme: ")
 
-    selected=$(echo "$selected_with_icon" | sed 's/^[^[:space:]]* //' | sed 's/ (current)$//')
+    selected=$(echo "$selected_with_icon" | sed 's/ (current)$//' | awk '{print $2}')
 
     [ -z "$selected" ] && exit 0
     [ "$selected" = "$current" ] && exit 0

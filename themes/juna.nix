@@ -9,6 +9,7 @@
   juna = {
     enable = true;
     theme = colorscheme;
+    forceJunaOptions = true;
 
     wallpapers = {
       enable = true;
@@ -33,10 +34,7 @@
     };
 
     desktop = {
-      alacritty = {
-        enable = true;
-        forceJunaOverride = true;
-      };
+      alacritty.enable = true;
 
       flameshot.enable = true;
 

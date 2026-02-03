@@ -133,7 +133,7 @@
         "svg.context-properties.content.enabled" = true;
         "general.autoScroll" = true;
         "sidebar.verticalTabs" = true;
-        "sidebar.visibility" = "always-show";
+        "sidebar.visibility" = "hide-sidebar";
 
         # UserPrefs
         "browser.startup.page" = 3;

@@ -49,27 +49,27 @@ def autostart() -> None:
         )
 
 
-@hook.subscribe.client_managed
-def force_fullscreen(client) -> None:
-    """
-    Some clients won't start fullscreen (exclusive to wayland)
-    With this function we force clients defined in FULLSCREEN_RULES to enter fullscreen
-    """
-    from config import FULLSCREEN_RULES
-
-    if not type(FULLSCREEN_RULES) == dict:
-        return
-
-    if client.name in FULLSCREEN_RULES.get("name", []):
-        client.fullscreen = True
-        return
-
-    wm_class = client.get_wm_class()
-    if wm_class:
-        for cls in wm_class:
-            if cls in FULLSCREEN_RULES.get("wm_class", []):
-                client.fullscreen = True
-                return
+# @hook.subscribe.client_managed
+# def force_fullscreen(client) -> None:
+#     """
+#     Some clients won't start fullscreen (exclusive to wayland)
+#     With this function we force clients defined in FULLSCREEN_RULES to enter fullscreen
+#     """
+#     from config import FULLSCREEN_RULES
+#
+#     if not type(FULLSCREEN_RULES) == dict:
+#         return
+#
+#     if client.name in FULLSCREEN_RULES.get("name", []):
+#         client.fullscreen = True
+#         return
+#
+#     wm_class = client.get_wm_class()
+#     if wm_class:
+#         for cls in wm_class:
+#             if cls in FULLSCREEN_RULES.get("wm_class", []):
+#                 client.fullscreen = True
+#                 return
 
 
 @hook.subscribe.client_managed

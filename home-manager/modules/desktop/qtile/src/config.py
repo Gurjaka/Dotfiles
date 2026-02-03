@@ -5,7 +5,7 @@ import socket
 # even if they are not directly called as functions within this file.
 # The `noqa: F401` suppresses linter warnings for these framework-specific usages.
 from groups import create_groups
-from hooks import autostart, force_fullscreen  # noqa: F401
+from hooks import autostart  # noqa: F401
 from input import get_mouse_config, get_wl_input_rules
 from keybinds import create_keys
 from layouts import floating_layout, layouts  # noqa: F401
