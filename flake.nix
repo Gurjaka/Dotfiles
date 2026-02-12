@@ -157,5 +157,10 @@
     #   url = "git+file:///home/gurami/Dev/juna";
     #   inputs.nixpkgs.follows = "nixpkgs";
     # };
+
+    mpd-rpc = {
+      url = "git+https://codeberg.org/Gurjaka/mpd-rpc";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 }

@@ -6,7 +6,7 @@
     };
     font = {
       name = font;
-      size = 12;
+      size = 13;
     };
     settings = {
       text_composition_strategy = "legacy";

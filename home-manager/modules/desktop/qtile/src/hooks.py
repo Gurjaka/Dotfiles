@@ -21,6 +21,7 @@ def autostart() -> None:
         "focus-mode",
         "mpDris2",
         "mpd-notify",
+        "mpd-rpc",
     ]
 
     wayland_commands = [

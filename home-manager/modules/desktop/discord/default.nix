@@ -1,4 +1,5 @@
 {
+  inputs,
   pkgs,
   junaTheme,
   font,
@@ -9,6 +10,7 @@
     (pkgs.discord.override {
       withVencord = true;
     })
+    inputs.mpd-rpc.packages."${pkgs.stdenv.hostPlatform.system}".default
   ];
   xdg.configFile."Vencord/themes/theme.css".text = ''
     @import url('https://refact0r.github.io/midnight-discord/build/midnight.css');

@@ -11,6 +11,8 @@
         email = userEmail;
         name = userGit;
       };
+      pull.rebase = true;
+      push.autoSetupRemote = true;
     };
     ignores = [
       ".envrc"
