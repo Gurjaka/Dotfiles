@@ -1,6 +1,6 @@
-# 🎨 Juna Theming System
+# Juna Theming System
 
-This project uses [Juna](https://codeberg.org/Gurjaka/juna) to manage colorschemes across the entire system. Juna provides a collection of themes that are applied to GTK, command-line tools, and desktop applications automatically.
+This project uses [Juna](https://codeberg.org/juna-lab/juna) to manage colorschemes across the entire system. Juna provides a collection of themes that are applied to GTK, command-line tools, and desktop applications automatically.
 
 ## Changing Themes
 
@@ -20,14 +20,8 @@ This will open a menu (using `fuzzel`) that lists all the available themes. Sele
 
 Juna provides a variety of themes. You can see the full list of available themes by running `toggle-theme`.
 
-The theme switcher will display the available themes with an icon:
-
--   ❄️ Nord
--   🌲 Everforest
--   🌸 Kanagawa
--   🔥 Gruvbox
--   🎨 Other themes
+The theme switcher will display the available themes with an icon.
 
 ## Adding New Themes
 
-Currently, themes are managed by the Juna flake. To add a new theme, you would need to contribute to the [Juna](https://codeberg.org/Gurjaka/juna) project itself.
+Currently, themes are managed by the Juna flake. To add a new theme, you would need to contribute to the [Juna](https://codeberg.org/juna-lab/juna) project itself.

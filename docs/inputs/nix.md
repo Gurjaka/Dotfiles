@@ -1,56 +1,56 @@
-# Nix & Flakes ⚙️❄️✨
+# Nix & Flakes
 
-My entire system and user environment are declaratively managed with **Nix** — the ultimate package manager and build system that brings reproducibility, reliability, and insane flexibility. 🔥🛠️💻
-
----
-
-## 🔥 Why Nix? 🚀
-
-* **Declarative Configuration** 📜✍️
-  Everything is described in code — from system services 🖥️ to user apps 📦 — so I can rebuild my entire setup effortlessly or roll back changes ⏪ in seconds.
-
-* **Reproducibility & Portability** 🌍✈️
-  The exact same environment can be replicated on any Nix-enabled machine, making setups consistent and hassle-free. 🔄💡
-
-* **Powerful Package Management** 📦💥
-  Nix isolates dependencies, allowing multiple versions of the same app or library 📚 without conflicts — goodbye “dependency hell” 🔥😵‍💫.
+The entire system and user environment are declaratively managed with Nix, a powerful package manager and build system that provides reproducibility, reliability, and flexibility.
 
 ---
 
-## 🛠️ Flake-Based Setup ❄️🔗
+## Why Nix?
 
-I use **Nix flakes**, the modern way to manage Nix projects, bringing:
+* **Declarative Configuration**
+  All configurations, from system services to user applications, are defined in code, enabling effortless system rebuilding and rapid rollback of changes.
 
-* Immutable, version-controlled configurations 🔒📝
-* Easy integration with GitHub and other sources 🌐🐙
-* Simplified sharing and updating of modules ⚙️🔄
+* **Reproducibility & Portability**
+  The environment can be replicated identically on any Nix-enabled machine, ensuring consistent and streamlined setups.
 
-My `flake.nix` ties everything together: system config, home-manager modules 🏡, dotfiles syncing 🔄, and even custom scripts 🤖.
-
----
-
-## ⚙️ Home Manager Integration 🏡✨
-
-Managing user-specific config (shell 🐚, editor ✍️, terminal 🖥️, etc.) declaratively with [Home Manager](https://nix-community.github.io/home-manager/) lets me keep:
-
-* Shell configs like Fish 🐠 and Zsh 🦦
-* Neovim setup and plugins 🎨🎯
-* Terminal and prompt settings 🖥️⚡
-* Handy scripts and aliases 🧰📝
+* **Powerful Package Management**
+  Nix isolates dependencies, allowing multiple versions of the same application or library without conflicts, thereby eliminating "dependency hell."
 
 ---
 
-## 📚 What I Love About Nix 💖
+## Flake-Based Setup
 
-* 💪 Atomic upgrades & rollbacks — no more “it broke after update.” 🔧🛡️
-* 🔄 Effortless multi-machine syncing with git + flakes 🖥️💻📱
-* 🎯 Precise control over software versions and dependencies 🔍📦
-* 🚀 Seamless integration with systemd, Wayland, and Wayland-native tools 🎉🖼️
+This setup utilizes Nix flakes, a modern approach to managing Nix projects, offering:
+
+* Immutable, version-controlled configurations
+* Easy integration with GitHub and other sources
+* Simplified sharing and updating of modules
+
+The `flake.nix` file unifies the system configuration, Home Manager modules, dotfiles synchronization, and custom scripts.
 
 ---
 
-## TL;DR ⚡
+## Home Manager Integration
 
-> Nix is the backbone 🦴 of my environment — powering a reproducible, flexible, and fully declarative setup that evolves with me. 🌱🔥
+Managing user-specific configurations (shell, editor, terminal, etc.) declaratively with [Home Manager](https://nix-community.github.io/home-manager/) allows for consistent management of:
+
+* Shell configurations like Fish and Zsh
+* Neovim setup and plugins
+* Terminal and prompt settings
+* Handy scripts and aliases
+
+---
+
+## What I Love About Nix
+
+* Atomic upgrades and rollbacks prevent issues after updates.
+* Effortless multi-machine synchronization with Git and flakes.
+* Precise control over software versions and dependencies.
+* Seamless integration with systemd, Wayland, and Wayland-native tools.
+
+---
+
+## TL;DR
+
+Nix serves as the foundational element of this environment, enabling a reproducible, flexible, and fully declarative setup that can adapt to evolving requirements.
 
 ---

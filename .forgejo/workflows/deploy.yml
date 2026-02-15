@@ -27,7 +27,7 @@ jobs:
 
       - name: Build HTML documentation
         run: |
-          nix build .#docs-html -Lv --max-jobs 1 --cores 1
+          nix build .#docsHtml -Lv --max-jobs 1 --cores 1
           mkdir -p ./public
           cp -rvL result/share/doc/* ./public/
           touch ./public/.nojekyll

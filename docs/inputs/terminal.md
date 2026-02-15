@@ -1,63 +1,63 @@
-# Terminal Setup 🖥️🔥⌨️
+# Terminal Setup
 
-My terminal is the command center 🕹️ for everything — fast, minimal, and powerful, perfectly tuned for Wayland and NixOS.
-
----
-
-## 🐚 Shells & Emulators ⚡
-
-* **Terminal Emulators**
-
-  * [Foot](https://codeberg.org/dnkl/foot) 🦶: My go-to Wayland-native terminal — blazing fast, minimal, and smooth.
-  * [Kitty](https://sw.kovidgoyal.net/kitty/) 🐱: GPU-accelerated terminal with great features for heavier workflows, fallback for X11.
-
-* **Shells**
-
-  * [Fish shell](https://fishshell.com/) 🐠: Friendly, smart completions, and beautiful by default.
-  * [Zsh](https://www.zsh.org/) 🦦: Powerful scripting and compatibility for legacy tools.
+The terminal serves as the central command interface, offering a fast, minimal, and powerful environment specifically configured for Wayland and NixOS.
 
 ---
 
-## ⚙️ Configuration Highlights 🛠️
+## Shells & Emulators
 
-* **Wayland-First Approach** 🚀
-  My terminal ecosystem is designed primarily for Wayland, enabling smooth GPU acceleration and better integration with modern Linux graphics stacks.
+*   **Terminal Emulators**
 
-* **Aliases & Scripts** 🧰
+    *   [Foot](https://codeberg.org/dnkl/foot): A Wayland-native terminal, known for its speed, minimalism, and smooth performance.
+    *   [Kitty](https://sw.kovidgoyal.net/kitty/): A GPU-accelerated terminal with advanced features for demanding workflows, serving as a fallback for X11.
 
-    * A custom `showalias` alias that neatly lists **all** my aliases for quick lookup and reference — keeps my workflow tight and efficient.
-    * Plenty of handy scripts automate daily tasks and system tweaks, making the terminal a powerful toolbox.
+*   **Shells**
 
-* **Prompt & UI**
-
-    * Powered by [Starship](https://starship.rs/) ⭐ for a fast, minimal, and informative prompt that works well across shells.
-    * Fonts: JetBrains Mono Nerd Font for clean and readable glyphs and icons. 🔤
-
-* **Clipboard & Clipboard Managers** 📋
-
-    * Full integration with Wayland clipboard utilities (`wl-copy`, `wl-paste`) for seamless copy-paste in scripts and workflows.
+    *   [Fish shell](https://fishshell.com/): Characterized by user-friendly smart completions and a polished default appearance.
+    *   [Zsh](https://www.zsh.org/): Offers powerful scripting capabilities and compatibility for legacy tools.
 
 ---
 
-## 🎨 Visual & Accessibility
+## Configuration Highlights
 
-* **Color Schemes**
-  Consistent with the selected theme (managed by Juna) for eye comfort and clarity. 🎨✨
+*   **Wayland-First Approach**
+    The terminal ecosystem is primarily designed for Wayland, providing smooth GPU acceleration and enhanced integration with modern Linux graphics stacks.
 
-* **Fonts & Glyphs**
-  JetBrains Mono Nerd Font with ligatures and icons for a slick coding experience. 🔠✨
+*   **Aliases & Scripts**
 
-* **Smooth Scrolling & Input**
-  Wayland-native terminals + Fish shell provide buttery smooth interaction. 🧈
+    *   A custom `showalias` alias lists all defined aliases for quick reference, promoting an efficient workflow.
+    *   Numerous scripts automate daily tasks and system adjustments, transforming the terminal into a powerful toolkit.
+
+*   **Prompt & UI**
+
+    *   The prompt is powered by [Starship](https://starship.rs/), offering a fast, minimal, and informative display consistent across shells.
+    *   Fonts: JetBrains Mono Nerd Font for clean and readable glyphs and icons.
+
+*   **Clipboard & Clipboard Managers**
+
+    *   Full integration with Wayland clipboard utilities (`wl-copy`, `wl-paste`) for seamless copy-paste in scripts and workflows.
+
+---
+
+## Visual & Accessibility
+
+*   **Color Schemes**
+    Consistency with the selected theme (managed by Juna) ensures visual comfort and clarity.
+
+*   **Fonts & Glyphs**
+    JetBrains Mono Nerd Font provides ligatures and icons for an optimized coding experience.
+
+*   **Smooth Scrolling & Input**
+    Wayland-native terminals combined with the Fish shell offer seamless interaction.
 
 ---
 
 ## TL;DR
 
-> Fast, minimal, Wayland-native terminals with a custom alias system and powerful scripts — all tuned for productivity and style.
+This configuration features fast, minimal, Wayland-native terminals with a custom alias system and powerful scripts, all optimized for productivity and aesthetics.
 
 ---
 
-Ready to own the terminal? 💥🚀
+This setup provides a robust and efficient terminal environment.
 
 ---
