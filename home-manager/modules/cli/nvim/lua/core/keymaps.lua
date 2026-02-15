@@ -1,15 +1,10 @@
 local opts = { noremap = true, silent = true }
 
 -- General
-vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>', { silent = true, desc = "Clear search highlight" })
-vim.keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "Go to definition" })
-vim.keymap.set("n", "gr", vim.lsp.buf.references, { desc = "Go to references" })
-vim.keymap.set("n", "ga", vim.lsp.buf.code_action, { desc = "Code action" })
-vim.keymap.set("n", "gf", vim.diagnostic.open_float, { desc = "Show line diagnostics" })
-vim.keymap.set("i", "<C-h>", function() vim.lsp.buf.signature_help() end, { desc = "Signature help" })
+vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>", { silent = true, desc = "Clear search highlight" })
 vim.keymap.set("n", "<leader>td", "<cmd>TodoTelescope<cr>", { desc = "List TODOs (Telescope)" })
 vim.keymap.set("n", "<leader>tq", "<cmd>TodoQuickFix<cr>", { desc = "List TODOs (Quickfix)" })
-vim.keymap.set("n", "<leader>tt", "<cmd>NvimTreeFocus<cr>", { desc = "Focus NvimTree" })
+vim.keymap.set("n", "<leader>tt", "<cmd>lua MiniFiles.open()<cr>", { desc = "Open mini files" })
 vim.keymap.set("n", "gh", "<cmd>ClangdSwitchSourceHeader<cr>", { desc = "Switch C/C++ header" })
 
 -- Run file
@@ -75,7 +70,10 @@ vim.keymap.set("n", "<leader>r", function()
 	local cmd = commands[filetype] or extension_commands[extension]
 
 	if not cmd then
-		vim.notify("No run command configured for filetype: " .. filetype .. " (." .. extension .. ")", vim.log.levels.WARN)
+		vim.notify(
+			"No run command configured for filetype: " .. filetype .. " (." .. extension .. ")",
+			vim.log.levels.WARN
+		)
 		return
 	end
 
@@ -96,7 +94,7 @@ vim.keymap.set("n", "<leader>r", function()
 		col = col,
 		border = "rounded",
 		title = " Running: " .. filename .. " ",
-		title_pos = "center"
+		title_pos = "center",
 	})
 
 	-- Change to file directory and run command
@@ -107,10 +105,10 @@ vim.keymap.set("n", "<leader>r", function()
 			else
 				print("Process exited with code: " .. exit_code)
 			end
-		end
+		end,
 	})
 	vim.cmd("startinsert")
 
 	-- Close with 'q' in normal mode
-	vim.api.nvim_buf_set_keymap(buf, 'n', 'q', '<cmd>close<CR>', { noremap = true, silent = true })
+	vim.api.nvim_buf_set_keymap(buf, "n", "q", "<cmd>close<CR>", { noremap = true, silent = true })
 end, { desc = "Run current file in floating terminal" })

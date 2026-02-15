@@ -124,7 +124,7 @@ def create_keys():
             desc="Open last captured image",
         ),
         # Keyboard layout
-        EzKey("S-<Tab>", lazy.widget["keyboardlayout"].next_keyboard()),
+        EzKey("M-<Space>", lazy.widget["keyboardlayout"].next_keyboard()),
         # Media keys - Audio
         EzKey(
             "<XF86AudioRaiseVolume>",

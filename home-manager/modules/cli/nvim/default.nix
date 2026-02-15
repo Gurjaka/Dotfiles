@@ -18,11 +18,10 @@
 
     plugins = with pkgs.vimPlugins; [
       # UI plugins
-      alpha-nvim
-      bufferline-nvim
-      lualine-nvim
       mini-icons
-      nvim-tree-lua
+      mini-notify
+      mini-statusline
+      mini-tabline
       nvim-web-devicons
 
       # LSP and completion
@@ -36,7 +35,6 @@
 
       # Editing enhancements
       conform-nvim
-      indent-blankline-nvim
       mini-clue
       mini-pairs
       mini-surround
@@ -50,13 +48,10 @@
 
       # Navigation and search
       telescope-nvim
+      mini-files
 
       # NixOS specific
       nix-develop-nvim
-
-      # Other utilities
-      noice-nvim
-      yazi-nvim
 
       nvim-treesitter
       (nvim-treesitter.withPlugins (p:
@@ -89,6 +84,7 @@
       nixd
       pyright
       ruff
+      stylua
       typescript-language-server
       vscode-langservers-extracted
       zls

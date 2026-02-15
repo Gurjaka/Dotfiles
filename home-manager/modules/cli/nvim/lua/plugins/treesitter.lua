@@ -1,19 +1,23 @@
-require 'nvim-treesitter'.setup {
-  sync_install = false,
-  -- Parsers are installed externally via Nix
-  ensure_installed = {},
+require("nvim-treesitter").setup({
+	sync_install = false,
+	ensure_installed = {},
+	auto_install = false,
 
-  -- Do not auto-install missing parsers
-  auto_install = false,
-  ignore_install = {},
+	highlight = {
+		enable = true,
+		disable = { "nix", "html" },
+		additional_vim_regex_highlighting = false,
+	},
 
-  highlight = {
-    enable = true,
-    disable = { "nix", "html" },
-    additional_vim_regex_highlighting = false,
-  },
+	indent = { enable = true },
 
-  indent = { enable = true },
-  fold = { enable = false }, -- optional; leave off if you don’t like code folding
-}
-
+	-- Just incremental selection (built-in, no deps)
+	incremental_selection = {
+		enable = true,
+		keymaps = {
+			init_selection = "<CR>",
+			node_incremental = "<CR>",
+			node_decremental = "<BS>",
+		},
+	},
+})

@@ -149,7 +149,7 @@
     };
 
     juna = {
-      url = "git+https://codeberg.org/Gurjaka/juna";
+      url = "git+https://codeberg.org/juna-lab/juna";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

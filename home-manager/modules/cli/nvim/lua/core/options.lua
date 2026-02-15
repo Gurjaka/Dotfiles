@@ -5,7 +5,7 @@ vim.o.termguicolors = true
 vim.o.scrolloff = 8
 vim.o.sidescrolloff = 8
 vim.o.list = true
-vim.o.listchars = "tab:→ ,trail:·,extends:↷,precedes:↶"
+vim.o.listchars = "trail:·,extends:»,precedes:«"
 
 -- Editor
 vim.g.mapleader = " "
@@ -28,7 +28,9 @@ vim.o.smartcase = true
 vim.o.incsearch = true
 
 -- Performance
-if vim.loader and vim.loader.enable then vim.loader.enable() end
+if vim.loader and vim.loader.enable then
+	vim.loader.enable()
+end
 vim.o.updatetime = 250
 vim.o.timeoutlen = 300
 vim.o.ttyfast = true
