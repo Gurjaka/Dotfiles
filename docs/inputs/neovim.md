@@ -8,7 +8,8 @@ Welcome to the heart of my terminal editing workflow — Neovim, fully pimped an
 
 * **Enabled via Nix** 🐧: Neovim is managed declaratively through Nix, ensuring reproducibility and ease of updates.
 * **Aliases & Defaults** 🔄: `nvim` is set as the default editor, with aliases for `vi`, `vim`, and `vimdiff` for convenience.
-* **Lua-powered** 🐍: The entire config is Lua-based, stored in `~/Dotfiles/home-manager/modules/cli/nvim/lua` for modularity and performance.
+*   **Performance-optimized settings**: Configured for responsiveness with options like `updatetime`, `timeoutlen`, and `ttyfast`.
+*   **Enhanced UI**: Features like `number`, `relativenumber`, `cursorline`, and a persistent `signcolumn` provide improved navigation and visual cues.
 
 ---
 
@@ -48,36 +49,55 @@ The integration with Juna is configured in the `themes/juna.nix` file and provid
 
 I use a curated set of plugins to supercharge coding and navigation:
 
-### Completion & Snippets 🤖💡
-
-* `nvim-cmp` & `cmp-nvim-lsp` for smart autocompletion
-* `luasnip` + `friendly-snippets` for powerful snippet support
-
 ### UI Enhancements 🌟🖥️
+*   `mini-icons`: File icons for aesthetics.
+*   `mini-notify`: Enhanced notification system.
+*   `mini-statusline`: Minimalist and informative status line.
+*   `mini-tabline`: Clean tab line for buffer management.
+*   `nvim-web-devicons`: Adds file type icons to Neovim.
 
-* `alpha-nvim` — Custom startup dashboard 🚪
-* `lualine-nvim` — Fancy statusline with useful info 📊
-* `indent-blankline-nvim` — Visually clean indentation guides ↪️
-* `nvim-notify` — Notification system 🔔
+### LSP & Completion 🤖💡
+*   `nvim-cmp` & `cmp-nvim-lsp`: For smart autocompletion with LSP.
+*   `cmp-path`: Path completion source for `nvim-cmp`.
+*   `cmp_luasnip` & `friendly-snippets` & `luasnip`: For powerful snippet support.
+*   `nvim-lspconfig`: Easy Neovim LSP configuration.
+
+### Editing Enhancements 📝✨
+*   `conform-nvim`: Opinionated code formatting.
+*   `mini-clue`: Shows keybindings on demand.
+*   `mini-pairs`: Auto-pairs for brackets, quotes, etc.
+*   `mini-surround`: Quickly add/delete/change surroundings.
+*   `vim-illuminate`: Highlights word under cursor and its occurrences.
+*   `vim-visual-multi`: Multi-cursor editing capabilities.
+
+### Notes & Markdown 📚
+*   `markdown-preview-nvim`: Live markdown preview.
+*   `render-markdown-nvim`: Renders markdown in Neovim.
+*   `todo-comments-nvim`: Highlights and lists TODO comments.
 
 ### Navigation & Search 🔍🚀
+*   `telescope-nvim`: Highly extensible fuzzy finder.
+*   `mini-files`: Simple and fast file explorer.
 
-* `telescope-nvim` — Fuzzy finder powerhouse 🔭
-* `nvim-tree-lua` — File explorer 📁
-* `vim-visual-multi` — Multi-cursor editing ✍️
+### NixOS Specific ❄️
+*   `nix-develop-nvim`: Integration for Nix development environments.
 
-### Code & Language Support 🧑‍💻💻
-
-* `nvim-lspconfig` for LSP setup supporting multiple languages 🌐
-* Language servers like `ccls`, `clang-tools`, `gopls`, `pyright`, `lua-language-server`, `typescript-language-server`, and more installed as extra packages 📦
-* Treesitter parsers for Bash, C, C++, Go, Lua, Python, PHP, JSON, YAML, and others for syntax highlighting and code awareness 🌳
+### Treesitter 🌳
+*   `nvim-treesitter`: Improved syntax highlighting and code parsing.
+*   `nvim-treesitter-context`: Shows context of the current code block.
+*   **Parsers**: Bash, C, C++, Dockerfile, Go, Go-mod, HTML, JSON, Lua, Markdown, Markdown-inline, Nix, PHP, Python, Todotxt, YAML, Zig.
 
 ### Quality of Life 🧹🛠️
 
-* `conform-nvim` — formatting support 🧼
-* `nix-develop-nvim` — handy Nix development integration 🐧
-* `noice-nvim` — enhanced command-line UI 💬
-* `render-markdown-nvim` & `markdown-preview-nvim` for Markdown editing 📝
+*   `conform-nvim` — formatting support 🧼
+
+#### Keybindings ⌨️
+*   `<leader>r`: Run the current file in a floating terminal. This keybinding supports a wide range of languages including Python, JavaScript, TypeScript, Lua, Zig, Rust, Go, C, C++, Java, Shell scripts, Ruby, Perl, PHP, R, Julia, Dart, and Swift.
+*   `<leader>td`: List TODOs using Telescope.
+*   `<leader>tq`: List TODOs using Quickfix.
+*   `<leader>tt`: Open `mini.files` explorer.
+*   `gh`: For C/C++ development, switches between source and header files.
+*   `<Esc>`: Clears search highlights.
 
 ---
 
@@ -85,8 +105,9 @@ I use a curated set of plugins to supercharge coding and navigation:
 
 The config extends Neovim’s power with language servers and tools installed at the system level, providing:
 
-* Robust language support for C, Go, Lua, Python, TypeScript, and more 🛠️
-* Linters like `ruff` for Python 🐍
+* Robust language support for C, C++, Go, Lua, Python, TypeScript, and more 🛠️
+* Language servers: `clang-tools`, `gopls`, `lua-language-server`, `pyright`, `typescript-language-server`, `vscode-langservers-extracted`, `zls`
+* Linters/Formatters: `ruff` (for Python), `stylua` (for Lua)
 * Tools like `nixd` for Nix language support ❄️
 
 ---
