@@ -5,7 +5,7 @@ vim.o.termguicolors = true
 vim.o.scrolloff = 8
 vim.o.sidescrolloff = 8
 vim.o.list = true
-vim.o.listchars = "trail:·,extends:»,precedes:«"
+vim.o.listchars = "tab:  ,trail:·,extends:»,precedes:«"
 
 -- Editor
 vim.g.mapleader = " "

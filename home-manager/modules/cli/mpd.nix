@@ -2,9 +2,10 @@
   pkgs,
   lib,
   config,
+  homePath,
   ...
 }: let
-  mus = "${config.home.homeDirectory}/Music";
+  mus = "${homePath}/Music";
 in {
   services = {
     mpd = {

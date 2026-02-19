@@ -1,8 +1,8 @@
-{
+{flakePath, ...}: {
   programs.fish = {
     enable = true;
     interactiveShellInit = ''
-      set fish_greeting # Disable greeting
+      set fish_greeting
       direnv hook fish | source
     '';
     loginShellInit = ''
@@ -14,13 +14,13 @@
       "ns" = "nix-shell --command fish -p";
       "ls" = "eza --icons";
       "fetch" = "fastfetch";
-      "os" = "nh os switch ~/Dotfiles";
-      "update" = "nix flake update --flake ~/Dotfiles";
+      "os" = "nh os switch ${flakePath}";
+      "update" = "nix flake update --flake ${flakePath}";
       "garbage" = "nh clean all";
       "ufda" = "echo 'use flake' | tee .envrc && direnv allow";
       "za" = "zathura";
       "md" = "mkdir";
-      "hs" = "nh home switch ~/Dotfiles";
+      "hs" = "nh home switch ${flakePath}";
     };
 
     functions = {

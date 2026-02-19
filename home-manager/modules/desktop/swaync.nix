@@ -1,4 +1,10 @@
-{junaTheme, ...}: {
+{
+  lib,
+  junaTheme,
+  ...
+}: {
+  systemd.user.services.swaync = lib.mkForce {};
+
   services.swaync = {
     enable = true;
     settings = {

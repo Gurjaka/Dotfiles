@@ -1,8 +1,10 @@
 {
   pkgs,
   lib,
-  junaAllThemes,
   colorscheme,
+  flakePath,
+  junaAllThemes,
+  user,
   ...
 }: let
   themeList = builtins.attrNames junaAllThemes;
@@ -12,8 +14,7 @@
 in
   pkgs.writeShellScriptBin "toggle-theme" ''
     set -e
-    FLAKE_DIR="$HOME/Dotfiles"
-    FLAKE="$FLAKE_DIR/flake.nix"
+    FLAKE="${flakePath}/flake.nix"
 
     available_themes="${themeListStr}"
     current="${currentTheme}"
@@ -50,7 +51,7 @@ in
     sed -i "s/colorscheme = \"$current\"/colorscheme = \"$selected\"/" "$FLAKE"
 
     echo "Applying configuration for $selected..."
-    nh home switch "$FLAKE_DIR"
+    home-manager switch --flake ${flakePath}#${user}
 
     swaync-client -rs || true
 

@@ -1,11 +1,5 @@
 {pkgs, ...}: {
-  home.file = {
-    nvim_conf = {
-      source = ./lua;
-      target = ".config/nvim/lua";
-      recursive = true;
-    };
-  };
+  xdg.configFile."nvim/lua".source = ./lua;
 
   programs.neovim = {
     enable = true;

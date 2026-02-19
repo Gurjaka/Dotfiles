@@ -1,13 +1,16 @@
-{pkgs, ...}:
+{
+  pkgs,
+  colorscheme,
+  flakePath,
+  homePath,
+  ...
+}:
 pkgs.writeShellScriptBin "wallrandom" ''
   set -e
 
-  FLAKE="$HOME/Dotfiles/flake.nix"
+  FLAKE="${flakePath}/flake.nix"
 
-  # Detect current theme
-  current=$(grep 'colorscheme = "' "$FLAKE" | sed -E 's/.*"([^"]+)".*/\1/')
-
-  DIR="$HOME/.config/wallpapers/$current"
+  DIR="${homePath}/.config/wallpapers/${colorscheme}"
 
   shopt -s nullglob
   PICS=("$DIR"/*.{jpg,jpeg,png,webp})
@@ -21,7 +24,6 @@ pkgs.writeShellScriptBin "wallrandom" ''
 
   ${pkgs.swww}/bin/swww query || ${pkgs.swww}/bin/swww-daemon
 
-  # 3. Always quote your variables to handle the '&' and spaces
   ${pkgs.swww}/bin/swww img "$RANDOMPICS" \
     --transition-fps 165 \
     --transition-type grow \

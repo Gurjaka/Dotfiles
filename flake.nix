@@ -15,6 +15,9 @@
       nixpkgs.lib.foldl (acc: system: acc // (mapFn system attrs)) {} systems;
 
     flakeAttrs = rec {
+      flakePath = "${homePath}/Dotfiles";
+      homePath = "/home/${userInfo.user}";
+
       systemSettings = {
         host = "desktop";
         drivers = "amd";
@@ -33,7 +36,7 @@
 
       propagatedArgs =
         {
-          inherit inputs;
+          inherit inputs flakePath homePath;
         }
         // systemSettings
         // userInfo;

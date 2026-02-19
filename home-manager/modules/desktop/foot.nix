@@ -1,7 +1,8 @@
 {font, ...}: {
   programs.foot = {
     enable = true;
-    server.enable = true;
+    # Serivce doesn't work great, better to autostart with your compositor
+    server.enable = false;
     settings = {
       main = {
         term = "foot";

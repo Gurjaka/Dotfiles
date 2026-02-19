@@ -1,4 +1,9 @@
-{pkgs, ...}: {
+{
+  pkgs,
+  flakePath,
+  homePath,
+  ...
+}: {
   programs.zsh = {
     enable = true;
     autosuggestion.enable = true;
@@ -7,7 +12,7 @@
     history = {
       size = 10000;
       ignoreAllDups = true;
-      path = "$HOME/.zsh_history";
+      path = "${homePath}/.zsh_history";
       ignorePatterns = [
         "rm *"
         "pkill *"
@@ -31,13 +36,13 @@
       ns = "nix-shell --command zsh -p";
       ls = "eza --icons";
       fetch = "fastfetch";
-      os = "nh os switch ~/Dotfiles";
-      update = "nix flake update --flake ~/Dotfiles";
+      os = "nh os switch ${flakePath}";
+      update = "nix flake update --flake ${flakePath}";
       garbage = "nh clean all";
       ufda = "echo 'use flake' | tee .envrc && direnv allow";
       za = "zathura";
       md = "mkdir";
-      hs = "nh home switch ~/Dotfiles";
+      hs = "nh home switch ${flakePath}";
       showalias = ''
         echo -e "\n\033[1;34m───────────[ Your Aliases ]───────────\033[0m\n"
         alias | grep -E "^[a-zA-Z_][a-zA-Z0-9_-]*=" | grep -v "^showalias=" | while IFS= read -r line; do

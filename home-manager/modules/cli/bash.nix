@@ -1,9 +1,14 @@
-{pkgs, ...}: {
+{
+  pkgs,
+  flakePath,
+  homePath,
+  ...
+}: {
   programs.bash = {
     enable = true;
     enableCompletion = true;
     historyFileSize = 10000;
-    historyFile = "$HOME/.bash_history";
+    historyFile = "${homePath}/.bash_history";
     historyControl = ["ignoredups"];
     historyIgnore = [
       "rm *"
@@ -24,13 +29,13 @@
       ns = "nix-shell --command bash -p";
       ls = "eza --icons";
       fetch = "fastfetch";
-      os = "nh os switch ~/Dotfiles";
-      update = "nix flake update --flake ~/Dotfiles";
+      os = "nh os switch ${flakePath}";
+      update = "nix flake update --flake ${flakePath}";
       garbage = "nh clean all";
       ufda = "echo 'use flake' | tee .envrc && direnv allow";
       za = "zathura";
       md = "mkdir";
-      hs = "nh home switch ~/Dotfiles";
+      hs = "nh home switch ${flakePath}";
       showalias = ''
         echo -e "\n\033[1;34m───────────[ Your Aliases ]───────────\033[0m\n"
         alias | grep -E "^alias " | grep -v "alias showalias=" | while read -r line; do

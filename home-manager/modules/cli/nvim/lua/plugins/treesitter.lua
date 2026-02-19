@@ -5,7 +5,6 @@ require("nvim-treesitter").setup({
 
 	highlight = {
 		enable = true,
-		disable = { "nix", "html" },
 		additional_vim_regex_highlighting = false,
 	},
 

@@ -56,32 +56,22 @@
       bind-key -T prefix s display-popup -E "sh -c 'tmux list-sessions | sed -E \"s/:.*$//\" | grep -v \"^$(tmux display-message -p \"#S\")\$\" | fzf --reverse | xargs tmux switch-client -t'"
 
       # Status Bar Configuration
-      set-option -g status-position top  # Position status bar at the top
-      set -g status-style bg=default
-      set -g status-left-length 200
-      set -g status-right-length 200
+      set -g status-position top
+      set -g status-style bg=default,fg=colour8
+      set -g status-left ""
+      set -g status-right "#[fg=colour6] #{b:pane_current_path} #[fg=colour7]│#[fg=colour5] #S "
+      set -g status-left-length 0
+      set -g status-right-length 100
+
+      # Inactive windows: dim, no decoration
+      set -g window-status-format "#[fg=colour6] #I #[fg=colour7]#W "
+      set -g window-status-current-format "#[fg=colour4] #I #[fg=colour15,bold]#W "
       set -g window-status-separator ""
 
-      # Pane separators
+      # Pane borders: match editor split lines
+      set -g pane-border-style fg=colour4
+      set -g pane-active-border-style fg=colour8
       set -g pane-border-lines simple
-      set -g pane-border-style fg=black,bright
-      set -g pane-active-border-style fg=colour15
-
-      # Disable session name on the left side
-      set -g status-left ""  # No session name
-
-      # Status right with session name and current working directory
-      set -g status-right "#[fg=colour5,bg=default]#[fg=colour0,bg=colour5] #[fg=colour14,bg=colour0]#[fg=colour15,bg=colour0] #(echo \"#{pane_current_path}\" | awk -F/ '{ if (NF<=2) print \$NF; else print \$(NF-1)\"/\"\$NF; }') #[fg=colour0,bg=default] #[fg=colour14,bg=default]#[fg=colour0,bg=colour14] #[fg=colour14,bg=colour0]#[fg=colour15,bg=colour0] #S#[fg=colour0,bg=default]"
-      # Window Status Formatting
-      set -g window-status-format "#[fg=colour15,bg=default] #W #[fg=colour15,bg=colour8] #I#[fg=colour8,bg=default]"
-      set -g window-status-current-format "#[fg=colour15,bg=default] #W #[fg=colour0,bg=colour12] #I#[fg=colour12,bg=default]"
-
-      # Add gap between bar and content
-      set -g 'status-format[1]' ""
-      set -g status 2  # Status updates every 2 seconds
-
-      set -g pane-border-style fg=colour8   # Inactive pane border color (dark grey)
-      set -g pane-active-border-style fg=colour12  # Active pane border color (light blue, or any other color)
 
       set -g default-terminal "''${TERM}"
       set -g terminal-overrides ",*:RGB"

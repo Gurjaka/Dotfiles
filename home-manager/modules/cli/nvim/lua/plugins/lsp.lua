@@ -80,6 +80,15 @@ local servers = {
 			},
 		},
 	},
+	zls = {
+		settings = {
+			zls = {
+				enable_autofix = true,
+				enable_snippets = true,
+				warn_style = true,
+			},
+		},
+	},
 }
 
 vim.lsp.handlers["textDocument/hover"] = {
@@ -137,15 +146,31 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		end, "List workspace folders")
 
 		-- Inlay hints toggle
-		if client and client.supports_method("textDocument/inlayHint") then
+		if client and client:supports_method("textDocument/inlayHint") then
 			vim.lsp.inlay_hint.enable(false, { bufnr = bufnr })
 			map("n", "<leader>th", function()
 				vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = bufnr }), { bufnr = bufnr })
 			end, "Toggle inlay hints")
 		end
 
+		-- Clangd-specific mappings
+		if client and client.name == "clangd" then
+			map("n", "gh", function()
+				local params = { uri = vim.uri_from_bufnr(0) }
+				client:request("textDocument/switchSourceHeader", params, function(err, result)
+					if err then
+						vim.notify("Error switching header/source: " .. tostring(err), vim.log.levels.ERROR)
+						return
+					end
+					if result then
+						vim.cmd.edit(vim.uri_to_fname(result))
+					end
+				end, bufnr)
+			end, "Switch C/C++ header")
+		end
+
 		-- Document highlight on cursor hold
-		if client and client.supports_method("textDocument/documentHighlight") then
+		if client and client:supports_method("textDocument/documentHighlight") then
 			local highlight_group = vim.api.nvim_create_augroup("LspDocumentHighlight_" .. bufnr, {})
 			vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
 				buffer = bufnr,
@@ -169,12 +194,25 @@ vim.diagnostic.config({
 	severity_sort = true,
 	float = {
 		border = "rounded",
-		source = "always",
+		source = true,
 	},
 })
 
 local signs = { Error = " ", Warn = " ", Hint = " ", Info = " " }
+
+-- Construct the signs table for the config
+local diagnostic_signs = {}
 for type, icon in pairs(signs) do
-	local hl = "DiagnosticSign" .. type
-	vim.fn.sign_define(hl, { text = icon, texthl = hl, numhl = hl })
+	diagnostic_signs[type] = {
+		text = icon,
+		texthl = "DiagnosticSign" .. type,
+		numhl = "DiagnosticSign" .. type,
+	}
 end
+
+-- Apply globally once
+vim.diagnostic.config({
+	signs = {
+		values = diagnostic_signs,
+	},
+})

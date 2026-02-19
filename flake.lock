@@ -194,11 +194,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1771107961,
-        "narHash": "sha256-jRnwhtIyZTJ1fJ0Z6JevGhQi4Lh5yEaQlB100DfZyQA=",
+        "lastModified": 1771504899,
+        "narHash": "sha256-hruJDQzEHMbtwqldCPj1QdQK2j+hofOtGKDh4uM6hhE=",
         "ref": "refs/heads/main",
-        "rev": "359d95312bc013ebe006d4137e747b8ea7562934",
-        "revCount": 62,
+        "rev": "560ed823ba5050283a3817b4917c61238aa6f607",
+        "revCount": 64,
         "type": "git",
         "url": "https://codeberg.org/juna-lab/juna"
       },
@@ -309,11 +309,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1771073964,
-        "narHash": "sha256-i7ZB0Z1unv4/Ll9tEF8Uf3MGKxuUMEv88dUBmPJuts0=",
+        "lastModified": 1771371602,
+        "narHash": "sha256-pNiuX+8M1k7oGS8ayzCO8jKtmcbqAvAB62EFmEQ5WnQ=",
         "owner": "qtile",
         "repo": "qtile",
-        "rev": "62d5cbdd09733506c26dc6240f76a9bfc9c770e1",
+        "rev": "787ca2dd35e6e53d6df44d69bfaa8b132f8f888c",
         "type": "github"
       },
       "original": {

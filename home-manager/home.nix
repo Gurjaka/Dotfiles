@@ -1,4 +1,8 @@
-{user, ...}: {
+{
+  homePath,
+  user,
+  ...
+}: {
   imports = [
     ./modules/cli
     ./modules/desktop
@@ -13,7 +17,7 @@
     # release notes.
     stateVersion = "24.11"; # Please read the comment before changing.
     username = "${user}";
-    homeDirectory = "/home/${user}";
+    homeDirectory = homePath;
     # Session
     sessionVariables = {
       EDITOR = "nvim";
@@ -21,6 +25,10 @@
       QDRANT_INFO = "/run/agenix/qdrant_info";
     };
   };
+
+  # sd-switch, a tool that determines the necessary changes
+  # and automatically apply them.
+  systemd.user.startServices = "sd-switch";
 
   news.display = "silent"; # Disable annoying msg you get after creating new generation
 

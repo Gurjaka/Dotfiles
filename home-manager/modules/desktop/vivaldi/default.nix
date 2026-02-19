@@ -1,6 +1,8 @@
 {
   lib,
   config,
+  flakePath,
+  homePath,
   ...
 }: {
   programs.vivaldi = {
@@ -20,10 +22,10 @@
   };
   home.activation = lib.mkIf config.programs.vivaldi.enable {
     OverrideVivaldiPrefs = lib.hm.dag.entryBefore ["checkLinkTargets"] ''
-      export prefs=~/.config/vivaldi/Default/Preferences
+      export prefs=${homePath}/.config/vivaldi/Default/Preferences
       if [ -e "$prefs" ]; then
       	rm -f "$prefs"
-      	cp ~/Dotfiles/home-manager/modules/desktop/vivaldi/Preferences "$prefs"
+      	cp ${flakePath}/home-manager/modules/desktop/vivaldi/Preferences "$prefs"
       fi
     '';
   };

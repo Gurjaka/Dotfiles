@@ -60,7 +60,7 @@ class Mode:
                 layout.border_normal = self.current["border_normal"]
 
         qtile.current_group.layout_all()
-        qtile.cmd_hide_show_bar()
+        qtile.hide_show_bar()
 
         try:
             subprocess.Popen(["swaync-client", "--toggle-dnd"])

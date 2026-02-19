@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  pkgs,
+  lib,
+  ...
+}: {
   services.flameshot = {
     enable = true;
     package = pkgs.flameshot.override {enableWlrSupport = true;};
@@ -12,6 +16,8 @@
       };
     };
   };
+
+  systemd.user.services.flameshot = lib.mkForce {};
 
   home.packages = [pkgs.grim];
 }

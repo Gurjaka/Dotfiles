@@ -1,5 +1,5 @@
 {
-  config,
+  homePath,
   font,
   ...
 }: {
@@ -9,14 +9,12 @@
     enable = true;
 
     gtk3 = {
-      bookmarks = let
-        home = config.home.homeDirectory;
-      in [
-        "file://${home}/Documents"
-        "file://${home}/Dotfiles"
-        "file://${home}/Downloads"
-        "file://${home}/Dev"
-        "file://${home}/Music"
+      bookmarks = [
+        "file://${homePath}/Documents"
+        "file://${homePath}/Dotfiles"
+        "file://${homePath}/Downloads"
+        "file://${homePath}/Dev"
+        "file://${homePath}/Music"
       ];
     };
 

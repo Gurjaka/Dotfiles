@@ -1,10 +1,13 @@
 {
   pkgs,
   lib,
+  colorscheme,
   config,
+  flakePath,
+  homePath,
   junaAllThemes,
   junaTheme,
-  colorscheme,
+  user,
   ...
 }: {
   home.packages = let
@@ -22,7 +25,17 @@
 
     importFile = file:
       import (dir + "/${file}") {
-        inherit pkgs lib junaAllThemes junaTheme colorscheme config;
+        inherit
+          pkgs
+          lib
+          colorscheme
+          config
+          flakePath
+          homePath
+          junaAllThemes
+          junaTheme
+          user
+          ;
       };
 
     packages = map importFile nixFiles;
