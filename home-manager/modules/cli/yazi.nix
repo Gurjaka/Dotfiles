@@ -3,6 +3,7 @@
     enable = true;
     enableZshIntegration = true;
     enableFishIntegration = true;
+    shellWrapperName = "y";
     settings = {
       mgr = {
         ratio = [2 4 3];

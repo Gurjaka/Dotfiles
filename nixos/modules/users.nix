@@ -10,6 +10,8 @@
     extraGroups = [
       "wheel"
       "networkmanager"
+      "audio"
+      "pipewire"
       "gamemode"
     ]; # Enable ‘sudo’ for the user.
 

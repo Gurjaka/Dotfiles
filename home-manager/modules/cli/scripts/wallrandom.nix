@@ -10,7 +10,14 @@ pkgs.writeShellScriptBin "wallrandom" ''
 
   FLAKE="${flakePath}/flake.nix"
 
-  DIR="${homePath}/.config/wallpapers/${colorscheme}"
+  BASE="${homePath}/.config/wallpapers"
+  CANDIDATE="$BASE/${colorscheme}"
+
+  if [ -d "$CANDIDATE" ]; then
+    DIR="$CANDIDATE"
+  else
+    DIR=$BASE
+  fi
 
   shopt -s nullglob
   PICS=("$DIR"/*.{jpg,jpeg,png,webp})

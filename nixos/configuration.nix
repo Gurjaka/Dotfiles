@@ -57,6 +57,26 @@
   security = {
     polkit.enable = true;
     rtkit.enable = true;
+    pam.loginLimits = [
+      {
+        domain = "@audio";
+        type = "-";
+        item = "rtprio";
+        value = "99";
+      }
+      {
+        domain = "@audio";
+        type = "-";
+        item = "memlock";
+        value = "unlimited";
+      }
+      {
+        domain = "@audio";
+        type = "-";
+        item = "nice";
+        value = "-20";
+      }
+    ];
   };
 
   # Laptop battery settings
