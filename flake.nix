@@ -48,7 +48,6 @@
       ];
 
       homeManagerModules = with inputs; [
-        ./themes/juna.nix
         ./home-manager/home.nix
         focus-mode.homeManagerModules.default
         juna.homeManagerModules.default

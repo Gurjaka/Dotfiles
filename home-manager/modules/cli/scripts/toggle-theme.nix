@@ -61,7 +61,6 @@ in
     notify-send \
       "$selected Theme" \
       "${message}" \
-      --icon="$FLAKE_DIR/themes/icons/$selected.svg" \
       --urgency=normal \
       --expire-time=5000
   ''

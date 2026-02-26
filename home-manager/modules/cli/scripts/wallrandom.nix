@@ -3,6 +3,7 @@
   colorscheme,
   flakePath,
   homePath,
+  junaDir,
   ...
 }:
 pkgs.writeShellScriptBin "wallrandom" ''
@@ -10,7 +11,7 @@ pkgs.writeShellScriptBin "wallrandom" ''
 
   FLAKE="${flakePath}/flake.nix"
 
-  BASE="${homePath}/.config/wallpapers"
+  BASE="${homePath}/${junaDir}/wallpapers"
   CANDIDATE="$BASE/${colorscheme}"
 
   if [ -d "$CANDIDATE" ]; then

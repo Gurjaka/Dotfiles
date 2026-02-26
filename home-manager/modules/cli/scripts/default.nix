@@ -5,6 +5,7 @@
   config,
   flakePath,
   homePath,
+  junaDir,
   junaAllThemes,
   junaTheme,
   user,
@@ -32,6 +33,7 @@
           config
           flakePath
           homePath
+          junaDir
           junaAllThemes
           junaTheme
           user
