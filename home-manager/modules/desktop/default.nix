@@ -10,9 +10,9 @@
     ./fuzzel.nix
     ./ghostty.nix
     ./kitty.nix
-    ./librewolf.nix
     ./mangohud.nix
     ./obs.nix
+    ./parfait
     ./pretty.nix
     ./qtile
     ./rofi.nix

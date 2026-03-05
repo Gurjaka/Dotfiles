@@ -22,7 +22,7 @@ IS_WAYLAND = qtile.core.name == "wayland"
 # Application definitions
 APPS = {
     "terminal": "footclient",
-    "browser": "firefox",
+    "browser": "librewolf",
     "launcher": "fuzzel",
     "launcher-options": "",
     "file_manager": "thunar",
