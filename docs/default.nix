@@ -63,11 +63,6 @@
           new_title = "Usage";
           position = 11;
         }
-        {
-          path = "wiki/qtile-flake.md";
-          new_title = "Wiki » Qtile Flake";
-          position = 12;
-        }
       ];
     };
   };
