@@ -79,26 +79,6 @@
         "type": "github"
       }
     },
-    "focus-mode": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1764766507,
-        "narHash": "sha256-+JSE2NWS/21LaUtSvOWJCKH61SAYoSrtU4gtAG2XRCk=",
-        "ref": "refs/heads/main",
-        "rev": "346c5e0e88910eabfc691761bfaecc0b418ecf04",
-        "revCount": 22,
-        "type": "git",
-        "url": "https://codeberg.org/Gurjaka/focus-mode"
-      },
-      "original": {
-        "type": "git",
-        "url": "https://codeberg.org/Gurjaka/focus-mode"
-      }
-    },
     "ghostty": {
       "inputs": {
         "flake-compat": "flake-compat",
@@ -111,11 +91,11 @@
         "zon2nix": "zon2nix"
       },
       "locked": {
-        "lastModified": 1772165003,
-        "narHash": "sha256-L1C/uwHnPackujKyNfc/hmiLPA0VCZdyf0vnApJ/YjA=",
+        "lastModified": 1773084032,
+        "narHash": "sha256-JmIVbdjtMFcGEJ7H883zvMs/TxNVyi7zFWc0cbB3q3M=",
         "owner": "ghostty-org",
         "repo": "ghostty",
-        "rev": "32a9d35c8110a5f528e8c86eaa8128b92ae4d976",
+        "rev": "f8a0a45963010e5cb3baa8069dbcc07a60c5d26d",
         "type": "github"
       },
       "original": {
@@ -173,11 +153,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1772164835,
-        "narHash": "sha256-zRcwrZDeBfYipqv/7K7TqsfPb87LFU6b7JhoNUGSnvQ=",
+        "lastModified": 1773093840,
+        "narHash": "sha256-u/96NoAyN8BSRuM3ZimGf7vyYgXa3pLx4MYWjokuoH4=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "2a39b0828bbffce0d73769a61e46e780488d098b",
+        "rev": "bb014746edb2a98d975abde4dd40fa240de4cf86",
         "type": "github"
       },
       "original": {
@@ -194,11 +174,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1771957172,
-        "narHash": "sha256-1Y6NjIwW3GtFh7udWAZvSP5y1vZX1jE3mu6qMAENi80=",
+        "lastModified": 1772805082,
+        "narHash": "sha256-9/9+21xY/QgaMU//U/AQRJIq1NY4OrGZNnQIN7FoBLo=",
         "ref": "refs/heads/main",
-        "rev": "88c611de398ad0a870155234ec7053811f2ccb86",
-        "revCount": 69,
+        "rev": "6bc60d272aaee5c1c557a23b1fbee23b95607c0f",
+        "revCount": 70,
         "type": "git",
         "url": "https://codeberg.org/juna-lab/juna"
       },
@@ -272,11 +252,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1771848320,
-        "narHash": "sha256-0MAd+0mun3K/Ns8JATeHT1sX28faLII5hVLq0L3BdZU=",
+        "lastModified": 1772963539,
+        "narHash": "sha256-9jVDGZnvCckTGdYT53d/EfznygLskyLQXYwJLKMPsZs=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "2fc6539b481e1d2569f25f8799236694180c0993",
+        "rev": "9dcb002ca1690658be4a04645215baea8b95f31d",
         "type": "github"
       },
       "original": {
@@ -309,11 +289,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1772383884,
-        "narHash": "sha256-KwDtftRMGZ+2DxIX2BqeOwwm8aIPoSPav2yShbsHr/U=",
+        "lastModified": 1772760336,
+        "narHash": "sha256-+Nf+YkpYuZyg2nxtw+CAemLmjYLqqHIJTFCO/nHnd7I=",
         "owner": "qtile",
         "repo": "qtile",
-        "rev": "2211ae67be428284ba41acd855eb769281ca591c",
+        "rev": "a13e77e760b3ea560e95643fc10a2d6d7a21bb4e",
         "type": "github"
       },
       "original": {
@@ -325,7 +305,6 @@
     "root": {
       "inputs": {
         "agenix": "agenix",
-        "focus-mode": "focus-mode",
         "ghostty": "ghostty",
         "home-manager": "home-manager_3",
         "juna": "juna",

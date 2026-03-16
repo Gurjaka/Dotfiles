@@ -106,12 +106,21 @@
 
   nixpkgs.config.allowUnfree = true;
 
+  documentation = {
+    enable = true;
+    man.enable = true;
+    dev.enable = true;
+  };
+
   # Session
   environment = {
     sessionVariables = {
-      WLR_NO_HARDWARE_CURSORS = "1";
+      WLR_NO_HARDWARE_CURSORS = 1;
       NIXOS_OZONE_WL = 1;
       MOZ_ENABLE_WAYLAND = 1;
+      GDK_BACKEND = "wayland,x11";
+      ELECTRON_OZONE_PLATFORM_HINT = "auto";
+      SDL_VIDEODRIVER = "wayland,x11";
     };
 
     pathsToLink = ["/share/bash-completion"];

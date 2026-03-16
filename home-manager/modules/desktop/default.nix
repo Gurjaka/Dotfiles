@@ -25,7 +25,6 @@
 
   home.packages = with pkgs; [
     # File Management
-    eog
     localsend
     qbittorrent
     thunar

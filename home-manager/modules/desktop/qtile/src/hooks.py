@@ -18,7 +18,6 @@ def autostart() -> None:
         "blueman-applet",
         "udiskie",
         "flameshot",
-        "focus-mode",
         "mpDris2",
         "mpd-notify",
         "mpd-rpc",

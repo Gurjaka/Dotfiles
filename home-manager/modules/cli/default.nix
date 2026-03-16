@@ -3,11 +3,11 @@
     ./bash.nix
     ./btop.nix
     ./direnv.nix
-    ./focus-mode.nix
     ./fastfetch.nix
     ./fish.nix
     ./git.nix
     ./helix.nix
+    ./jujutsu.nix
     ./mime.nix
     ./mpd.nix
     ./nh.nix

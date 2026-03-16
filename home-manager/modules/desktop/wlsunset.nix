@@ -3,8 +3,8 @@
     enable = true;
 
     temperature = {
-      day = 6500;
-      night = 4000;
+      day = 6000;
+      night = 4500;
     };
 
     latitude = 41.680971;

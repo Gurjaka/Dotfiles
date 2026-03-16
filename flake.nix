@@ -44,12 +44,13 @@
       nixosModules = with inputs; [
         ./nixos/configuration.nix
         ./secrets
+        ./wrappers
         agenix.nixosModules.default
+        juna.wrappers.default
       ];
 
       homeManagerModules = with inputs; [
         ./home-manager/home.nix
-        focus-mode.homeManagerModules.default
         juna.homeManagerModules.default
       ];
     };
@@ -144,11 +145,6 @@
     #   url = "github:pretty-terminal/pretty";
     #   inputs.nixpkgs.follows = "nixpkgs";
     # };
-
-    focus-mode = {
-      url = "git+https://codeberg.org/Gurjaka/focus-mode";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
 
     juna = {
       url = "git+https://codeberg.org/juna-lab/juna";

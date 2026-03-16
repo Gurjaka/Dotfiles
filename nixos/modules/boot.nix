@@ -1,8 +1,4 @@
-{
-  pkgs,
-  drivers,
-  ...
-}: {
+{pkgs, ...}: {
   boot = {
     tmp.cleanOnBoot = true;
 
@@ -14,10 +10,6 @@
       };
     };
 
-    # Set Xanmod kernel
-    kernelPackages =
-      if drivers == "amd"
-      then pkgs.linuxPackages_xanmod_latest
-      else pkgs.linuxPackages_zen;
+    kernelPackages = pkgs.linuxPackages_zen;
   };
 }

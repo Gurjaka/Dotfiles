@@ -6,7 +6,7 @@
     settings = {
       main = {
         term = "foot";
-        font = "${font}:size=13, monospace:size=14";
+        font = "${font}:size=13:antialias=true:autohint=false, monospace:size=14";
         pad = "25x25";
         dpi-aware = "no";
       };

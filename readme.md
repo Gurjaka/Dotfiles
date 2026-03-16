@@ -50,19 +50,19 @@ nix run home-manager -- switch --flake ~/Dotfiles#USERNAME
 
 - **OS**: [NixOS](https://nixos.org/)
 - **Window Manager**: [Qtile](https://www.qtile.org)
-- **Kernel**: [Zen](https://github.com/zen-kernel/zen-kernel) / [Xanmod](https://xanmod.org/)
-- **Shell**: [Fish](https://fishshell.com/) & [Zsh](https://www.zsh.org/)
+- **Kernel**: [Zen](https://github.com/zen-kernel/zen-kernel)
+- **Shell**: [Fish](https://fishshell.com/)
 - **Notifier**: [SwayNC](https://github.com/ErikReider/SwayNotificationCenter)
 
 ### <samp>Desktop Applications</samp>
 
 <img alt="Qtile tilling" src="assets/qtile_tiling.png" width="400px" align="right"/>
 
-- **Browser**: [Firefox](https://www.firefox.com/)
+- **Browser**: [Librewolf](https://librewolf.net/)
 - **File Manager**: [Thunar](https://docs.xfce.org/xfce/thunar/start)
 - **PDF Viewer**: [Zathura](https://pwmt.org/projects/zathura/)
 - **Media Player**: [mpv](https://mpv.io/)
-- **Image Viewer**: [Eye of GNOME](https://wiki.gnome.org/Apps/EyeOfGnome)
+- **Image Viewer**: [imv](https://sr.ht/~exec64/imv/)
 - **Application Launcher**: [Fuzzel](https://codeberg.org/dnkl/fuzzel)
 
 ### <samp>CLI Tools</samp>
