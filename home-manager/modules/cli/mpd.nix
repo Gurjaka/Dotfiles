@@ -5,7 +5,7 @@
   homePath,
   ...
 }: let
-  mus = "${homePath}/Music";
+  mus = "${homePath}/music";
 in {
   services = {
     mpd = {

@@ -10,11 +10,11 @@
 
     gtk3 = {
       bookmarks = [
-        "file://${homePath}/Documents"
-        "file://${homePath}/Dotfiles"
-        "file://${homePath}/Downloads"
-        "file://${homePath}/Dev"
-        "file://${homePath}/Music"
+        "file://${homePath}/documents"
+        "file://${homePath}/dotfiles"
+        "file://${homePath}/downloads"
+        "file://${homePath}/dev"
+        "file://${homePath}/music"
       ];
     };
 

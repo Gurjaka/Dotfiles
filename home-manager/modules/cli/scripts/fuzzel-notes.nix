@@ -1,6 +1,10 @@
-{pkgs, ...}:
+{
+  pkgs,
+  homePath,
+  ...
+}:
 pkgs.writeShellScriptBin "fuzzel-notes" ''
-  DIR="$HOME/Documents/Notes"
+  DIR="${homePath}/documents/notes"
   mkdir -p "$DIR"
 
   # Choose terminal dynamically

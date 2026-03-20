@@ -36,7 +36,10 @@
   };
 
   nix = {
-    gc.automatic = false;
+    gc = {
+      automatic = true;
+      dates = "weekly";
+    };
     settings = {
       experimental-features = [
         "nix-command"

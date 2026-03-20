@@ -45,6 +45,8 @@
                   "5":       SwitchToTab("Albums"),
                   "6":       SwitchToTab("Playlists"),
                   "7":       SwitchToTab("Search"),
+                  "8":       SwitchToTab("Browser"),
+                  "9":       SwitchToTab("Lyrics"),
                   "q":       Quit,
                   ">":       NextTrack,
                   "p":       TogglePause,

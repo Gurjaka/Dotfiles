@@ -15,7 +15,6 @@
     ./parfait
     ./pretty.nix
     ./qtile
-    ./rofi.nix
     ./sway.nix
     ./swaync.nix
     ./vivaldi

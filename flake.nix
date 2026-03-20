@@ -15,7 +15,7 @@
       nixpkgs.lib.foldl (acc: system: acc // (mapFn system attrs)) {} systems;
 
     flakeAttrs = rec {
-      flakePath = "${homePath}/Dotfiles";
+      flakePath = "${homePath}/dotfiles";
       homePath = "/home/${userInfo.user}";
 
       systemSettings = {
@@ -56,37 +56,6 @@
     };
   in {
     formatter = forAllSystems (pkgs: pkgs.alejandra);
-
-    packages = forAllSystems (pkgs: {
-      docsHtml = (import ./docs/default.nix {inherit pkgs inputs;}).html;
-
-      testDocs = pkgs.writeScriptBin "test-docs" ''
-        PROJECT_ROOT=$(git rev-parse --show-toplevel 2>/dev/null)
-
-        if [[ -z "$PROJECT_ROOT" ]]; then
-          echo -e "''${BOLD}''${RED}Error: Not inside a Git repository.''${RESET}"
-          exit 1
-        fi
-
-        nix build $PROJECT_ROOT#docsHtml --out-link $PROJECT_ROOT/result
-
-        ${pkgs.live-server}/bin/live-server $PROJECT_ROOT/result/share/doc -o --hard
-      '';
-
-      cachixPush = pkgs.writeScriptBin "cachix-push" ''
-        ${pkgs.cachix}/bin/cachix push dotfiles-web \
-          ${self.packages.${pkgs.stdenv.hostPlatform.system}.docsHtml}
-      '';
-    });
-
-    devShells = forAllSystems (pkgs: {
-      default = pkgs.mkShell {
-        packages = with self.packages.${pkgs.stdenv.hostPlatform.system}; [
-          testDocs
-          cachixPush
-        ];
-      };
-    });
 
     nixosConfigurations = mkFlatConfigurations supportedSystems flakeAttrs (
       system: sysAttrs: {
@@ -141,18 +110,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # pretty = {
-    #   url = "github:pretty-terminal/pretty";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
-
     juna = {
       url = "git+https://codeberg.org/juna-lab/juna";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     # juna = {
-    #   url = "git+file:///home/gurami/Dev/juna";
+    #   url = "git+file:///home/gurami/dev/juna";
     #   inputs.nixpkgs.follows = "nixpkgs";
     # };
 
