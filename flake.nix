@@ -42,7 +42,7 @@
 
     flakeAttrs = rec {
       systemSettings = {
-        colorscheme = "solarized";
+        colorscheme = "nord";
         font = "JetBrainsMono Nerd Font";
       };
 
