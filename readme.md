@@ -18,26 +18,57 @@
 <img alt="Qtile window manager base" src="assets/qtile_base.png" width="900px">
 </div>
 
-## <samp>🔧 Installation</samp>
+## <samp>🔧 Installation & Setup</samp>
 
-### ❄️  <samp>NixOS</samp>
+### <samp>I. Clone the Repository</samp>
 
-`I` Clone the repository in home directory: 
+Clone to your home directory (the flake expects to live in `~/dotfiles` for certain absolute path references):
+
 ```bash
-git clone https://codeberg.org/Gurjaka/Dotfiles.git ~/
+git clone https://codeberg.org/Gurjaka/Dotfiles.git ~/dotfiles
+cd ~/dotfiles
 ```
 
-`II` Modify flake.nix to set Hostname, Username, and Drivers in `~/Dotfiles/flake.nix`
+### <samp>II. Defining a Host</samp>
 
-> Note: Don't forget to edit the appropriate settings such as username & hardware configuration
-> You can use `cp /etc/nixos/hardware-configuration.nix ~/Dotfiles/nixos/`
+To modify or add a system host, navigate to `hosts/<hostname>/`.
 
-`III` Rebuild your system (Change HOSTNAME/USERNAME): 
+1.  **Hardware**: Generate or copy your `hardware-configuration.nix` into the host folder.
+2.  **Configuration**: Edit `hosts/<hostname>/configuration.nix` to import the desired features from `../../feats/`. Check [big-hat example](./hosts/big-hat/configuration.nix).
+3.  **Flake Registration**: In the root `flake.nix`, add the host to the `nixosConfigurations` attrset using the `mkHost` helper:
+    ```nix
+    big-hat = mkHost rec {
+      hostname = "big-hat";
+      specialArgs = sysAttrs.propagatedArgs;
+      modules = [ ./hosts/${hostname}/wrappers.nix ];
+    };
+    ```
+
+### <samp>III. Defining a User</samp>
+
+User configurations are handled via Home Manager in the `homeConfigurations` section of `flake.nix`.
+
+1.  **User Module**: Edit `hosts/<hostname>/home.nix` to toggle user-specific feats.
+2.  **Flake Registration**: Ensure the `userInfo` let-block in `flake.nix` matches your details:
+    ```nix
+    gurami = let
+      userInfo = {
+        userEmail = "your@email.com";
+        userGit = "Username";
+      };
+    in mkHome { ... };
+    ```
+
+### <samp>IV. Apply Configuration</samp>
+
+**Note:** Nix Flakes only see files tracked by Git. If you added a new directory under `feats/` or `hosts/`, run `git add .` first.
+
 ```bash
-sudo nixos-rebuild switch --flake ~/Dotfiles#HOSTNAME # Apply system configuration
+# Apply System (NixOS)
+sudo nixos-rebuild switch --flake .#big-hat
 
-# Apply home configuration
-nix run home-manager -- switch --flake ~/Dotfiles#USERNAME
+# Apply User (Home Manager)
+nix run home-manager -- switch --flake .#gurami
 ```
 
 > Note: If your browser of choice is Vivaldi, you need to open Vivaldi atleast once to generate it's settings, and rebuild afterwards in order to apply preconfigured settings

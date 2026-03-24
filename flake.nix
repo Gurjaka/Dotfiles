@@ -55,6 +55,10 @@
   in {
     formatter = forAllSystems (pkgs: pkgs.alejandra);
 
+    packages = forAllSystems (pkgs: {
+      docsHtml = (import ./docs/default.nix {inherit pkgs inputs;}).html;
+    });
+
     nixosConfigurations = mkFlatConfigurations supportedSystems flakeAttrs (
       system: sysAttrs: {
         big-hat = mkHost rec {
