@@ -14,65 +14,80 @@
     mkFlatConfigurations = systems: attrs: mapFn:
       nixpkgs.lib.foldl (acc: system: acc // (mapFn system attrs)) {} systems;
 
-    flakeAttrs = rec {
-      flakePath = "${homePath}/dotfiles";
-      homePath = "/home/${userInfo.user}";
-
-      systemSettings = {
-        host = "desktop";
-        drivers = "amd";
-        timezone = "Asia/Tbilisi";
-        locale = "en_US.UTF-8";
-        shell = "fish";
-        colorscheme = "nord";
-        font = "JetBrainsMono Nerd Font";
+    mkHost = {
+      hostname,
+      specialArgs ? {},
+      modules ? [],
+    }:
+      nixpkgs.lib.nixosSystem {
+        specialArgs = specialArgs;
+        modules =
+          [
+            ./hosts/${hostname}/configuration.nix
+          ]
+          ++ modules;
       };
 
-      userInfo = {
-        user = "gurami";
-        userEmail = "esartia.gurika@gmail.com";
-        userGit = "Gurjaka";
+    mkHome = {
+      hostname,
+      pkgs,
+      specialArgs ? {},
+      modules ? [],
+    }:
+      home-manager.lib.homeManagerConfiguration {
+        pkgs = pkgs;
+        modules = [./hosts/${hostname}/home.nix] ++ modules;
+        extraSpecialArgs = specialArgs;
+      };
+
+    flakeAttrs = rec {
+      systemSettings = {
+        colorscheme = "solarized";
+        font = "JetBrainsMono Nerd Font";
       };
 
       propagatedArgs =
         {
-          inherit inputs flakePath homePath;
+          inherit inputs;
         }
-        // systemSettings
-        // userInfo;
-
-      nixosModules = with inputs; [
-        ./nixos/configuration.nix
-        ./secrets
-        ./wrappers
-        agenix.nixosModules.default
-        juna.wrappers.default
-      ];
-
-      homeManagerModules = with inputs; [
-        ./home-manager/home.nix
-        juna.homeManagerModules.default
-      ];
+        // systemSettings;
     };
   in {
     formatter = forAllSystems (pkgs: pkgs.alejandra);
 
     nixosConfigurations = mkFlatConfigurations supportedSystems flakeAttrs (
       system: sysAttrs: {
-        ${sysAttrs.systemSettings.host} = nixpkgs.lib.nixosSystem {
+        big-hat = mkHost rec {
+          hostname = "big-hat";
           specialArgs = sysAttrs.propagatedArgs;
-          modules = sysAttrs.nixosModules;
+          modules = with inputs; [
+            # ./hosts/${hostname}/wrapper.nix
+            ./hosts/${hostname}/secrets
+            agenix.nixosModules.default
+            # juna.wrappers.default
+          ];
         };
       }
     );
 
     homeConfigurations = mkFlatConfigurations supportedSystems flakeAttrs (
       system: sysAttrs: {
-        ${sysAttrs.userInfo.user} = home-manager.lib.homeManagerConfiguration {
+        gurami = let
+          userInfo = rec {
+            userEmail = "esartia.gurika@gmail.com";
+            userGit = "Gurjaka";
+            homePath = "/home/gurami";
+            flakePath = "${homePath}/dotfiles";
+            shell = "fish";
+          };
+        in (mkHome {
+          hostname = "big-hat";
           pkgs = nixpkgs.legacyPackages.${system};
-          modules = sysAttrs.homeManagerModules;
-          extraSpecialArgs = sysAttrs.propagatedArgs;
-        };
+          specialArgs = sysAttrs.propagatedArgs // userInfo;
+          modules = with inputs; [
+            juna.homeManagerModules.default
+          ];
+        });
       }
     );
   };
