@@ -9,6 +9,7 @@
 }: let
   themeList = builtins.attrNames junaAllThemes;
   themeListStr = lib.concatStringsSep "\n" themeList;
+  themeCount = builtins.length themeList;
   currentTheme = colorscheme;
   message = junaAllThemes."${colorscheme}".message;
 in
@@ -41,7 +42,7 @@ in
       fi
     done <<< "$available_themes"
 
-    selected_with_icon=$(echo -e "$themed_list" | ${pkgs.fuzzel}/bin/fuzzel --dmenu --prompt "Select theme: ")
+    selected_with_icon=$(echo -e "$themed_list" | ${pkgs.fuzzel}/bin/fuzzel --dmenu --prompt "Select theme: " --lines ${toString themeCount} --width 25)
 
     selected=$(echo "$selected_with_icon" | sed 's/ (current)$//' | awk '{print $2}')
 

@@ -156,17 +156,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1772805082,
-        "narHash": "sha256-9/9+21xY/QgaMU//U/AQRJIq1NY4OrGZNnQIN7FoBLo=",
-        "ref": "refs/heads/main",
-        "rev": "6bc60d272aaee5c1c557a23b1fbee23b95607c0f",
-        "revCount": 70,
+        "lastModified": 1773670928,
+        "narHash": "sha256-LE9OoD2poTYs1TOhE7iqFBsN97Nu33OxXUjAEm6y2SM=",
+        "ref": "refs/heads/wrappers-experimental",
+        "rev": "1d2f12d47333fafc14aa8a7b772c8db60fbbb6d1",
+        "revCount": 74,
         "type": "git",
-        "url": "https://codeberg.org/juna-lab/juna"
+        "url": "file:///home/gurami/dev/juna"
       },
       "original": {
         "type": "git",
-        "url": "https://codeberg.org/juna-lab/juna"
+        "url": "file:///home/gurami/dev/juna"
       }
     },
     "mpd-rpc": {
@@ -176,11 +176,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1770323910,
-        "narHash": "sha256-zOpF9YdovLQPng8DRx6qV0OUAOmdDDpH7kuOnSN0a9o=",
+        "lastModified": 1774810460,
+        "narHash": "sha256-qdeJz+cT4CGkMKnjCSvQlP73dF7G3AfIpfWUzXtSB3o=",
         "ref": "refs/heads/main",
-        "rev": "d40ab74c465004a20b2b6d942886a095e51aeeb1",
-        "revCount": 2,
+        "rev": "a6f7ac0ec17db2a2ac3384c45b506466a3113cae",
+        "revCount": 3,
         "type": "git",
         "url": "https://codeberg.org/Gurjaka/mpd-rpc"
       },
@@ -271,11 +271,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1774053974,
-        "narHash": "sha256-5XHzlS/Knw/VmVtnM7wToJ/F12GAa2lwdWuXBJHXnZM=",
+        "lastModified": 1774618679,
+        "narHash": "sha256-gGux6mRMXZ5FuneJCWhyOebM2yH6jW5GssY/Z3mPN6o=",
         "owner": "qtile",
         "repo": "qtile",
-        "rev": "5bc2004862b2c71ef164b6276a34de6a453d85bc",
+        "rev": "3a237df06c1ed59ae99877414e9deca0bf85645e",
         "type": "github"
       },
       "original": {

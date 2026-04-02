@@ -1,83 +1,119 @@
 {
+  lib,
+  junaTheme,
+  ...
+}: {
   programs.starship = {
     enable = true;
     enableFishIntegration = true;
     enableZshIntegration = true;
     enableBashIntegration = true;
     settings = {
-      # Default settings
+      format = lib.concatStrings [
+        "[╭╴](fg:arrow)"
+        "$username"
+        "$os"
+        "$git_branch"
+        "$directory"
+        "$fill"
+        "$cmd_duration"
+        "$time"
+        "[(via$nix$nix_shell$python$c$zig$rust)](fg:text_color)"
+        "\n"
+        "[╰─](fg:arrow)$character"
+      ];
+
       command_timeout = 1000;
+      shell.disable = true;
+      shlvl.disabled = true;
+      add_newline = true;
+      palette = "juna";
+
+      palettes.juna = {
+        arrow = "${junaTheme.colors.base08}";
+        os = "${junaTheme.colors.base08}";
+        directory = "${junaTheme.colors.base09}";
+        time = "${junaTheme.colors.base15}";
+        git = "${junaTheme.colors.base13}";
+        python = "${junaTheme.colors.base07}";
+        c = "${junaTheme.colors.base10}";
+        zig = "${junaTheme.colors.base12}";
+        rust = "${junaTheme.colors.base11}";
+        nix = "${junaTheme.colors.base08}";
+        duration = "${junaTheme.colors.base11}";
+        text_color = "${junaTheme.colors.base06}";
+        text_dark = "${junaTheme.colors.base01}";
+      };
+
       username = {
-        style_user = "green bold";
-        style_root = "red bold";
-        format = "[$user]($style) ";
+        style_user = "bold os";
+        style_root = "bold red";
+        format = "[$user](fg:$style) ";
         disabled = false;
         show_always = true;
       };
 
-      hostname = {
-        ssh_only = false;
-        format = "on [$hostname](bold purple) ";
-        trim_at = ".";
+      os = {
+        format = "on [($symbol$name)]($style) ";
+        style = "bold red";
+        symbols = {
+          Alpine = " ";
+          Arch = " ";
+          Debian = " ";
+          EndeavourOS = " ";
+          Fedora = " ";
+          Linux = " ";
+          Macos = " ";
+          Manjaro = " ";
+          Mint = " ";
+          NixOS = " ";
+          openSUSE = " ";
+          Pop = " ";
+          SUSE = " ";
+          Ubuntu = " ";
+          Windows = " ";
+        };
         disabled = false;
       };
 
       character = {
-        success_symbol = "[➜](bold green)";
-        error_symbol = "[✗](bold red)";
+        success_symbol = "[󰍟](fg:arrow)";
+        error_symbol = "[󰍟](fg:red)";
       };
 
-      #  
       directory = {
-        read_only = " ";
+        format = "[$path](bold $style)[$read_only]($read_only_style) ";
         truncation_length = 10;
+        style = "fg:directory";
+        read_only_style = "fg:directory";
+        before_repo_root_style = "fg:directory";
+        truncation_symbol = "";
         truncate_to_repo = true;
-        style = "bold italic blue";
+        fish_style_pwd_dir_length = 1;
+      };
+
+      time = {
+        disabled = false;
+        format = "[󱑈 $time]($style) ";
+        time_format = "%H:%M";
+        style = "bold fg:time";
       };
 
       cmd_duration = {
-        min_time = 4;
-        show_milliseconds = false;
         disabled = false;
-        style = "bold italic red";
-      };
-
-      aws = {
-        symbol = "  ";
-      };
-
-      conda = {
-        symbol = " ";
-      };
-
-      dart = {
-        symbol = " ";
-      };
-
-      docker_context = {
-        symbol = " ";
-        format = "via [$symbol$context]($style) ";
-        style = "blue bold";
-        only_with_files = true;
-        detect_files = ["docker-compose.yml" "docker-compose.yaml" "Dockerfile"];
-        detect_folders = [];
-        disabled = false;
-      };
-
-      elixir = {
-        symbol = " ";
-      };
-
-      elm = {
-        symbol = " ";
+        format = "took[ $duration]($style) ";
+        style = "bold fg:duration";
+        min_time = 500;
       };
 
       git_branch = {
-        symbol = " ";
+        format = "via [$symbol$branch]($style) ";
+        style = "bold fg:git";
       };
 
       git_status = {
-        format = "([\\[$all_status$ahead_behind\\]]($style) )";
+        format = "[$all_status$ahead_behind]($style) ";
+        style = "fg:git";
         stashed = ''[''${count}*](green)'';
         modified = ''[''${count}+](yellow)'';
         deleted = ''[''${count}-](red)'';
@@ -86,98 +122,46 @@
         behind = ''⇣''${count}'';
         untracked = ''[''${count}?](blue)'';
         staged = ''[''${count}+](green)'';
+        disabled = false;
       };
 
-      git_state = {
-        style = "bold red";
-        format = "[$state( $progress_current/$progress_total) ]($style)";
-        rebase = "rebase";
-        merge = "merge";
-        revert = "revert";
-        cherry_pick = "cherry";
-        bisect = "bisect";
-        am = "am";
-        am_or_rebase = "am/rebase";
-      };
+      fill.symbol = " ";
 
-      golang = {
-        symbol = " ";
-      };
-
-      hg_branch = {
-        symbol = " ";
-      };
-
-      java = {
-        symbol = " ";
-      };
-
-      julia = {
-        symbol = " ";
-      };
-
-      haskell = {
-        symbol = "λ ";
-      };
-
-      memory_usage = {
-        symbol = " ";
-      };
-
-      nim = {
-        symbol = " ";
-      };
-
-      nix_shell = {
-        symbol = " ";
-      };
-
-      package = {
-        symbol = " ";
-      };
-
-      perl = {
-        symbol = " ";
-      };
-
-      php = {
-        symbol = " ";
-      };
+      status.disable = true;
 
       python = {
-        symbol = "🐍 ";
-        format = ''via [''${symbol}python (''${version} )(\\($virtualenv\\) )]($style)'';
-        style = "bold yellow";
-        pyenv_prefix = "venv ";
-        python_binary = ["./venv/bin/python" "python" "python3" "python2"];
-        detect_extensions = ["py"];
-        version_format = ''v''${raw}'';
+        disabled = false;
+        format = "[ $symbol$version( \\($virtualenv\\))]($style)";
+        version_format = "\${raw}";
+        style = "fg:python";
       };
 
-      ruby = {
-        symbol = " ";
+      c = {
+        format = "[ $symbol$version]($style)";
+        style = "fg:c";
+        version_format = "\${raw}";
+        disabled = false;
+        detect_extensions = ["c" "h"];
+      };
+
+      zig = {
+        format = "[ $symbol$version]($style)";
+        style = "fg:zig";
+        version_format = "\${raw}";
+        disabled = false;
       };
 
       rust = {
-        symbol = " ";
+        format = "[ $symbol$version]($style)";
+        style = "fg:rust";
+        version_format = "\${raw}";
+        disabled = false;
       };
 
-      scala = {
-        symbol = " ";
-      };
-
-      shlvl = {
-        symbol = " ";
-      };
-
-      swift = {
-        symbol = "ﯣ ";
-      };
-
-      nodejs = {
-        format = "via [ Node.js $version](bold green) ";
-        detect_files = ["package.json" ".node-version"];
-        detect_folders = ["node_modules"];
+      nix_shell = {
+        format = "[ $state]($style)";
+        style = "fg:nix";
+        disabled = false;
       };
     };
   };

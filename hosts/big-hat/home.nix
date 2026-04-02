@@ -100,10 +100,8 @@ in {
       ani-cli
       brightnessctl
       eza
-      htop
       manga-cli
       mpc
-      ncdu
       playerctl
       swww
     ];

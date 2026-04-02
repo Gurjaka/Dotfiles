@@ -6,7 +6,7 @@
 }:
 pkgs.writeShellScriptBin "fuzzy-tmux" ''
   tmux=${pkgs.tmux}/bin/tmux
-  base="${homePath}/Dev"
+  base="${homePath}/dev"
 
   get_project_icon() {
     local dir="$1"

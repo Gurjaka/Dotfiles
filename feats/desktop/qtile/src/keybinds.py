@@ -4,6 +4,11 @@ from libqtile.lazy import lazy
 from mode import mode
 
 
+@lazy.widget["keyboardlayout"].function
+async def change_layout(kbd):
+    kbd.next_keyboard()
+
+
 # Key bindings
 def create_keys():
     """Create and return all key bindings."""
@@ -105,9 +110,13 @@ def create_keys():
             desc="Exec color picker application",
         ),
         # Scratchpad
+        EzKey("M-y", lazy.group["scratchpad"].dropdown_toggle("discord")),
+        EzKey("M-r", lazy.group["scratchpad"].dropdown_toggle("telegram")),
         EzKey("M-s", lazy.group["scratchpad"].dropdown_toggle("Music")),
         EzKey(
-            "M-C-s", lazy.spawn("systemctl suspend"), desc="Shortcut to sleep"
+            "M-C-s",
+            lazy.spawn("fuzzy-power"),
+            desc="Fuzzel script to switch power commands",
         ),
         EzKey("M-a", lazy.group["scratchpad"].dropdown_toggle("Term")),
         # Screenshots
@@ -124,7 +133,7 @@ def create_keys():
             desc="Open last captured image",
         ),
         # Keyboard layout
-        EzKey("M-<Space>", lazy.widget["keyboardlayout"].next_keyboard()),
+        EzKey("S-<Alt_L>", change_layout),
         # Media keys - Audio
         EzKey(
             "<XF86AudioRaiseVolume>",

@@ -1,7 +1,7 @@
 {pkgs, ...}: {
   mkPolicies = {
     BlockAboutConfig = true;
-    DefaultDownloadDirectory = "\${home}/Downloads";
+    DefaultDownloadDirectory = "\${home}/downloads";
     ExtensionSettings = with builtins; let
       extension = shortId: uuid: {
         name = uuid;
