@@ -156,17 +156,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1773670928,
-        "narHash": "sha256-LE9OoD2poTYs1TOhE7iqFBsN97Nu33OxXUjAEm6y2SM=",
-        "ref": "refs/heads/wrappers-experimental",
-        "rev": "1d2f12d47333fafc14aa8a7b772c8db60fbbb6d1",
-        "revCount": 74,
+        "lastModified": 1772805082,
+        "narHash": "sha256-9/9+21xY/QgaMU//U/AQRJIq1NY4OrGZNnQIN7FoBLo=",
+        "ref": "refs/heads/main",
+        "rev": "6bc60d272aaee5c1c557a23b1fbee23b95607c0f",
+        "revCount": 70,
         "type": "git",
-        "url": "file:///home/gurami/dev/juna"
+        "url": "https://codeberg.org/juna-lab/juna"
       },
       "original": {
         "type": "git",
-        "url": "file:///home/gurami/dev/juna"
+        "url": "https://codeberg.org/juna-lab/juna"
       }
     },
     "mpd-rpc": {

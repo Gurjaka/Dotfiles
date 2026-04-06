@@ -71,6 +71,15 @@
             # juna.wrappers.default
           ];
         };
+
+        griggs = mkHost rec {
+          hostname = "griggs";
+          specialArgs = sysAttrs.propagatedArgs;
+          modules = with inputs; [
+            ./hosts/${hostname}/secrets
+            agenix.nixosModules.default
+          ];
+        };
       }
     );
 

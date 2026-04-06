@@ -2,9 +2,14 @@
   programs.tmux = {
     enable = true;
     terminal = "tmux-256color";
-    prefix = "\\\#"; # Prefix key for tmux commands
     keyMode = "vi"; # Use vi keybindings for navigation
     extraConfig = ''
+      unbind C-b
+      set -g prefix \#
+      bind -N "Send the prefix key through to the application" \
+        \# send-prefix
+
+
       # QoL
       setw -g mode-keys vi
       set -g escape-time 0
