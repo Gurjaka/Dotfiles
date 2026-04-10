@@ -13,4 +13,5 @@ in {
   "navidrome.age".publicKeys = users ++ systems;
   "forgejo.age".publicKeys = users ++ systems;
   "filebrowser.age".publicKeys = users ++ systems;
+  "asklaw.age".publicKeys = users ++ systems;
 }
