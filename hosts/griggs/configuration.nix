@@ -160,6 +160,42 @@ in {
         echo "Admin user ${user} already exists, skipping."
       fi
     '';
+    asklaw-feedback-analysis = {
+      description = "Weekly Asklaw feedback analysis";
+      path = with pkgs; [git nix];
+
+      script = ''
+        set -euo pipefail
+
+        cd /home/gurami/AskLaw
+
+        ${pkgs.nix}/bin/nix develop --command bash -c '
+          python backend/cli/exportSupabase.py
+
+          python backend/cli/feedback.py -f > data/feedback.txt
+
+          python backend/cli/analyze_feedback.py \
+            --feedback data/feedback.txt \
+            --state processed_ids.json
+        '
+      '';
+
+      serviceConfig = {
+        Type = "oneshot";
+        User = "gurami";
+        WorkingDirectory = "/home/gurami/AskLaw";
+        EnvironmentFile = "/home/gurami/AskLaw/.env";
+      };
+    };
+  };
+
+  systemd.timers.asklaw-feedback-analysis = {
+    description = "Timer for weekly Asklaw feedback analysis";
+    wantedBy = ["timers.target"];
+    timerConfig = {
+      OnCalendar = "Thu 18:00:00";
+      Persistent = true;
+    };
   };
 
   powerManagement.cpuFreqGovernor = "performance";
