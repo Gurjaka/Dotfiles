@@ -1,3 +1,5 @@
+import os
+
 from libqtile import qtile
 from qtile_extras import widget
 from qtile_extras.widget.decorations import PowerLineDecoration
@@ -26,8 +28,6 @@ def search() -> None:
 
 def create_widget_list() -> list:
     """Create and return the widget list for the bar."""
-
-    from config import HOST
 
     base_color = (
         colors["base15"] if colors["theme"] == "nord" else colors["base10"]
@@ -119,8 +119,8 @@ def create_widget_list() -> list:
         ),
     ]
 
-    # Add battery widget for laptop
-    if HOST == "laptop":
+    # Add battery widget for laptops
+    if os.path.exists("/sys/class/power_supply/BAT0"):
         widgets.append(
             widget.Battery(
                 foreground=colors["base09"],

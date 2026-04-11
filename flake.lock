@@ -156,11 +156,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1772805082,
-        "narHash": "sha256-9/9+21xY/QgaMU//U/AQRJIq1NY4OrGZNnQIN7FoBLo=",
+        "lastModified": 1775938502,
+        "narHash": "sha256-Rjn8c2i0yhaiBerZSG4a+DAt0nDz7J397gU0phDPEvw=",
         "ref": "refs/heads/main",
-        "rev": "6bc60d272aaee5c1c557a23b1fbee23b95607c0f",
-        "revCount": 70,
+        "rev": "bd316aab22ad60a1dd0764c2fb8dc9d104faa50c",
+        "revCount": 72,
         "type": "git",
         "url": "https://codeberg.org/juna-lab/juna"
       },

@@ -80,12 +80,22 @@
             agenix.nixosModules.default
           ];
         };
+
+        solaire = mkHost rec {
+          hostname = "solaire";
+          specialArgs = sysAttrs.propagatedArgs;
+          modules = with inputs; [
+            # ./hosts/${hostname}/wrapper.nix
+            # ./hosts/${hostname}/secrets
+            agenix.nixosModules.default
+            # juna.wrappers.default
+          ];
+        };
       }
     );
 
     homeConfigurations = mkFlatConfigurations supportedSystems flakeAttrs (
-      system: sysAttrs: {
-        gurami = let
+      system: sysAttrs: let
           userInfo = rec {
             userEmail = "esartia.gurika@gmail.com";
             userGit = "Gurjaka";
@@ -93,8 +103,18 @@
             flakePath = "${homePath}/dotfiles";
             shell = "fish";
           };
-        in (mkHome {
+        in {
+        big-hat = (mkHome {
           hostname = "big-hat";
+          pkgs = nixpkgs.legacyPackages.${system};
+          specialArgs = sysAttrs.propagatedArgs // userInfo;
+          modules = with inputs; [
+            juna.homeManagerModules.default
+          ];
+        });
+
+        solaire = (mkHome {
+          hostname = "solaire";
           pkgs = nixpkgs.legacyPackages.${system};
           specialArgs = sysAttrs.propagatedArgs // userInfo;
           modules = with inputs; [
