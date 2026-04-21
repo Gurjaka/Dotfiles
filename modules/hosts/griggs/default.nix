@@ -5,6 +5,7 @@
 }: {
   flake = let
     hostSpec = {
+      hostname = "griggs";
       userEmail = "esartia.gurika@gmail.com";
       userGit = "Gurjaka";
     };

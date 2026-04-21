@@ -1,7 +1,5 @@
-{inputs, ...}: {
+{
   flake.homeModules.big-hat = {pkgs, ...}: {
-    imports = [inputs.juna.homeManagerModules.default];
-
     home = {
       stateVersion = "26.05";
       username = "gurami";

@@ -81,10 +81,14 @@
         extraConfig = cfg;
       };
     };
-    homeModules.tmux = {pkgs, ...}: {
+    homeModules.tmux = {
+      pkgs,
+      shell,
+      ...
+    }: {
       programs.tmux = {
         enable = true;
-        shell = "${pkgs.${self.shell}}/bin/${self.shell}";
+        shell = "${pkgs.${shell}}/bin/${shell}";
         terminal = "tmux-256color";
         keyMode = "vi";
         extraConfig = cfg;

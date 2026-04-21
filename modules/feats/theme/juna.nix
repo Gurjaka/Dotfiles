@@ -1,10 +1,19 @@
-{self, ...}: {
+{
+  self,
+  inputs,
+  ...
+}: {
   flake.homeModules.juna = {
     pkgs,
     lib,
     config,
+    shell,
     ...
   }: {
+    imports = [
+      inputs.juna.homeManagerModules.default
+    ];
+
     juna = {
       enable = true;
       theme = self.colorscheme;
@@ -40,7 +49,7 @@
         foot = {
           enable = true;
           liveThemeReload = true;
-          userShell = "${pkgs.${self.shell}}/bin/${self.shell}";
+          userShell = "${pkgs.${shell}}/bin/${shell}";
         };
 
         fuzzel.enable = true;

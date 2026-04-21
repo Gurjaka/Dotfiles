@@ -5,8 +5,9 @@
 }: {
   flake = let
     hostSpec = {
-      homePath = "/home/gurami/";
-      flakePath = "${self.homePath}/dotfiles";
+      hostname = "big-hat";
+      homePath = "/home/gurami";
+      flakePath = "/home/gurami/dotfiles";
 
       font = "JetBrainsMono Nerd Font";
 

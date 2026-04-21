@@ -1,18 +1,17 @@
-{self, ...}: {
+{
   flake = {
     nixosModules.fish = {
       programs.fish.enable = true;
     };
 
-    homeModules.fish = {
+    homeModules.fish = {flakePath, ...}: {
       programs.fish = {
         enable = true;
         interactiveShellInit = ''
-          set fish_greeting
-          direnv hook fish | source
+          set -g fish_greeting ""
         '';
         loginShellInit = ''
-          ssh-add
+          set -gx EDITOR nvim
         '';
         shellAliases = {
           "v" = "nvim";
@@ -20,13 +19,13 @@
           "ns" = "nix-shell --command fish -p";
           "ls" = "eza --icons";
           "fetch" = "fastfetch";
-          "os" = "nh os switch ${self.flakePath}";
-          "update" = "nix flake update --flake ${self.flakePath}";
+          "os" = "nh os switch ${flakePath}";
+          "update" = "nix flake update --flake ${flakePath}";
           "garbage" = "nh clean all";
           "ufda" = "echo 'use flake' | tee .envrc && direnv allow";
           "za" = "zathura";
           "md" = "mkdir";
-          "hs" = "nh home switch ${self.flakePath}";
+          "hs" = "nh home switch ${flakePath}";
         };
 
         functions = {

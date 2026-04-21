@@ -5,8 +5,9 @@
 }: {
   flake = let
     hostSpec = {
+      hostname = "solaire";
       homePath = "/home/gurami/";
-      flakePath = "${self.homePath}/dotfiles";
+      flakePath = "/home/gurami/dotfiles";
 
       font = "JetBrainsMono Nerd Font";
 
@@ -14,6 +15,7 @@
       userGit = "Gurjaka";
 
       shell = "fish";
+      colorscheme = self.colorscheme;
     };
   in {
     nixosConfigurations.solaire = inputs.nixpkgs.lib.nixosSystem {
