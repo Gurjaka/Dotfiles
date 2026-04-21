@@ -1,5 +1,5 @@
 {
-  flake.nixosModules.griggs-hardware = {
+  flake.nixosModules.solaire-hardware = {
     config,
     lib,
     modulesPath,
