@@ -11,7 +11,7 @@ I use **Qtile Wayland** as the main compositor + WM, custom-built with a persona
 ### Workspace Usage
 
 * `1` — Code (Neovim, Git)
-* `2` — Web (Firefox)
+* `2` — Web (Librewolf)
 * `3` — Terminals (htop, scripts, etc.)
 * `4` — Docs (PDFs, notes, Zathura)
 * `5+` — Scratch or task-specific
@@ -56,7 +56,7 @@ I use **Qtile Wayland** as the main compositor + WM, custom-built with a persona
 
 | Alias     | Description                                       |
 | --------- | ------------------------------------------------- |
-| `hs`      | `nh home switch ~/Dotfiles` for instant Home Manager reload |
+| `hs`      | `nh home switch ~/dotfiles` for instant Home Manager reload |
 | `garbage` | `nh clean all` for a deep system clean            |
 | `fetch`   | `fastfetch` for displaying system information     |
 | `ns`      | `nix-shell --command fish -p` for temporary environments |
@@ -76,7 +76,7 @@ I use **Qtile Wayland** as the main compositor + WM, custom-built with a persona
 *   MPD integration (`mpDris2`, `mpd-notify`)
 *   Wlsunset for night light
 *   Foot terminal server
-*   `swww-daemon` and `wallrandom` for wallpapers
+*   `awww-daemon` and `wallrandom` for wallpapers
 *   SwayNC for notifications
 *   Firefox and Discord on desktop
 

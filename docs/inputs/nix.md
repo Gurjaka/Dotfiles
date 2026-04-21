@@ -19,13 +19,14 @@ The entire system and user environment are declaratively managed with Nix, a pow
 
 ## Flake-Based Setup
 
-This setup utilizes Nix flakes, a modern approach to managing Nix projects, offering:
+This setup utilizes Nix flakes and [flake-parts](https://flake.parts/), a modern approach to managing Nix projects, offering:
 
-* Immutable, version-controlled configurations
-* Easy integration with GitHub and other sources
-* Simplified sharing and updating of modules
+*   **The Dendritic Pattern**: Leveraging [`import-tree`](https://github.com/vic/import-tree), the entire `modules/` directory is automatically scanned and imported. Every file is a self-contained module that adds its own logic to the flake.
+*   Immutable, version-controlled configurations.
+*   Easy integration with GitHub and other sources.
+*   Simplified sharing and updating of modules.
 
-The `flake.nix` file unifies the system configuration, Home Manager modules, dotfiles synchronization, and custom scripts.
+The `flake.nix` file serves as the root, orchestrating system configurations, Home Manager modules, dotfiles synchronization, and custom scripts through this modular tree.
 
 ---
 
@@ -33,10 +34,12 @@ The `flake.nix` file unifies the system configuration, Home Manager modules, dot
 
 Managing user-specific configurations (shell, editor, terminal, etc.) declaratively with [Home Manager](https://nix-community.github.io/home-manager/) allows for consistent management of:
 
-* Shell configurations like Fish and Zsh
-* Neovim setup and plugins
-* Terminal and prompt settings
-* Handy scripts and aliases
+*   Shell configurations like Fish and Zsh
+*   Neovim setup and plugins
+*   Terminal and prompt settings
+*   Handy scripts and aliases
+
+Each feature module defines its own `homeModules` which are then aggregated by the dendritic structure.
 
 ---
 

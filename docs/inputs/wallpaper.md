@@ -6,14 +6,14 @@ This project integrates the Juna theming system for seamless management of wallp
 
 ## Dynamic Wallpaper Switching (`wallrandom`)
 
-The `wallrandom` script dynamically selects and applies wallpapers based on the current Juna-managed theme, utilizing [`swww`](https://github.com/LGFae/swww) for smooth, animated transitions during wallpaper changes.
+The `wallrandom` script dynamically selects and applies wallpapers based on the current Juna-managed theme, utilizing [`awww`](https://codeberg.org/LGFae/awww) for smooth, animated transitions during wallpaper changes.
 
 The script, located at `home-manager/modules/cli/scripts/wallrandom.nix`, works as follows:
 
 *   Detects the current `colorscheme` as defined in `flake.nix`.
 *   Accesses wallpapers automatically set up by Juna in `~/.config/wallpapers/<current-theme>`.
 *   Picks a random wallpaper from the theme-matched folder.
-*   Applies it with a smooth `swww` transition.
+*   Applies it with a smooth `awww` transition.
 
 ---
 

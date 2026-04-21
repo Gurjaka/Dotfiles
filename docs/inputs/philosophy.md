@@ -4,6 +4,18 @@ These dotfiles embody a comprehensive philosophy towards computing, productivity
 
 ---
 
+## The Dendritic Pattern
+
+-   **Everything is a module.**
+
+    This configuration follows a "dendritic" (tree-like) pattern. Every directory and file in `modules/` is automatically imported and integrated into the flake. This eliminates the need for manual imports and centralized management, allowing features and hosts to grow naturally as branches of the system tree.
+
+-   **Self-contained definitions.**
+
+    Each module (feature or host) defines its own NixOS and Home Manager components. This encapsulation ensures that adding or removing a feature is as simple as adding or removing a file from the tree.
+
+---
+
 ## Minimalism & Purposeful Design
 
 

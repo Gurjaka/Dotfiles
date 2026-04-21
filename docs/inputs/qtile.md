@@ -17,7 +17,7 @@ This document describes the Qtile window manager configuration, a dynamic tiling
 ### Mod Key and Core Applications
 - `mod4` (Super/Windows key) as the main modifier.
 - Terminal: `footclient`.
-- Browser: `firefox`.
+- Browser: `librewolf`.
 - Launcher: `fuzzel` for app launching.
 - File manager: `thunar`.
 - Editor: `nvim` inside `footclient`.
@@ -39,7 +39,7 @@ On startup, the configuration launches essential services and utilities to ensur
 
 -   `systemctl restart --user wlsunset.service` — Day/night light filter
 -   `foot --server` — Start Foot terminal server for Wayland native terminal
--   `swww-daemon` & `wallrandom` — Wallpaper daemon and randomizer script
+-   `awww-daemon` & `wallrandom` — Wallpaper daemon and randomizer script
 -   `swaync` — Notification daemon
 
 **If host is desktop:**

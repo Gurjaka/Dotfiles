@@ -31,47 +31,32 @@ cd ~/dotfiles
 
 ### <samp>II. Defining a Host</samp>
 
-To modify or add a system host, navigate to `hosts/<hostname>/`.
+Every host is a self-contained module under `modules/hosts/<hostname>/`.
 
-1.  **Hardware**: Generate or copy your `hardware-configuration.nix` into the host folder.
-2.  **Configuration**: Edit `hosts/<hostname>/configuration.nix` to import the desired features from `../../feats/`. Check [big-hat example](./hosts/big-hat/configuration.nix).
-3.  **Flake Registration**: In the root `flake.nix`, add the host to the `nixosConfigurations` attrset using the `mkHost` helper:
-    ```nix
-    big-hat = mkHost rec {
-      hostname = "big-hat";
-      specialArgs = sysAttrs.propagatedArgs;
-      modules = [ ./hosts/${hostname}/wrappers.nix ];
-    };
-    ```
+1.  **Hardware**: Place your `hardware-configuration.nix` in the host directory.
+2.  **Configuration**: Create or edit `modules/hosts/<hostname>/default.nix` to define your system and home configurations. It automatically integrates into the flake.
+3.  **Modules**: Toggle features by importing from `self.nixosModules` (for system) or `self.homeModules` (for user).
 
 ### <samp>III. Defining a User</samp>
 
-User configurations are handled via Home Manager in the `homeConfigurations` section of `flake.nix`.
+User settings are managed within the host's `default.nix` via `homeConfigurations`.
 
-1.  **User Module**: Edit `hosts/<hostname>/home.nix` to toggle user-specific feats.
-2.  **Flake Registration**: Ensure the `userInfo` let-block in `flake.nix` matches your details:
-    ```nix
-    gurami = let
-      userInfo = {
-        userEmail = "your@email.com";
-        userGit = "Username";
-      };
-    in mkHome { ... };
-    ```
+1.  **Identity**: Update the `hostSpec` block with your email, git username, and preferred shell.
+2.  **Features**: Add or remove modules in the `homeConfigurations` list to customize your environment.
 
 ### <samp>IV. Apply Configuration</samp>
 
-**Note:** Nix Flakes only see files tracked by Git. If you added a new directory under `feats/` or `hosts/`, run `git add .` first.
+**Note:** Nix Flakes only see files tracked by Git. Run `git add .` if you added new files.
 
 ```bash
 # Apply System (NixOS)
-sudo nixos-rebuild switch --flake .#big-hat
+sudo nixos-rebuild switch --flake .#hostname
 
 # Apply User (Home Manager)
-nix run home-manager -- switch --flake .#gurami
+nix run home-manager -- switch --flake .#hostname
 ```
 
-> Note: If your browser of choice is Vivaldi, you need to open Vivaldi atleast once to generate it's settings, and rebuild afterwards in order to apply preconfigured settings
+> Note: If your browser of choice is Vivaldi, you need to open Vivaldi atleast once to generate it's settings, and rebuild afterwards in order to apply preconfigured settings.
 
 ## 📑 <samp>DETAILS</samp>
 

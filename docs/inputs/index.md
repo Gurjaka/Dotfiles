@@ -25,15 +25,15 @@ Here you’ll find my <strong>minimal</strong>, <strong>suckless</strong>, and <
 
 - **OS**: [NixOS](https://nixos.org/)
 - **Window Manager**: [Qtile](https://www.qtile.org)
-- **Kernel**: [Zen](https://github.com/zen-kernel/zen-kernel) / [Xanmod](https://xanmod.org/)
-- **Shell**: [Fish](https://fishshell.com/) & [Zsh](https://www.zsh.org/)
+- **Kernel**: [Zen](https://github.com/zen-kernel/zen-kernel)
+- **Shell**: [Fish](https://fishshell.com/)
 - **Notifier**: [SwayNC](https://github.com/ErikReider/SwayNotificationCenter)
 
 <img alt="Qtile tilling" src="assets/qtile_tiling.png" width="400px" align="right"/>
 
 ### Desktop Applications
 
-- **Browser**: [Firefox](https://www.firefox.com/)
+- **Browser**: [Librewolf](https://librewolf.net/)
 - **File Manager**: [Thunar](https:/.xfce.org/xfce/thunar/start)
 - **PDF Viewer**: [Zathura](https://pwmt.org/projects/zathura/)
 - **Media Player**: [mpv](https://mpv.io/)
@@ -46,7 +46,7 @@ Here you’ll find my <strong>minimal</strong>, <strong>suckless</strong>, and <
 
 - **Editor**: [Neovim](https://neovim.io/)
 - **Terminal**: [Foot](https://codeberg.org/dnkl/foot)
-- **File Manager**: [Yazi](https://yazi-rs.github.io/)/[Lf](https://github.com/gokcehan/lf)
+- **File Manager**: [Yazi](https://yazi-rs.github.io/)
 
 ---
 

@@ -20,45 +20,34 @@ cd ~/dotfiles
 
 ## Step 2: Defining a Host
 
-To modify or add a system host, navigate to `hosts/<hostname>/`.
+In the dendritic pattern, every host is a self-contained module under `modules/hosts/<hostname>/`.
 
-1.  **Hardware**: Generate or copy your `hardware-configuration.nix` into the host folder.
-2.  **Configuration**: Edit `hosts/<hostname>/configuration.nix` to import the desired features from `../../feats/`. Check [big-hat example](./hosts/big-hat/configuration.nix).
-3.  **Flake Registration**: In the root `flake.nix`, add the host to the `nixosConfigurations` attrset using the `mkHost` helper:
-    ```nix
-    big-hat = mkHost rec {
-      hostname = "big-hat";
-      specialArgs = sysAttrs.propagatedArgs;
-      modules = [ ./hosts/${hostname}/wrappers.nix ];
-    };
-    ```
+1.  **Host Directory**: Create a new directory `modules/hosts/<hostname>/`.
+2.  **Hardware**: Copy your `hardware-configuration.nix` into that folder.
+3.  **Module Definition**: Create a `default.nix` in that folder. It should define `nixosConfigurations` and `homeConfigurations` for that host, importing modules from `self.nixosModules` and `self.homeModules`.
+    *   Refer to [`modules/hosts/big-hat/default.nix`](../modules/hosts/big-hat/default.nix) for a complete example.
+4.  **Registration**: Thanks to `import-tree`, you don't need to manually register the host in the root `flake.nix`. Just adding the file to the tree is enough!
 
 ## Step 3: Defining a User
 
-User configurations are handled via Home Manager in the `homeConfigurations` section of `flake.nix`.
+User configurations are also handled within the host's `default.nix` via `homeConfigurations`.
 
-1.  **User Module**: Edit `hosts/<hostname>/home.nix` to toggle user-specific feats.
-2.  **Flake Registration**: Ensure the `userInfo` let-block in `flake.nix` matches your details:
-    ```nix
-    gurami = let
-      userInfo = {
-        userEmail = "your@email.com";
-        userGit = "Username";
-      };
-    in mkHome { ... };
-    ```
+1.  **User Details**: Specify `userEmail`, `userGit`, and other preferences in the `hostSpec` let-block within your host's `default.nix`.
+2.  **Toggle Features**: Enable or disable specific modules (e.g., `bash`, `nvim`, `qtile`) by adding them to the `modules` list in `homeConfigurations`.
 
 ## Step 4: Apply Configuration
 
-**Note:** Nix Flakes only see files tracked by Git. If you added a new directory under `feats/` or `hosts`, run `git add .` first.
+**Note:** Nix Flakes only see files tracked by Git. If you added a new directory under `modules/`, run `git add .` first.
 
 ```bash
 # Apply System (NixOS)
 sudo nixos-rebuild switch --flake .#big-hat
 
 # Apply User (Home Manager)
-nix run home-manager -- switch --flake .#gurami
+nix run home-manager -- switch --flake .#big-hat
 ```
+
+> **Note**: The user configuration is often named the same as the host in this setup (e.g., `.#big-hat`). Check your `homeConfigurations` key in `default.nix`.
 
 ## Step 5: Vivaldi Note (If Used)
 
@@ -67,7 +56,7 @@ If your preferred browser is **Vivaldi**, make sure to launch it **once manually
 Then, re-run the home-manager switch:
 
 ```bash
-nix run home-manager -- switch --flake ~/Dotfiles#YOUR_USERNAME
+nix run home-manager -- switch --flake ~/dotfiles#HOSTNAME
 ```
 
 This will allow Vivaldi's preconfigured settings to be applied cleanly.
