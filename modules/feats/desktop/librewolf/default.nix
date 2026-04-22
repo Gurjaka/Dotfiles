@@ -1,4 +1,4 @@
-{
+{self, ...}: {
   flake.homeModules.librewolf = {
     config,
     pkgs,
@@ -7,7 +7,14 @@
     ffShared = import ./_shared.nix {inherit pkgs;};
     user = config.home.username;
   in {
-    parfait.librewolf = true;
+    imports = [
+      self.homeModules.parfait
+    ];
+
+    parfait = {
+      enable = true;
+      librewolf = true;
+    };
 
     programs.librewolf = {
       enable = true;

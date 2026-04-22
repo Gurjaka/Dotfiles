@@ -80,7 +80,6 @@
         flameshot
         foot
         fuzzel
-        parfait
         qtile
         swaync
         wlsunset
