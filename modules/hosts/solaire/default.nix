@@ -30,14 +30,11 @@
         nix
         programs
         security
-        security
         services
         sound
 
         # Cli
-        bash
         fish
-        zsh
 
         # Desktop
         essentials

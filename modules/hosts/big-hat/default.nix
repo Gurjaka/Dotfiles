@@ -30,15 +30,12 @@
         nix
         programs
         security
-        security
         services
         sound
         vm
 
         # Cli
-        bash
         fish
-        zsh
 
         # Desktop
         essentials

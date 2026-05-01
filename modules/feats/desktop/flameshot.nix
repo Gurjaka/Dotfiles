@@ -11,9 +11,7 @@
         General = {
           disabledTrayIcon = true;
           showStartupLaunchMessage = false;
-          disabledGrimWarning = true;
           showDesktopNotification = false;
-          useGrimAdapter = true;
         };
       };
     };
