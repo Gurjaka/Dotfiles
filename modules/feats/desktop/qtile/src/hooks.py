@@ -10,7 +10,7 @@ def autostart() -> None:
     Hook that runs once during startup
     Used to autostart some essential apps related to Dotfiles.
     """
-    from config import APPS, HOST, IS_WAYLAND
+    from config import IS_WAYLAND
 
     base_commands = [
         "systemctl --user restart pipewire",
@@ -32,13 +32,9 @@ def autostart() -> None:
         "swaync",
     ]
 
-    desktop_commands = [APPS["browser"], "discord"]
-
     commands = base_commands
     if IS_WAYLAND:
         commands.extend(wayland_commands)
-    if HOST == "desktop":
-        commands.extend(desktop_commands)
 
     for cmd in commands:
         subprocess.Popen(

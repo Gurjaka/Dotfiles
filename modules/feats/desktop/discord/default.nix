@@ -11,12 +11,10 @@
   }: {
     imports = [self.homeModules.discordSettings];
     home.packages = [
-      (pkgs.discord.override {
-        withVencord = true;
-      })
+      pkgs.vesktop
       inputs.mpd-rpc.packages."${pkgs.stdenv.hostPlatform.system}".default
     ];
-    xdg.configFile."Vencord/themes/theme.css".text = ''
+    xdg.configFile."vesktop/themes/theme.css".text = ''
       @import url('https://refact0r.github.io/midnight-discord/build/midnight.css');
 
       body {

@@ -6,6 +6,7 @@
 
     homeModules.bash = {
       pkgs,
+      hostname,
       flakePath,
       homePath,
       ...
@@ -41,7 +42,7 @@
           ufda = "echo 'use flake' | tee .envrc && direnv allow";
           za = "zathura";
           md = "mkdir";
-          hs = "nh home switch ${flakePath}";
+          hs = "nh home switch ${flakePath} -c ${hostname}";
           showalias = ''
             echo -e "\n\033[1;34m───────────[ Your Aliases ]───────────\033[0m\n"
             alias | grep -E "^alias " | grep -v "alias showalias=" | while read -r line; do

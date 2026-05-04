@@ -110,8 +110,8 @@ def create_keys():
             desc="Exec color picker application",
         ),
         # Scratchpad
-        EzKey("M-y", lazy.group["scratchpad"].dropdown_toggle("discord")),
-        EzKey("M-r", lazy.group["scratchpad"].dropdown_toggle("telegram")),
+        EzKey("M-y", lazy.group["scratchpad"].dropdown_toggle("Vesktop")),
+        EzKey("M-r", lazy.group["scratchpad"].dropdown_toggle("Telegram")),
         EzKey("M-s", lazy.group["scratchpad"].dropdown_toggle("Music")),
         EzKey(
             "M-C-s",

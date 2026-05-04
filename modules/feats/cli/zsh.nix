@@ -5,6 +5,7 @@
     };
     homeModules.zsh = {
       pkgs,
+      hostname,
       flakePath,
       homePath,
       ...
@@ -47,7 +48,7 @@
           ufda = "echo 'use flake' | tee .envrc && direnv allow";
           za = "zathura";
           md = "mkdir";
-          hs = "nh home switch ${flakePath}";
+          hs = "nh home switch ${flakePath} -c ${hostname}";
           showalias = ''
             echo -e "\n\033[1;34m───────────[ Your Aliases ]───────────\033[0m\n"
             alias | grep -E "^[a-zA-Z_][a-zA-Z0-9_-]*=" | grep -v "^showalias=" | while IFS= read -r line; do

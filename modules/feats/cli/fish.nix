@@ -4,7 +4,11 @@
       programs.fish.enable = true;
     };
 
-    homeModules.fish = {flakePath, ...}: {
+    homeModules.fish = {
+      hostname,
+      flakePath,
+      ...
+    }: {
       programs.fish = {
         enable = true;
         interactiveShellInit = ''
@@ -25,7 +29,7 @@
           "ufda" = "echo 'use flake' | tee .envrc && direnv allow";
           "za" = "zathura";
           "md" = "mkdir";
-          "hs" = "nh home switch ${flakePath}";
+          "hs" = "nh home switch ${flakePath} -c ${hostname}";
         };
 
         functions = {
