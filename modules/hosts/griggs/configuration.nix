@@ -86,7 +86,7 @@
             START_SSH_SERVER = true;
           };
           service.DISABLE_REGISTRATION = true;
-          ui.DEFAULT_THEME = "arc-green";
+          ui.DEFAULT_THEME = "Forgejo dark";
         };
       };
 
@@ -124,7 +124,7 @@
         user = "Gurjaka";
         passwd = config.age.secrets.forgejo.path;
       in ''
-        ${adminCmd} create --admin --username ${user} --password "$(cat ${passwd})" || true
+        ${adminCmd} create --admin --username ${user} --password "$(cat ${passwd})" --email "griggs@localhost" || true
       '';
       filebrowser.preStart = let
         fb = "${lib.getExe config.services.filebrowser.package}";
@@ -150,7 +150,7 @@
         script = ''
           set -euo pipefail
 
-          cd /home/gurami/AskLaw
+          cd ${dataPath}/vault/AskLaw
 
           ${pkgs.nix}/bin/nix develop --command bash -c '
             python backend/cli/exportSupabase.py
@@ -166,8 +166,8 @@
         serviceConfig = {
           Type = "oneshot";
           User = "gurami";
-          WorkingDirectory = "/home/gurami/AskLaw";
-          EnvironmentFile = "/home/gurami/AskLaw/.env";
+          WorkingDirectory = "${dataPath}/vault/AskLaw";
+          EnvironmentFile = "${dataPath}/vault/AskLaw/.env";
         };
       };
     };
