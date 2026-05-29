@@ -25,7 +25,7 @@
       firewall = {
         enable = true;
         trustedInterfaces = ["tailscale0"];
-        allowedTCPPorts = [22 80 443 3000 2283 8080 4533];
+        allowedTCPPorts = [22 80 443 3000 2283 8080 4533 2222 ];
       };
     };
 
@@ -91,7 +91,7 @@
       };
 
       filebrowser = {
-        enable = true;
+        enable = false;
         settings = {
           root = "${dataPath}/vault";
           port = 8080;
@@ -100,7 +100,7 @@
       };
 
       navidrome = {
-        enable = true;
+        enable = false;
         settings = {
           MusicFolder = "${dataPath}/media/music";
           Address = "0.0.0.0";
