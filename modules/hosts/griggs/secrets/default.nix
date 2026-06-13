@@ -6,10 +6,24 @@
         owner = "forgejo";
         group = "forgejo";
       };
-      filebrowser = {
-        file = ./filebrowser.age;
-        owner = "filebrowser";
-        group = "filebrowser";
+      gemini_api = {
+        file = ./gemini_api.age;
+        group = "users"; 
+        mode = "0440";   
+      };
+      griggs_discord_token = {
+        file = ./griggs_discord_token.age;
+        group = "users";
+        mode = "0440";
+      };
+      cloudflare-tunnel = {
+        file = ./cloudflare-tunnel.age;
+        group = "users";
+        mode = "0440";
+      };
+      forgejo-runner = {
+        file = ./forgejo-runner.age;
+	mode = "0440";
       };
     };
   };

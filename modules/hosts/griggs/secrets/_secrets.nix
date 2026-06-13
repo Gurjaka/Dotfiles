@@ -9,9 +9,13 @@ let
     system_server
   ];
 in {
+  "cloudflare-tunnel.age".publicKeys = users ++ systems;
+  "forgejo-runner.age".publicKeys = users ++ systems;
   "immitch.age".publicKeys = users ++ systems;
   "navidrome.age".publicKeys = users ++ systems;
   "forgejo.age".publicKeys = users ++ systems;
   "filebrowser.age".publicKeys = users ++ systems;
   "asklaw.age".publicKeys = users ++ systems;
+  "gemini_api.age".publicKeys = users ++ systems;
+  "griggs_discord_token.age".publicKeys = users ++ systems;
 }
