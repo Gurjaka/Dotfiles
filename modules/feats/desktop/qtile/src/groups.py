@@ -32,9 +32,9 @@ def create_groups() -> list:
                 on_focus_lost_hide=False,
             ),
             DropDown(
-                "Vesktop",
-                "vesktop",
-                match=Match(wm_class="vesktop"),
+                "discord",
+                "discord",
+                match=Match(wm_class="discord"),
                 height=0.8,
                 width=0.8,
                 x=0.1,

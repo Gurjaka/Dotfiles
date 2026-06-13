@@ -82,7 +82,7 @@ screens = [
 dgroups_key_binder = None
 dgroups_app_rules = []
 follow_mouse_focus = True
-bring_front_click = True
+bring_front_click = False
 floats_kept_above = True
 cursor_warp = False
 auto_fullscreen = True
@@ -91,4 +91,15 @@ reconfigure_screens = True
 auto_minimize = True
 wl_xcursor_theme = "Nordzy-cursors"
 wl_xcursor_size = 24
+
+wl_slide_group_duration = 200
+wl_spawn_duration = 200
+wl_kill_duration = 200
+wl_dropdown_duration = 200
+wl_slide_group_ease = "ease_out_quint"
+wl_spawn_ease = "ease_out_quint"
+wl_default_ease = "ease_out_quint"
+wl_kill_ease = "ease_out_quint"
+wl_dropdown_ease = "ease_out_quint"
+
 wmname = "QTILE"

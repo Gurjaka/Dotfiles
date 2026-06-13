@@ -1,9 +1,13 @@
 {
-  flake.homeModules.big-hat = {pkgs, ...}: {
+  flake.homeModules.big-hat = {
+    pkgs,
+    homePath,
+    ...
+  }: {
     home = {
       stateVersion = "26.05";
       username = "gurami";
-      homeDirectory = "/home/gurami/";
+      homeDirectory = homePath;
       sessionVariables = {
         EDITOR = "nvim";
         TERMINAL = "foot";
@@ -23,7 +27,6 @@
         wl-color-picker
 
         # Productivity
-        libreoffice
         pavucontrol
 
         # Networking

@@ -43,6 +43,9 @@
           za = "zathura";
           md = "mkdir";
           hs = "nh home switch ${flakePath} -c ${hostname}";
+          rm = "rm -i --preserve-root";
+          cp = "cp -i";
+          mv = "mv -i";
           showalias = ''
             echo -e "\n\033[1;34m───────────[ Your Aliases ]───────────\033[0m\n"
             alias | grep -E "^alias " | grep -v "alias showalias=" | while read -r line; do

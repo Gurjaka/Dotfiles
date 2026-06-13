@@ -4,10 +4,10 @@
   ...
 }: {
   flake = let
-    hostSpec = {
+    hostSpec = rec {
       hostname = "solaire";
-      homePath = "/home/gurami/";
-      flakePath = "/home/gurami/dotfiles";
+      homePath = "/home/gurami";
+      flakePath = "${homePath}/dotfiles";
 
       font = "JetBrainsMono Nerd Font";
 

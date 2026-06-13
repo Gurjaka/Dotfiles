@@ -4,10 +4,10 @@
   ...
 }: {
   flake = let
-    hostSpec = {
+    hostSpec = rec {
       hostname = "big-hat";
       homePath = "/home/gurami";
-      flakePath = "/home/gurami/dotfiles";
+      flakePath = "${homePath}/dotfiles";
 
       font = "JetBrainsMono Nerd Font";
 
@@ -57,7 +57,6 @@
         fastfetch
         fish
         git
-        jujutsu
         mpd
         nh
         nvim
@@ -67,8 +66,6 @@
         tmux
         yazi
         zoxide
-        zsh
-
         scripts
 
         # Desktop

@@ -22,8 +22,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # qtile-flake = {
+    #   url = "github:gurjaka/qtile/animations-wlroots";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
+
     qtile-flake = {
-      url = "github:gurjaka/qtile/animations-wlroots";
+      url = "git+file:///home/gurami/dev/qtile";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -62,6 +67,6 @@
         (import-tree [./modules ./docs])
       ];
 
-      flake.colorscheme = "nord";
+      flake.colorscheme = "solarized";
     };
 }

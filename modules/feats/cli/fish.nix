@@ -21,18 +21,61 @@
           "v" = "nvim";
           "cd" = "z";
           "ns" = "nix-shell --command fish -p";
+          "nd" = "nix develop -c fish";
+          "nix-init" = "nix flake init && nix flake update";
           "ls" = "eza --icons";
+          "lt" = "eza --tree --icons --level=2";
+          "ll" = "eza -lah --icons --git";
+          "lsize" = "eza -lah --sort=size --icons";
+          "lmod" = "eza -lah --sort=modified --icons";
+          "untar" = "tar -xvf";
+          "mktar" = "tar -cvf";
           "fetch" = "fastfetch";
           "os" = "nh os switch ${flakePath}";
+          "os-history" = "nh clean all --dry";
+          "nsearch" = "nix search nixpkgs";
+          "nr" = "nix run nixpkgs#";
+          "conf" = "cd ${flakePath}";
           "update" = "nix flake update --flake ${flakePath}";
           "garbage" = "nh clean all";
-          "ufda" = "echo 'use flake' | tee .envrc && direnv allow";
+          "gbf" = "nix-store --gc --print-dead";
           "za" = "zathura";
-          "md" = "mkdir";
+          "md" = "mkdir -p";
           "hs" = "nh home switch ${flakePath} -c ${hostname}";
+          "rm" = "rm -i --preserve-root";
+          "cp" = "cp -i";
+          "mv" = "mv -i";
+          "gs" = "git status";
+          "ga" = "git add";
+          "gc" = "git commit -m";
+          "gca" = "git commit --amend --no-edit";
+          "gp" = "git push";
+          "gl" = "git pull";
+          "glast" = "git log -1 HEAD --stat";
+          "gd" = "git diff";
+          "gco" = "git checkout";
+          "glg" = "git log --graph --oneline --decorate --all";
+          "gundo" = "git reset HEAD --";
+          "gclean" = "git branch --merged | grep -vE '^(\\*|  (master|main)$)' | xargs -n 1 git branch -d";
+          "gss" = "git stash push -m";
+          "gsp" = "git stash pop";
+          "myip" = "curl ifconfig.me";
+          "localip" = "ip route get 1 | awk '{print \$7;exit}'";
+          "cls" = "clear && printf \"\\e[3J\"";
         };
 
         functions = {
+          ufda.body = ''
+            echo 'use flake' > .envrc
+            echo '.envrc' >> .git/info/exclude
+            direnv allow
+          '';
+          mkcd.body = ''
+            mkdir -p $argv[1] && cd $argv[1]
+          '';
+          please.body = ''
+            eval command sudo $history[1]
+          '';
           showalias.body = ''
             echo -e "\n\033[1;34m───────────[ Your Aliases ]───────────\033[0m\n"
 

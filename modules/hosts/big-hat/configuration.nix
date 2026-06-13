@@ -35,7 +35,10 @@
       xpadneo.enable = true;
     };
 
-    services.blueman.enable = true;
+    services = {
+      blueman.enable = true;
+      tailscale.enable = true;
+    };
 
     nixpkgs.config.allowUnfree = true;
 

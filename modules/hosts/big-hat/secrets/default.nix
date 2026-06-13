@@ -1,9 +1,9 @@
 {
-  flake.nixosModules.age-big-hat = {
+  flake.nixosModules.age-big-hat = {homePath, ...}: {
     age.secrets = {
       netrc = {
         file = ./github_token.age;
-        path = "/home/gurami/.netrc";
+        path = "${homePath}/.netrc";
         owner = "gurami";
         group = "users";
         mode = "600";
