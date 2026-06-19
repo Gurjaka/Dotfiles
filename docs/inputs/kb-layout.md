@@ -31,7 +31,7 @@ If you're not used to it and just want your usual QWERTY back, here’s how to f
 
 ### On NixOS
 
-Edit your Home Manager config (usually `nixos/modules/xserver.nix`):
+Edit your System config (usually `modules/feats/desktop/xserver.nix`):
 
 ```nix
 {
@@ -45,21 +45,17 @@ Edit your Home Manager config (usually `nixos/modules/xserver.nix`):
 
 ## Qtile Layout Indicator
 
-The bar uses a `KeyboardLayout` widget to toggle between layouts. Here's the relevant snippet from `home-manager/modules/desktop/qtile/src/config.py` (Line 405):
+The bar uses a `KeyboardLayout` widget to toggle between layouts. Here's the relevant snippet from `modules/feats/desktop/qtile/src/widgets.py` (Line 151):
 
 ```python
-    widget.KeyboardLayout(
-        fmt="{} ",
-        foreground=colors["base09"],
-        configured_keyboards=["us dvp", "ge", "us"],  # remove "us dvp" to avoid Dvorak
-        display_map={
-            "us dvp": "DVP",
-            "ge": "GE",
-            "us": "US"
-        },
-        option="caps:escape",
-        **powerline("back_slash"),
-    ),
+            widget.KeyboardLayout(
+                fmt="{} ",
+                foreground=colors["base09"],
+                configured_keyboards=["us dvp", "ge", "us"],
+                display_map={"us dvp": "DVP", "ge": "GE", "us": "US"},
+                option="caps:escape",
+                **powerline("back_slash"),
+            ),
 ```
 
 Use `Super + Space` to toggle layouts at runtime.

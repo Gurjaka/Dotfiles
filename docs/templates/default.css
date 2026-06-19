@@ -2096,3 +2096,98 @@ h6:hover .copy-link {
     display: none !important;
   }
 }
+
+/* =========================================
+   Interactive & Dynamic Enhancements
+   ========================================= */
+
+/* 1. Page Load Animation */
+@keyframes fadeInSlideUp {
+  0% { opacity: 0; transform: translateY(15px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.content {
+  animation: fadeInSlideUp 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* 2. Micro-interactions for Code blocks */
+pre {
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease;
+}
+pre:hover {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: var(--shadow-md);
+  border-color: var(--link-color);
+}
+
+/* 3. Smooth Gradients & Glow Effects for H1 */
+.content h1 {
+  background: linear-gradient(120deg, var(--heading-color) 0%, var(--link-color) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% auto;
+  animation: textShine 6s linear infinite;
+  display: inline-block;
+  padding-right: 5px;
+}
+
+@keyframes textShine {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+/* 4. Enhanced Tables with Hover Effects */
+tbody tr {
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+tbody tr:hover {
+  background-color: var(--sidebar-hover);
+  transform: scale(1.01);
+  box-shadow: var(--shadow-sm);
+  z-index: 1;
+  position: relative;
+}
+
+/* 5. Image hover zoom */
+img {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+}
+img:hover {
+  transform: scale(1.02);
+  box-shadow: var(--shadow-lg);
+}
+
+/* 6. Blockquote hover effect */
+blockquote {
+  transition: transform 0.3s ease, border-left-color 0.3s ease;
+}
+blockquote:hover {
+  transform: translateX(8px);
+  border-left-color: var(--nord8);
+  background-color: var(--sidebar-hover);
+}
+
+/* 7. Sidebar Links Animation */
+.sidebar a {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.sidebar a::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: var(--sidebar-active);
+  z-index: -1;
+  transition: left 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: var(--radius-md);
+}
+
+.sidebar a:hover::after {
+  left: 0;
+}

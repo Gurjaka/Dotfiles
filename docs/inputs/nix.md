@@ -22,6 +22,7 @@ The entire system and user environment are declaratively managed with Nix, a pow
 This setup utilizes Nix flakes and [flake-parts](https://flake.parts/), a modern approach to managing Nix projects, offering:
 
 *   **The Dendritic Pattern**: Leveraging [`import-tree`](https://github.com/vic/import-tree), the entire `modules/` directory is automatically scanned and imported. Every file is a self-contained module that adds its own logic to the flake.
+*   **Dynamic Host Specs**: Host configurations don't rely on hardcoded paths. `homePath` and `flakePath` are dynamically resolved within each host's spec.
 *   Immutable, version-controlled configurations.
 *   Easy integration with GitHub and other sources.
 *   Simplified sharing and updating of modules.

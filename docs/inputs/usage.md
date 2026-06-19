@@ -38,9 +38,9 @@ I use **Qtile Wayland** as the main compositor + WM, custom-built with a persona
 
 ### Project Management
 
-*   Git is exclusively used
-*   `lazygit` for commits and merges
-*   Nix flake-based repositories for all projects, avoiding external package managers and clutter
+*   Git is exclusively used, hosted on my personal Forgejo instance (`git.gurjaka.dev`) with a native Actions runner.
+*   `lazygit` for commits and merges.
+*   Nix flake-based repositories for all projects, avoiding external package managers and clutter.
 
 ---
 
@@ -78,7 +78,7 @@ I use **Qtile Wayland** as the main compositor + WM, custom-built with a persona
 *   Foot terminal server
 *   `awww-daemon` and `wallrandom` for wallpapers
 *   SwayNC for notifications
-*   Firefox and Discord on desktop
+*   Firefox and Vencord (Discord) on desktop
 
 ---
 

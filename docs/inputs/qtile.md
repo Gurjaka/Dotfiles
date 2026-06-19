@@ -7,7 +7,7 @@ This document describes the Qtile window manager configuration, a dynamic tiling
 ## Why Qtile?
 
 -   **Python-powered**: Easily extensible and customizable.
--   **Wayland backend**: Utilizes a modern, experimental Wayland backend, offering smooth rendering, enhanced security, and improved input handling.
+-   **Wayland backend**: Utilizes a modern Wayland backend built with a custom local Qtile development branch supporting native wlroots animations, offering smooth rendering, enhanced security, and improved input handling.
 -   **Keyboard-centric**: Designed for complete keyboard control, promoting speed and focus.
 -   **Dynamic tiling**: Windows automatically arranged for maximum efficiency.
 
@@ -93,7 +93,7 @@ Certain applications like `flameshot` automatically open fullscreen to avoid int
 ## Mouse Controls
 
 - Drag floating windows with `mod + left-click` or resize with `mod + right-click`.
-- Bring window to front with `mod + middle-click`.
+- Note: `bring_front_click` is disabled to prevent accidental window raising on click. Bring window to front manually or with `mod + middle-click`.
 
 ---
 

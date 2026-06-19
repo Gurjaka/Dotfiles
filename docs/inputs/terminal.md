@@ -9,6 +9,7 @@ The terminal serves as the central command interface, offering a fast, minimal, 
 *   **Terminal Emulators**
 
     *   [Foot](https://codeberg.org/dnkl/foot): A Wayland-native terminal, known for its speed, minimalism, and smooth performance.
+    *   [Ghostty](https://github.com/ghostty-org/ghostty): A fast, feature-rich, and GPU-accelerated terminal.
     *   [Kitty](https://sw.kovidgoyal.net/kitty/): A GPU-accelerated terminal with advanced features for demanding workflows, serving as a fallback for X11.
 
 *   **Shells**

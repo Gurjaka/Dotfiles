@@ -11,7 +11,7 @@ Once you're done and have rebooted into your system, proceed with the steps belo
 
 ## Step 1: Clone the Repository
 
-Clone to your home directory (the flake expects to live in `~/dotfiles` for certain absolute path references):
+Clone the repository to your system (the configuration now uses dynamically resolved paths, eliminating hardcoded home directories):
 
 ```bash
 git clone https://codeberg.org/Gurjaka/Dotfiles.git ~/dotfiles
@@ -63,13 +63,13 @@ This will allow Vivaldi's preconfigured settings to be applied cleanly.
 
 ---
 
-## Step 5: Secrets with agenix
+## Step 6: Secrets with agenix
 
 If you are using secrets (like API tokens, SSH keys, etc.), your dotfiles may include a `secrets/` directory managed via [agenix](https://github.com/ryantm/agenix).
 
 ---
 
-## Step 6: Confirm Everything Works
+## Step 7: Confirm Everything Works
 
 After setup, verify the following:
 

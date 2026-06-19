@@ -34,7 +34,7 @@ Here you’ll find my <strong>minimal</strong>, <strong>suckless</strong>, and <
 ### Desktop Applications
 
 - **Browser**: [Librewolf](https://librewolf.net/)
-- **File Manager**: [Thunar](https:/.xfce.org/xfce/thunar/start)
+- **File Manager**: [Thunar](https://docs.xfce.org/xfce/thunar/start)
 - **PDF Viewer**: [Zathura](https://pwmt.org/projects/zathura/)
 - **Media Player**: [mpv](https://mpv.io/)
 - **Image Viewer**: [Eye of GNOME](https://wiki.gnome.org/Apps/EyeOfGnome)
