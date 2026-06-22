@@ -16,6 +16,11 @@
         group = "users";
         mode = "0440";
       };
+      cert-pem = {
+	file = ./cert-pem.age;
+	group = "users";
+	mode = "0440";
+      };
       cloudflare-tunnel = {
         file = ./cloudflare-tunnel.age;
         group = "users";
