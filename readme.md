@@ -9,7 +9,7 @@
 ---
 
 <p align="center">
-<a href="https://gurjaka.codeberg.page/Dotfiles/" target="_blank">📚 View Documentation</a>
+<a href="https://dotfiles.gurjaka.dev" target="_blank">📚 View Documentation</a>
 </p>
 
 ---
@@ -25,7 +25,7 @@
 Clone the repository to your system (the configuration uses dynamically resolved paths, so it's not strictly bound to `~/dotfiles`, but it's recommended):
 
 ```bash
-git clone https://codeberg.org/Gurjaka/Dotfiles.git ~/dotfiles
+git clone https://codeberg.org/Gurjaka/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 ```
 
@@ -107,7 +107,7 @@ nix run home-manager -- switch --flake .#hostname
 </table>
 </div>
 
-For more details on how to manage and switch themes, please refer to the <a href="https://gurjaka.codeberg.page/Dotfiles/theming-guide.html">theming guide</a>.
+For more details on how to manage and switch themes, please refer to the <a href="https://dotfiles.gurjaka.dev/theming-guide.html">theming guide</a>.
 
 <p align="center">
   <picture>
