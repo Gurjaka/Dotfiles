@@ -15,7 +15,6 @@
 
       packages = with pkgs; [
         # File Management
-        localsend
         qbittorrent
         thunar
         unzip
@@ -25,33 +24,25 @@
         imv
         mpv
         wl-color-picker
-
-        # Productivity
+        wl-clipboard
         pavucontrol
 
-        # Networking
-        networkmanagerapplet
-        wl-clipboard
+        alejandra
 
         # Communication
         telegram-desktop
 
         # Development Tools
         nix-output-monitor
-        alejandra
         android-tools
         fzf
         gcc
         gemini-cli
         lazygit
         ripgrep
-        yt-dlp
 
         # Media Tools
-        ani-cli
-        brightnessctl
         eza
-        manga-cli
         mpc
         playerctl
         awww

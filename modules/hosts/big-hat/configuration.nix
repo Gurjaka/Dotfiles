@@ -3,7 +3,11 @@
   inputs,
   ...
 }: {
-  flake.nixosModules.big-hat = {pkgs, ...}: {
+  flake.nixosModules.big-hat = {
+    config,
+    pkgs,
+    ...
+  }: {
     imports = [
       self.nixosModules.big-hat-hardware
       inputs.agenix.nixosModules.default
@@ -14,7 +18,12 @@
 
     networking = {
       hostName = "big-hat";
-      networkmanager.enable = true;
+      enableIPv6 = false;
+      nameservers = ["1.1.1.1" "1.0.0.1"];
+      networkmanager = {
+        enable = true;
+        insertNameservers = config.networking.nameservers;
+      };
     };
 
     users.users.gurami = {

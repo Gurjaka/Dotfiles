@@ -220,15 +220,6 @@
       # '';
     };
 
-    systemd.timers.asklaw-feedback-analysis = {
-      description = "Timer for weekly Asklaw feedback analysis";
-      wantedBy = ["timers.target"];
-      timerConfig = {
-        OnCalendar = "Thu 18:00:00";
-        Persistent = true;
-      };
-    };
-
     powerManagement.cpuFreqGovernor = "performance";
 
     nixpkgs.config.allowUnfree = true;

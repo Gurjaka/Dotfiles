@@ -14,18 +14,16 @@ def autostart() -> None:
 
     base_commands = [
         "systemctl --user restart pipewire",
-        "systemctl --user restart app-com.mitchellh.ghostty.service",
         "blueman-applet",
         "udiskie",
         "flameshot",
         "mpDris2",
         "mpd-notify",
-        "mpd-rpc",
     ]
 
     wayland_commands = [
         "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP",
-        "systemctl restart --user wlsunset.service",
+        "systemctl --user start wlsunset.service",
         "foot --server",
         "awww-daemon",
         "wallrandom",

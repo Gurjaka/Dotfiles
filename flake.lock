@@ -189,37 +189,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1773670928,
-        "narHash": "sha256-LE9OoD2poTYs1TOhE7iqFBsN97Nu33OxXUjAEm6y2SM=",
+        "lastModified": 1781790646,
+        "narHash": "sha256-FPUN5lwncxVFSmuqu7B8uHUcLU5mlI5RTq6cX6w7ttU=",
         "ref": "refs/heads/wrappers-experimental",
-        "rev": "1d2f12d47333fafc14aa8a7b772c8db60fbbb6d1",
-        "revCount": 74,
+        "rev": "79e2b8faeb2353b1c02527a98987c0272c18ea7b",
+        "revCount": 75,
         "type": "git",
         "url": "file:///home/gurami/dev/juna"
       },
       "original": {
         "type": "git",
         "url": "file:///home/gurami/dev/juna"
-      }
-    },
-    "mpd-rpc": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1774810460,
-        "narHash": "sha256-qdeJz+cT4CGkMKnjCSvQlP73dF7G3AfIpfWUzXtSB3o=",
-        "ref": "refs/heads/main",
-        "rev": "a6f7ac0ec17db2a2ac3384c45b506466a3113cae",
-        "revCount": 3,
-        "type": "git",
-        "url": "https://codeberg.org/Gurjaka/mpd-rpc"
-      },
-      "original": {
-        "type": "git",
-        "url": "https://codeberg.org/Gurjaka/mpd-rpc"
       }
     },
     "ndg": {
@@ -340,7 +320,6 @@
         "home-manager": "home-manager_3",
         "import-tree": "import-tree",
         "juna": "juna",
-        "mpd-rpc": "mpd-rpc",
         "ndg": "ndg_2",
         "nixpkgs": "nixpkgs",
         "qtile-extras-flake": "qtile-extras-flake",

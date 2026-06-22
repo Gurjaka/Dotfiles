@@ -20,10 +20,6 @@
         (extension "darkreader" "addon@darkreader.org")
         # Tridactyl: Vim, but in your browser
         (extension "tridactyl-vim" "tridactyl.vim@cmcaine.co.uk")
-        # DuckDuckGo Privacy Essentials
-        (extension "duckduckgo-for-firefox" "jid1-ZAdIEUB7XOzOJw@jetpack")
-        # Privacy Badger by EFF
-        (extension "privacy-badger17" "jid1-MnnxcxisBPnSXQ@jetpack")
         # GitHub Material Icons (aesthetic)
         (extension "material-icons-for-github" "{eac6e624-97fa-4f28-9d24-c06c9b8aa713}")
         # Simple Tab Groups: organize tabs by groups

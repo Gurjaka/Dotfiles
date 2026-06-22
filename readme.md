@@ -22,7 +22,7 @@
 
 ### <samp>I. Clone the Repository</samp>
 
-Clone to your home directory (the flake expects to live in `~/dotfiles` for certain absolute path references):
+Clone the repository to your system (the configuration uses dynamically resolved paths, so it's not strictly bound to `~/dotfiles`, but it's recommended):
 
 ```bash
 git clone https://codeberg.org/Gurjaka/Dotfiles.git ~/dotfiles

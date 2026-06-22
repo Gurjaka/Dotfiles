@@ -51,11 +51,6 @@
       url = "git+file:///home/gurami/dev/juna";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    mpd-rpc = {
-      url = "git+https://codeberg.org/Gurjaka/mpd-rpc";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs = inputs:
@@ -67,6 +62,6 @@
         (import-tree [./modules ./docs])
       ];
 
-      flake.colorscheme = "solarized";
+      flake.colorscheme = "nord";
     };
 }
