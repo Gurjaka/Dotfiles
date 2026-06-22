@@ -9,7 +9,7 @@ let
     system_server
   ];
 in {
-"cert-pem.age".publicKeys = users ++ systems;
+  "cert-pem.age".publicKeys = users ++ systems;
   "cloudflare-tunnel.age".publicKeys = users ++ systems;
   "forgejo-runner.age".publicKeys = users ++ systems;
   "immitch.age".publicKeys = users ++ systems;

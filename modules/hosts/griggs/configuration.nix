@@ -62,7 +62,7 @@
       podman = {
         enable = true;
         dockerCompat = true;
-	defaultNetwork.settings.dns = [ "1.1.1.1" "8.8.8.8" ];
+        defaultNetwork.settings.dns = ["1.1.1.1" "8.8.8.8"];
       };
     };
 
@@ -107,17 +107,17 @@
           ];
           settings.container.network = "host";
 
-	hostPackages = with pkgs; [
-  bash
-  coreutils
-  curl
-  gawk
-  gitMinimal
-  gnused
-  nodejs
-  wget
-	  nix
-	];
+          hostPackages = with pkgs; [
+            bash
+            coreutils
+            curl
+            gawk
+            gitMinimal
+            gnused
+            nodejs
+            wget
+            nix
+          ];
         };
       };
 
@@ -126,17 +126,17 @@
       in {
         enable = true;
         virtualHosts = {
-	"gurjaka.dev".root = "/data/website";
-	${srv.DOMAIN} = {
-	forceSSL = true;
-enableACME = true;
-          extraConfig = ''
-            client_max_body_size 512M;
-          '';
-          locations."/".proxyPass = "http://localhost:${toString srv.HTTP_PORT}";
+          "gurjaka.dev".root = "/data/website";
+          ${srv.DOMAIN} = {
+            forceSSL = true;
+            enableACME = true;
+            extraConfig = ''
+              client_max_body_size 512M;
+            '';
+            locations."/".proxyPass = "http://localhost:${toString srv.HTTP_PORT}";
+          };
+          "dotfiles.gurjaka.dev".root = "/data/dotfiles-web";
         };
-	"dotfiles.gurjaka.dev".root = "/data/dotfiles-web";
-	};
       };
 
       forgejo = {
@@ -159,9 +159,9 @@ enableACME = true;
           };
           service.DISABLE_REGISTRATION = true;
           ui = {
-	    DEFAULT_THEME = "nord";
-	    THEMES = "forgejo-auto,forgejo-light,forgejo-dark,nord";
-	  };
+            DEFAULT_THEME = "nord";
+            THEMES = "forgejo-auto,forgejo-light,forgejo-dark,nord";
+          };
         };
       };
 
@@ -172,11 +172,11 @@ enableACME = true;
             credentialsFile = config.age.secrets.cloudflare-tunnel.path;
 
             ingress = {
-        "git.gurjaka.dev"      = "http://localhost:3000";
-        "gurjaka.dev"          = "http://localhost:80";
-        "www.gurjaka.dev"      = "http://localhost:80";
-        "dotfiles.gurjaka.dev" = "http://localhost:80";
-      };
+              "git.gurjaka.dev" = "http://localhost:3000";
+              "gurjaka.dev" = "http://localhost:80";
+              "www.gurjaka.dev" = "http://localhost:80";
+              "dotfiles.gurjaka.dev" = "http://localhost:80";
+            };
 
             default = "http_status:404";
           };
@@ -211,67 +211,68 @@ enableACME = true;
       };
     };
 
-  systemd.tmpfiles.rules = [
-    "d '${config.services.forgejo.customDir}/public' - forgejo forgejo - -"
-    "d '${config.services.forgejo.customDir}/public/assets' - forgejo forgejo - -"
-    "d '${config.services.forgejo.customDir}/public/assets/css' - forgejo forgejo - -"
-    "L+ '${config.services.forgejo.customDir}/public/assets/css/theme-nord.css' - forgejo forgejo - ${
-      ./theme-nord.css
-    }"
-    "L+ '${config.services.forgejo.customDir}/public/assets/css/background.png' - forgejo forgejo - ${
-      ./background.png
-    }"
-  ];
-
-    systemd.services = {
-cloudflared-dns-routes = {
-  description = "Setup Cloudflare Tunnel DNS Routes Dynamically";
-  after = [ "network-online.target" "cloudflared.service" ];
-  wants = [ "network-online.target" ];
-  requires = [ "network-online.target" ];
-  wantedBy = [ "multi-user.target" ];
-
-  serviceConfig = {
-    Type = "oneshot";
-    RemainAfterExit = true;
-
-    Environment = [
-      "TUNNEL_ORIGIN_CERT=${config.age.secrets.cert-pem.path}"
+    systemd.tmpfiles.rules = [
+      "d '${config.services.forgejo.customDir}/public' - forgejo forgejo - -"
+      "d '${config.services.forgejo.customDir}/public/assets' - forgejo forgejo - -"
+      "d '${config.services.forgejo.customDir}/public/assets/css' - forgejo forgejo - -"
+      "L+ '${config.services.forgejo.customDir}/public/assets/css/theme-nord.css' - forgejo forgejo - ${
+        ./theme-nord.css
+      }"
+      "L+ '${config.services.forgejo.customDir}/public/assets/css/background.png' - forgejo forgejo - ${
+        ./background.png
+      }"
     ];
 
-    # We use a double-single-quote (''') Nix multiline block to write completely clean bash code.
-    # No more escaping backslashes needed!
-    ExecStart = let
-      cf = "${pkgs.cloudflared}/bin/cloudflared";
-      tunnelUUID = "8746835b-2020-4a00-939b-490ded218825";
-      domains = builtins.attrNames config.services.cloudflared.tunnels."${tunnelUUID}".ingress;
-      domainList = builtins.concatStringsSep " " domains;
-    in
-      "${pkgs.bash}/bin/bash -c " + builtins.toJSON ''
-        echo "Waiting up to 10 seconds for stable route connectivity..."
-        for i in {1..10}; do 
-          if ping -c 1 -w 1 1.1.1.1 &>/dev/null; then break; fi
-          sleep 1
-        done
-        
-        for domain in ${domainList}; do
-          echo "Routing $domain..."
-          ${cf} tunnel route dns ${tunnelUUID} "$domain" || true
-        done
-      '';
-  };
-};
+    systemd.services = {
+      cloudflared-dns-routes = {
+        description = "Setup Cloudflare Tunnel DNS Routes Dynamically";
+        after = ["network-online.target" "cloudflared.service"];
+        wants = ["network-online.target"];
+        requires = ["network-online.target"];
+        wantedBy = ["multi-user.target"];
 
-gitea-runner-default.serviceConfig = {
-  PrivateNetwork = false;
-  RestrictAddressFamilies = [ "AF_INET" "AF_INET6" "AF_UNIX" "AF_NETLINK" ];
+        serviceConfig = {
+          Type = "oneshot";
+          RemainAfterExit = true;
 
-  # Add these lines to lift strict systemd execution sandboxing
-  CapabilityBoundingSet = [ "CAP_NET_RAW" "CAP_NET_BIND_SERVICE" ];
-  ProtectSystem = "unprotected";
-  ProtectHome = "false";
-  PrivateTmp = false;
-};
+          Environment = [
+            "TUNNEL_ORIGIN_CERT=${config.age.secrets.cert-pem.path}"
+          ];
+
+          # We use a double-single-quote (''') Nix multiline block to write completely clean bash code.
+          # No more escaping backslashes needed!
+          ExecStart = let
+            cf = "${pkgs.cloudflared}/bin/cloudflared";
+            tunnelUUID = "8746835b-2020-4a00-939b-490ded218825";
+            domains = builtins.attrNames config.services.cloudflared.tunnels."${tunnelUUID}".ingress;
+            domainList = builtins.concatStringsSep " " domains;
+          in
+            "${pkgs.bash}/bin/bash -c "
+            + builtins.toJSON ''
+              echo "Waiting up to 10 seconds for stable route connectivity..."
+              for i in {1..10}; do
+                if ping -c 1 -w 1 1.1.1.1 &>/dev/null; then break; fi
+                sleep 1
+              done
+
+              for domain in ${domainList}; do
+                echo "Routing $domain..."
+                ${cf} tunnel route dns ${tunnelUUID} "$domain" || true
+              done
+            '';
+        };
+      };
+
+      gitea-runner-default.serviceConfig = {
+        PrivateNetwork = false;
+        RestrictAddressFamilies = ["AF_INET" "AF_INET6" "AF_UNIX" "AF_NETLINK"];
+
+        # Add these lines to lift strict systemd execution sandboxing
+        CapabilityBoundingSet = ["CAP_NET_RAW" "CAP_NET_BIND_SERVICE"];
+        ProtectSystem = "unprotected";
+        ProtectHome = "false";
+        PrivateTmp = false;
+      };
       "cloudflared-tunnel-8746835b-2020-4a00-939b-490ded218825".environment.TUNNEL_TRANSPORT_PROTOCOL = "http2";
 
       gitea-runner-default.serviceConfig.ReadWritePaths = [

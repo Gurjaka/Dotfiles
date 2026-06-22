@@ -23,7 +23,6 @@
       modules = with self.nixosModules; [
         # System
         solaire
-        age
         boot
         console
         documentation

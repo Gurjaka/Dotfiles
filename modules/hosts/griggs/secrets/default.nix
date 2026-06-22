@@ -8,8 +8,8 @@
       };
       gemini_api = {
         file = ./gemini_api.age;
-        group = "users"; 
-        mode = "0440";   
+        group = "users";
+        mode = "0440";
       };
       griggs_discord_token = {
         file = ./griggs_discord_token.age;
@@ -17,9 +17,9 @@
         mode = "0440";
       };
       cert-pem = {
-	file = ./cert-pem.age;
-	group = "users";
-	mode = "0440";
+        file = ./cert-pem.age;
+        group = "users";
+        mode = "0440";
       };
       cloudflare-tunnel = {
         file = ./cloudflare-tunnel.age;
@@ -28,7 +28,7 @@
       };
       forgejo-runner = {
         file = ./forgejo-runner.age;
-	mode = "0440";
+        mode = "0440";
       };
     };
   };
