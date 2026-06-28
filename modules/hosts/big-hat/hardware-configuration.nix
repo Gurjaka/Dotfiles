@@ -15,31 +15,18 @@
     boot.extraModulePackages = [];
 
     fileSystems."/" = {
-      device = "/dev/disk/by-uuid/cf97e40a-d6dc-4937-986b-259b41a816ab";
-      fsType = "btrfs";
-      options = ["subvol=root"];
-    };
-
-    fileSystems."/home" = {
-      device = "/dev/disk/by-uuid/cf97e40a-d6dc-4937-986b-259b41a816ab";
-      fsType = "btrfs";
-      options = ["subvol=home"];
-    };
-
-    fileSystems."/nix" = {
-      device = "/dev/disk/by-uuid/cf97e40a-d6dc-4937-986b-259b41a816ab";
-      fsType = "btrfs";
-      options = ["subvol=nix"];
+      device = "/dev/disk/by-uuid/60fba18c-d4ff-4ecf-8541-3cbb29becc6f";
+      fsType = "ext4";
     };
 
     fileSystems."/boot" = {
-      device = "/dev/disk/by-uuid/12CE-A600";
+      device = "/dev/disk/by-uuid/B873-6BDE";
       fsType = "vfat";
-      options = ["fmask=0022" "dmask=0022"];
+      options = ["fmask=0077" "dmask=0077"];
     };
 
     swapDevices = [
-      {device = "/dev/disk/by-uuid/ce807fdc-6a9e-4913-8fba-6cb9f909f3b2";}
+      {device = "/dev/disk/by-uuid/de2b2638-430d-4b7f-a9f5-0bdc7abf7822";}
     ];
 
     # Enables DHCP on each ethernet and wireless interface. In case of scripted networking

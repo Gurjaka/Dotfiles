@@ -24,7 +24,7 @@
         big-hat
         age-big-hat
         boot
-        btrfs
+        # btrfs
         console
         documentation
         nix
@@ -84,7 +84,6 @@
         cursor
         gtk
         juna
-        qt
       ];
     };
   };

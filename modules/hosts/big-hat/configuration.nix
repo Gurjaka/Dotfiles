@@ -4,6 +4,7 @@
   ...
 }: {
   flake.nixosModules.big-hat = {
+    lib,
     config,
     pkgs,
     ...
@@ -12,6 +13,16 @@
       self.nixosModules.big-hat-hardware
       inputs.agenix.nixosModules.default
     ];
+
+    boot.kernelPackages = lib.mkForce (
+      pkgs.linuxPackagesFor
+      inputs.cachyos-kernel.packages.x86_64-linux.linux-cachyos-bore-lto-zen4
+    );
+
+    nix.settings = {
+      substituters = ["https://attic.xuyh0120.win/lantian"];
+      trusted-public-keys = ["lantian:EeAUQ+W+6r7EtwnmYjeVwx5k0GEBpjlBfPlzGlTNvHC="];
+    };
 
     time.timeZone = "Asia/Tbilisi";
     i18n.defaultLocale = "en_US.UTF-8";
