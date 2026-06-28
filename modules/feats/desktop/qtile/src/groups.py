@@ -35,6 +35,7 @@ def create_groups() -> list:
                 "discord",
                 "discord",
                 match=Match(wm_class="discord"),
+                opacity=1,
                 height=0.8,
                 width=0.8,
                 x=0.1,

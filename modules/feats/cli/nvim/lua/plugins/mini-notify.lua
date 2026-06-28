@@ -1,1 +1,7 @@
-require("mini.notify").setup()
+require("mini.notify").setup({
+	window = {
+		config = {
+			border = "rounded",
+		},
+	},
+})

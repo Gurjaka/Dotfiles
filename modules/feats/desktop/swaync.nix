@@ -77,57 +77,75 @@
         @define-color cc-bg ${junaTheme.colors.base01};
         @define-color noti-bg ${junaTheme.colors.base01};
         @define-color noti-bg-darker ${junaTheme.colors.base00};
-        @define-color noti-bg-hover rgb(27, 27, 43);
-        @define-color noti-bg-focus rgba(27, 27, 27, 0.6);
-        @define-color text-color #f9f5d7;
-        @define-color text-color-disabled #bdae93;
-        @define-color bg-selected #3B4252;
+        @define-color noti-bg-hover ${junaTheme.colors.base02};
+        @define-color noti-bg-focus ${junaTheme.colors.base02};
+        @define-color text-color ${junaTheme.colors.base05};
+        @define-color text-color-disabled ${junaTheme.colors.base04};
+        @define-color bg-selected ${junaTheme.colors.base02};
+
+        window {
+            background: transparent;
+        }
 
         * {
             font-family: ${font};
             font-weight: bold;
-            font-size: 15px
-        }
-
-        .control-center .notification-row:focus,
-        .control-center .notification-row:hover {
-            opacity: 1;
-            background: @noti-bg-darker
+            font-size: 15px;
         }
 
         .notification-row {
             outline: none;
             margin: 10px;
             padding: 0;
+            background: @cc-bg;
+            border-radius: 8px;
+        }
+
+        .control-center .notification-row:hover .notification-content {
+            background: @noti-bg-darker;
         }
 
         .notification {
-            background: transparent;
+            background: @cc-bg;
             margin: 0px;
+            padding: 0;
+            border-radius: 8px;
+            overflow: hidden;
         }
 
         .notification-content {
             background: @cc-bg;
-            padding: 4px;
-            border-radius: 0px;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 0;
+            border: 1px solid ${junaTheme.colors.base03};
+            overflow: hidden;
+        }
+
+        .notification-default-action {
+            background: @cc-bg;
+            border-radius: 8px;
+            padding: 0;
             margin: 0;
         }
 
         .notification-action {
             color: ${junaTheme.colors.base10};
             border-top: none;
-            border-radius: 0px;
-            background: #32302F;
+            border-radius: 4px;
+            background: ${junaTheme.colors.base00};
+            margin: 4px;
+            padding: 6px;
         }
 
         .notification-default-action:hover,
         .notification-action:hover {
-            color: #81A1C1;
-            background: #32302F;
+            color: ${junaTheme.colors.base09};
+            background: ${junaTheme.colors.base02};
         }
 
         .summary {
-            padding-top: 7px;
+            padding-top: 4px;
             font-size: 13px;
             color: ${junaTheme.colors.base09};
         }
@@ -135,7 +153,7 @@
         .time {
             font-size: 11px;
             color: ${junaTheme.colors.base09};
-            margin-right: 24px
+            margin-right: 24px;
         }
 
         .body {
@@ -144,89 +162,87 @@
         }
 
         row {
-          background: transparent;
+            background: transparent;
         }
 
         row:last-child {
-          background: transparent;
+            background: transparent;
         }
 
         .control-center {
             background: @cc-bg;
-
-            border-radius: 0px;
+            border-radius: 12px;
+            border: 1px solid ${junaTheme.colors.base03};
         }
 
         .control-center-list {
-            background: transparent
+            background: transparent;
         }
 
         .control-center-list-placeholder {
-            opacity: .5
+            opacity: .5;
         }
 
         .floating-notifications {
-            background: transparent
+            background: transparent;
         }
 
         .blank-window {
-            background: alpha(black, 0.1)
+            background: transparent;
         }
 
         .widget-title {
             color: ${junaTheme.colors.base09};
             background: @noti-bg-darker;
-            padding: 5px 10px;
+            padding: 8px 12px;
             margin: 10px 10px 5px 10px;
-            font-size: 1.5rem;
-
-            border-radius: 4px;
+            font-size: 1.3rem;
+            border-radius: 8px;
+            border: 1px solid ${junaTheme.colors.base03};
         }
 
         .widget-title>button {
-            font-size: 1rem;
+            font-size: 0.9rem;
             color: ${junaTheme.colors.base09};
             text-shadow: none;
             background: @noti-bg;
             box-shadow: none;
-
-            border-radius: 4px;
+            border-radius: 6px;
+            padding: 4px 8px;
         }
 
         .widget-title>button:hover {
             background: ${junaTheme.colors.base09};
-            color: ${junaTheme.colors.base09};
+            color: @noti-bg-darker;
         }
 
         .widget-dnd {
             background: @noti-bg-darker;
-            padding: 5px 10px;
+            padding: 8px 12px;
             margin: 5px 10px 10px 10px;
-
-            border-radius: 4px;
-            font-size: large;
+            border-radius: 8px;
+            font-size: 1.1rem;
             color: ${junaTheme.colors.base09};
+            border: 1px solid ${junaTheme.colors.base03};
         }
 
         .widget-dnd>switch {
-            border-radius: 4px;
-
+            border-radius: 6px;
             background: ${junaTheme.colors.base01};
         }
 
         .widget-dnd>switch:checked {
             background: ${junaTheme.colors.base10};
-
         }
 
         .widget-dnd>switch slider {
             background: @cc-bg;
-            border-radius: 4px
+            border-radius: 6px;
         }
 
         .widget-dnd>switch:checked slider {
             background: @cc-bg;
-            border-radius: 4px
+            border-radius: 6px;
         }
 
         .widget-label {
@@ -241,57 +257,60 @@
         .widget-mpris {
             color: @text-color;
             background: @noti-bg-darker;
-            padding: 10px 10px 0px 10px;
+            padding: 12px;
             margin: 5px 10px 20px 10px;
-            border-radius: 4px;
+            border-radius: 8px;
+            border: 1px solid ${junaTheme.colors.base03};
         }
 
         .widget-mpris > box > button {
-            border-radius: 4px;
+            border-radius: 6px;
         }
 
         .widget-mpris-player {
             padding: 5px 10px;
-            margin: 10px
+            margin: 10px;
         }
 
         .widget-mpris-title {
             font-weight: 700;
-            font-size: 1.25rem
+            font-size: 1.2rem;
         }
 
         .widget-mpris-subtitle {
-            font-size: 1.1rem
+            font-size: 1.0rem;
         }
 
         .widget-buttons-grid {
-            font-size: x-large;
-            padding: 5px;
+            font-size: 1.1rem;
+            padding: 8px;
             margin: 5px 10px 10px 10px;
-            border-radius: 4px;
+            border-radius: 8px;
             background: @noti-bg-darker;
+            border: 1px solid ${junaTheme.colors.base03};
         }
 
         .widget-buttons-grid>flowbox>flowboxchild>button {
-            margin: 3px;
+            margin: 4px;
             background: @cc-bg;
-            border-radius: 4px;
-            color: #32302F;
+            border-radius: 6px;
+            color: @text-color;
+            padding: 6px;
         }
 
         .widget-buttons-grid>flowbox>flowboxchild>button:hover {
-            background: #d79921;
+            background: ${junaTheme.colors.base13};
             color: @cc-bg;
         }
 
         .widget-menubar>box>.menu-button-bar>button {
             border: none;
-            background: transparent
+            background: transparent;
         }
 
         .topbar-buttons>button {
             border: none;
-            background: transparent
+            background: transparent;
         }
 
       '';
