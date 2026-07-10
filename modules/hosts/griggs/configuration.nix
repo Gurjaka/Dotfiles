@@ -22,10 +22,12 @@
     networking = {
       hostName = "griggs";
       networkmanager.enable = true;
+      nameservers = ["1.1.1.1" "1.0.0.1"];
+
       firewall = {
         enable = true;
         trustedInterfaces = ["tailscale0"];
-        allowedTCPPorts = [22 80 443 3000 2283 8080 4533 2222];
+        allowedTCPPorts = [22 80 443 3000 2283 8080 8082 4533 2222];
       };
     };
 
@@ -95,6 +97,194 @@
       #   };
       # };
 
+      homepage-dashboard = {
+        enable = true;
+        listenPort = 8082;
+
+        allowedHosts = "dash.gurjaka.dev";
+        settings = {
+          title = "Gurjaka's Homelab";
+          subtitle = "Griggs Server";
+          theme = "dark";
+          color = "slate";
+          showStats = true;
+          background = {
+            image = "https://codeberg.org/juna-lab/Nord-Wallpapers/raw/branch/main/wallpapers/mima-nord.png";
+            blur = "sm";
+            saturate = 100;
+            brightness = 75;
+            opacity = 60;
+          };
+          layout = {
+            "Infrastructure & Git" = {
+              style = "grid";
+              columns = 2;
+            };
+            "Media & Photos" = {
+              style = "grid";
+              columns = 2;
+            };
+            "Personal Network" = {
+              style = "row";
+              columns = 1;
+            };
+            "Active Projects" = {
+              style = "row";
+              columns = 2;
+            };
+          };
+        };
+
+        widgets = [
+          {
+            resources = {
+              cpu = true;
+              memory = true;
+              uptime = true;
+              disk = "/";
+            };
+          }
+        ];
+
+        services = [
+          {
+            "Personal Network" = [
+              {
+                "Main Portfolio" = {
+                  icon = "https://git.gurjaka.dev/Gurjaka/gurjaka.dev/raw/branch/main/assets/big-hat.svg";
+                  href = "https://gurjaka.dev";
+                  description = "My production personal portfolio & resume site";
+                  ping = "https://gurjaka.dev";
+                };
+              }
+            ];
+          }
+          {
+            "Infrastructure & Git" = [
+              {
+                "Forgejo" = {
+                  icon = "forgejo.svg";
+                  href = "https://git.gurjaka.dev";
+                  description = "Self-hosted Git Repository & Actions";
+                  container = "forgejo";
+                  ping = "https://git.gurjaka.dev";
+                };
+              }
+              {
+                "Dotfiles" = {
+                  icon = "nixos.svg";
+                  href = "https://dotfiles.gurjaka.dev";
+                  description = "NixOS Flake Configurations";
+                  ping = "https://dotfiles.gurjaka.dev";
+                };
+              }
+            ];
+          }
+          {
+            "Media & Photos" = [
+              {
+                "Immich" = {
+                  icon = "immich.svg";
+                  href = "https://photos.gurjaka.dev";
+                  description = "Self-hosted Photo Backup";
+                  ping = "https://photos.gurjaka.dev";
+                };
+              }
+            ];
+          }
+          {
+            "Active Projects" = [
+              {
+                "Koli" = {
+                  icon = "https://codeberg.org/Gurjaka/koli/raw/branch/main/assets/koli.svg";
+                  href = "https://codeberg.org/Gurjaka/koli/src/branch/main";
+                  description = "A minimal, fast terminal emulator written in Zig, talking directly to the Wayland protocol via libwayland.";
+                  ping = "https://codeberg.org/Gurjaka/koli/src/branch/main";
+                };
+              }
+              {
+                "Kabra" = {
+                  icon = "https://codeberg.org/Gurjaka/kabra/raw/branch/main/assets/kabra.svg";
+                  href = "https://kabra.gurjaka.dev";
+                  description = "Lightweight markdown to static site generator written in Zig";
+                  ping = "https://kabra.gurjaka.dev";
+                };
+              }
+              {
+                "Juna" = {
+                  icon = "https://codeberg.org/juna-lab/juna/raw/branch/main/assets/juna.svg";
+                  href = "https://juna.gurjaka.dev";
+                  description = "A declarative, modular, and extensible theming library for Home Manager";
+                  ping = "https://juna.gurjaka.dev";
+                };
+              }
+            ];
+          }
+        ];
+
+        bookmarks = [
+          {
+            "Developer Tools" = [
+              {
+                GitHub = [
+                  {
+                    icon = "github.svg";
+
+                    href = "https://github.com";
+                  }
+                ];
+              }
+
+              {
+                Codeberg = [
+                  {
+                    icon = "codeberg.svg";
+
+                    href = "https://codeberg.org";
+                  }
+                ];
+              }
+
+              {
+                "NixOS Search" = [
+                  {
+                    icon = "nixos.svg";
+
+                    href = "https://search.nixos.org";
+                  }
+                ];
+              }
+
+              {
+                "Tailscale Admin" = [
+                  {
+                    icon = "tailscale.svg";
+
+                    href = "https://login.tailscale.com/admin/machines";
+                  }
+                ];
+              }
+              {
+                "Gemini" = [
+                  {
+                    icon = "si-googlegemini";
+                    href = "https://gemini.google.com";
+                  }
+                ];
+              }
+              {
+                "Claude" = [
+                  {
+                    icon = "si-anthropic";
+                    href = "https://claude.ai";
+                  }
+                ];
+              }
+            ];
+          }
+        ];
+      };
+
       gitea-actions-runner = {
         package = pkgs.forgejo-runner;
         instances.default = {
@@ -136,6 +326,17 @@
             locations."/".proxyPass = "http://localhost:${toString srv.HTTP_PORT}";
           };
           "dotfiles.gurjaka.dev".root = "/data/dotfiles-web";
+          "kabra.gurjaka.dev".root = "/data/kabra-web";
+          "dash.gurjaka.dev" = {
+            forceSSL = true;
+            enableACME = true;
+            locations."/".proxyPass = "http://127.0.0.1:8082";
+          };
+          "photos.gurjaka.dev" = {
+            forceSSL = true;
+            enableACME = true;
+            locations."/".proxyPass = "http://localhost:2283";
+          };
         };
       };
 
@@ -172,10 +373,13 @@
             credentialsFile = config.age.secrets.cloudflare-tunnel.path;
 
             ingress = {
+              "dash.gurjaka.dev" = "http://localhost:8082";
               "git.gurjaka.dev" = "http://localhost:3000";
               "gurjaka.dev" = "http://localhost:80";
               "www.gurjaka.dev" = "http://localhost:80";
               "dotfiles.gurjaka.dev" = "http://localhost:80";
+              "kabra.gurjaka.dev" = "http://localhost:80";
+              "photos.gurjaka.dev" = "http://localhost:2283";
             };
 
             default = "http_status:404";
@@ -272,6 +476,7 @@
         ProtectSystem = "unprotected";
         ProtectHome = "false";
         PrivateTmp = false;
+        UMask = "0022";
       };
       "cloudflared-tunnel-8746835b-2020-4a00-939b-490ded218825".environment.TUNNEL_TRANSPORT_PROTOCOL = "http2";
 
