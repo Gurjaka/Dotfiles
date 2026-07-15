@@ -40,6 +40,7 @@
         gemini-cli
         lazygit
         ripgrep
+        zig
 
         # Media Tools
         eza

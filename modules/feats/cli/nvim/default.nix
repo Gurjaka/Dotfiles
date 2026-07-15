@@ -69,7 +69,6 @@
             tree-sitter-yaml
             tree-sitter-zig
           ]))
-        nvim-treesitter-context
       ];
 
       extraPackages = with pkgs; [

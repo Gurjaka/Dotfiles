@@ -24,15 +24,15 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    qtile-flake = {
-      url = "github:gurjaka/qtile/animations-wlroots";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # qtile-flake = {
-    #   url = "git+file:///home/gurami/dev/qtile";
+    #   url = "github:gurjaka/qtile/animations-wlroots";
     #   inputs.nixpkgs.follows = "nixpkgs";
     # };
+
+    qtile-flake = {
+      url = "git+file:///home/gurami/dev/qtile";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     qtile-extras-flake = {
       url = "github:elparaguayo/qtile-extras";
@@ -44,15 +44,15 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    juna = {
-      url = "git+https://codeberg.org/juna-lab/juna";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # juna = {
-    #   url = "git+file:///home/gurami/dev/juna";
+    #   url = "git+https://codeberg.org/juna-lab/juna";
     #   inputs.nixpkgs.follows = "nixpkgs";
     # };
+
+    juna = {
+      url = "git+file:///home/gurami/dev/juna";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs:
@@ -64,6 +64,6 @@
         (import-tree [./modules ./docs])
       ];
 
-      flake.colorscheme = "nord";
+      flake.colorscheme = "kanagawa-dragon";
     };
 }

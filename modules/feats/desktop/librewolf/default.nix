@@ -25,6 +25,10 @@
         search = ffShared.mkSearch;
 
         settings = {
+          "browser.startup.homepage" = "https://dash.gurjaka.dev";
+          "browser.startup.page" = 1;
+          "browser.newtabpage.enabled" = true;
+          "browser.newtab.url" = "https://dash.gurjaka.dev";
           "privacy.resistFingerprinting" = false;
           "webgl.disabled" = false;
           "layers.acceleration.force-enabled" = true;
@@ -33,7 +37,6 @@
           "media.rdd-ffmpeg.enabled" = true;
           "widget.dmabuf.force-enabled" = true;
 
-          "browser.startup.page" = 3;
           "general.autoScroll" = true;
           "sidebar.verticalTabs" = true;
           "sidebar.visibility" = "hide-sidebar";

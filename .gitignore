@@ -4,3 +4,4 @@ site/
 .envrc
 .direnv
 result*
+public/

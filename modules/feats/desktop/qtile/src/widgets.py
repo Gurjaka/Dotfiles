@@ -5,6 +5,8 @@ from qtile_extras import widget
 from qtile_extras.widget.decorations import PowerLineDecoration
 from theme import colors
 
+stroke_color = colors["base01"]
+
 
 def powerline(direction: str) -> dict:
     """Create powerline decoration."""
@@ -13,7 +15,7 @@ def powerline(direction: str) -> dict:
             PowerLineDecoration(
                 path=direction,
                 stroke_weight=4,
-                stroke_colour=colors["base00"],
+                stroke_colour=stroke_color,
                 use_widget_background=True,
             )
         ]
@@ -34,11 +36,12 @@ def create_widget_list() -> list:
     )
 
     widgets = [
-        widget.Image(
-            filename=f"~/.config/qtile/assets/{colors['theme']}-logo.png",
-            background=colors["base00"],
-            margin_y=2,
-            margin_x=12,
+        widget.TextBox(
+            text="󱄅",
+            background=stroke_color,
+            foreground=colors["base09"],
+            fontsize=20,
+            padding=8,
             mouse_callbacks={
                 "Button1": lambda: qtile.cmd_spawn(
                     "xdg-open https://wiki.nixos.org/wiki/NixOS_Wiki"
@@ -65,9 +68,6 @@ def create_widget_list() -> list:
             foreground=colors["base09"],
             mode="both",
             icon_first=True,
-            custom_icon_paths=[
-                f"~/.config/qtile/assets/layout/{colors['theme']}"
-            ],
             scale=0.7,
             padding=4,
         ),
@@ -77,13 +77,13 @@ def create_widget_list() -> list:
         ),
         widget.TextBox(
             text="  ",
-            background=colors["base00"],
+            background=stroke_color,
             foreground=base_color,
             mouse_callbacks={"Button1": search},
         ),
         widget.TextBox(
             fmt="Search",
-            background=colors["base00"],
+            background=stroke_color,
             foreground=base_color,
             mouse_callbacks={"Button1": search},
             **powerline("rounded_left"),
@@ -91,20 +91,18 @@ def create_widget_list() -> list:
         widget.WindowName(
             foreground=colors["base09"],
             format=" {name} ",
-            empty_group_string=" Desktop",
+            empty_group_string=" desktop",
         ),
         widget.Spacer(**powerline("rounded_right")),
-        widget.StatusNotifier(
-            background=colors["base00"],
-            padding=5,
-            icon_size=16,
-            menu_background=colors["base00"],
-            menu_foreground_highlighted=colors["base00"],
-            highlight_colour=colors["base09"],
+        widget.Mpd2(
+            foreground=base_color,
+            background=stroke_color,
+            status_format="{play_status} {artist} - {title}",
+            max_chars=35,
         ),
         widget.Spacer(
             length=2,
-            background=colors["base00"],
+            background=stroke_color,
             **powerline("forward_slash"),
         ),
         widget.TextBox(
@@ -112,8 +110,18 @@ def create_widget_list() -> list:
             fontsize=20,
             foreground=colors["base09"],
         ),
+        widget.CPU(
+            foreground=colors["base09"],
+            format="{load_percent}% ",
+            **powerline("forward_slash"),
+        ),
+        widget.TextBox(
+            text=" 󰍜",
+            fontsize=16,
+            foreground=colors["base09"],
+        ),
         widget.Memory(
-            format="{NotAvailable: .0f}{mm} ",
+            format="{MemPercent}% ",
             foreground=colors["base09"],
             **powerline("forward_slash"),
         ),
@@ -159,12 +167,12 @@ def create_widget_list() -> list:
             widget.TextBox(
                 text="  ",
                 fontsize=16,
-                background=colors["base00"],
+                background=stroke_color,
                 foreground=base_color,
             ),
             widget.Clock(
                 format="%I:%M %p ",
-                background=colors["base00"],
+                background=stroke_color,
                 foreground=base_color,
             ),
         ]

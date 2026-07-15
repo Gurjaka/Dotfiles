@@ -68,13 +68,17 @@ def create_groups() -> list:
 
     # Create numbered groups
     numbered_groups = []
+    roman = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"]
+
     for i in range(1, 10):
         group_id = str(i)
-        label = "" if group_id != "0" else ""
+        label = roman[i - 1]
         matches = group_matches.get(group_id, [])
         numbered_groups.append(Group(group_id, label=label, matches=matches))
 
     # Add group 0 (steam)
-    numbered_groups.append(Group("0", label="", matches=group_matches["0"]))
+    numbered_groups.append(
+        Group("0", label=roman[-1], matches=group_matches["0"])
+    )
 
     return [scratchpad] + numbered_groups

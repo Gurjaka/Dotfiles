@@ -67,10 +67,8 @@
           }
         '';
       };
-
-      assets."qtile/assets".source = ./src/assets;
     in {
-      xdg.configFile = staticFiles // dynamicFiles // assets;
+      xdg.configFile = staticFiles // dynamicFiles;
     };
   };
 }

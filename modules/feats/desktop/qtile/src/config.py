@@ -10,7 +10,7 @@ from input import get_mouse_config, get_wl_input_rules
 from keybinds import create_keys
 from layouts import floating_layout, layouts  # noqa: F401
 from libqtile import bar, qtile
-from libqtile.config import Screen
+from libqtile.config import Animation, Screen, WaylandAnimations
 from theme import colors
 from widgets import create_widget_list
 
@@ -74,7 +74,7 @@ screens = [
         top=bar.Bar(
             create_widget_list(),
             24,
-            background=colors["base01"],
+            background=colors["base00"],
         ),
     ),
 ]
@@ -92,14 +92,12 @@ auto_minimize = True
 wl_xcursor_theme = "Nordzy-cursors"
 wl_xcursor_size = 24
 
-wl_slide_group_duration = 200
-wl_spawn_duration = 200
-wl_kill_duration = 200
-wl_dropdown_duration = 200
-wl_slide_group_ease = "ease_out_quint"
-wl_spawn_ease = "ease_out_quint"
-wl_default_ease = "ease_out_quint"
-wl_kill_ease = "ease_out_quint"
-wl_dropdown_ease = "ease_out_quint"
+wl_animation = WaylandAnimations(
+    slide=Animation(duration=200, ease="out_quint"),
+    spawn=Animation(duration=200, ease="out_quint"),
+    kill=Animation(duration=200, ease="out_quint"),
+    dropdown=Animation(duration=200, ease="out_quint"),
+    default=Animation(duration=200, ease="out_quint"),
+)
 
 wmname = "QTILE"
