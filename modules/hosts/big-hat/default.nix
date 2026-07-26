@@ -9,7 +9,7 @@
       homePath = "/home/gurami";
       flakePath = "${homePath}/dotfiles";
 
-      font = "JetBrainsMono Nerd Font";
+      font = "FiraCode Nerd Font";
 
       userEmail = "esartia.gurika@gmail.com";
       userGit = "Gurjaka";

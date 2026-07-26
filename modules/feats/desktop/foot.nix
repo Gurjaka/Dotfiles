@@ -7,7 +7,10 @@
       settings = {
         main = {
           term = "foot";
-          font = "${font}:size=13:antialias=true:autohint=false, monospace:size=14";
+          font = "${font}:size=12:style=Regular:antialias=true:autohint=false, monospace:size=14";
+          font-bold = "${font}:size=12:style=Regular:antialias=true:autohint=false, monospace:size=14";
+          font-italic = "${font}:size=12:style=Regular:antialias=true:autohint=false, monospace:size=14";
+          font-bold-italic = "${font}:size=12:style=Regular:antialias=true:autohint=false, monospace:size=14";
           pad = "25x25";
           dpi-aware = "no";
         };

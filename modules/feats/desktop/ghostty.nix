@@ -11,7 +11,11 @@
       package = inputs.ghostty.packages.${pkgs.stdenv.hostPlatform.system}.default;
       settings = {
         font-family = font;
-        font-size = 13;
+        font-style = "Regular";
+        font-style-bold = "Regular";
+        font-style-italic = "Regular";
+        font-style-bold-italic = "Regular";
+        font-size = 12;
         window-padding-x = 20;
         window-padding-y = 20;
         confirm-close-surface = false;
