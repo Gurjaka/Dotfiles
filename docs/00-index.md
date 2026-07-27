@@ -10,7 +10,6 @@ Here you’ll find my <strong>minimal</strong>, <strong>suckless</strong>, and <
 
 ---
 
-<img alt="Repository Banner" src="assets/banner.jpg" width="900px">
 <img alt="Qtile window manager base" src="assets/qtile_base.png" width="900px">
 
 </div>

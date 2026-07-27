@@ -278,11 +278,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1785088385,
-        "narHash": "sha256-FicyeOzUlSvE1C/O+Y1YH/B65xiOtGM3dpQYB7Yl64Q=",
+        "lastModified": 1785237063,
+        "narHash": "sha256-0OH9/2e1aw4mlh6T3W3GOIK6gPilvtyqTv/knsU+AZQ=",
         "ref": "refs/heads/main",
-        "rev": "448b5751a9711be5f0edc9034670e6da9fc9e747",
-        "revCount": 79,
+        "rev": "faa49570502c2eabb4e482942a6ad296de26409f",
+        "revCount": 80,
         "type": "git",
         "url": "file:///home/gurami/dev/juna"
       },
@@ -419,10 +419,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1784804879,
-        "narHash": "sha256-NZntmC3Lixn25xzqoaZBzPgtiNHlLn9IkQfiRalNV40=",
+        "lastModified": 1785162502,
+        "narHash": "sha256-BatCz+T5LnRP5MHyVao5gZDWGKneBX30MOqs8eXz5As=",
         "ref": "refs/heads/animations-wlroots",
-        "rev": "f4ff06f4c75ac66a5e551669d261db7e8aab7bf0",
+        "rev": "4d34ef37b1f16d9bb3e2f5632901807b41635745",
         "revCount": 6326,
         "type": "git",
         "url": "file:///home/gurami/dev/qtile"

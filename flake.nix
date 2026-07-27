@@ -64,6 +64,6 @@
         (import-tree [./modules ./docs])
       ];
 
-      flake.colorscheme = "kanagawa-dragon";
+      flake.colorscheme = "nord";
     };
 }
