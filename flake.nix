@@ -21,7 +21,7 @@
     };
 
     qtile-flake = {
-      url = "github:gurjaka/qtile/animations-wlroots";
+      url = "github:qtile/qtile";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
