@@ -107,6 +107,10 @@ nix run home-manager -- switch --flake .#hostname
 </table>
 </div>
 
+<div align="center">
+  <img alt="Theme switching demo" src="assets/theme_switch.gif" width="700px">
+</div>
+
 For more details on how to manage and switch themes, please refer to the <a href="https://dotfiles.gurjaka.dev/theming-guide.html">theming guide</a>.
 
 <p align="center">
