@@ -1,4 +1,4 @@
-{
+{inputs, ...}: {
   flake.homeModules.big-hat = {
     pkgs,
     homePath,
@@ -11,6 +11,7 @@
       sessionVariables = {
         EDITOR = "nvim";
         TERMINAL = "foot";
+        PYTHONDONTWRITEBYTECODE = "1";
       };
 
       packages = with pkgs; [
@@ -37,10 +38,11 @@
         android-tools
         fzf
         gcc
-        gemini-cli
         lazygit
         ripgrep
         zig
+        inputs.kabra.packages.${pkgs.stdenv.hostPlatform.system}.kabra
+        live-server
 
         # Media Tools
         eza

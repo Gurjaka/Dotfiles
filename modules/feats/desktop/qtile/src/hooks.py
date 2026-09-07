@@ -1,3 +1,4 @@
+import shlex
 import subprocess
 
 from libqtile import hook
@@ -6,14 +7,22 @@ from libqtile import hook
 # Startup hook
 @hook.subscribe.startup_once
 def autostart() -> None:
-    """
-    Hook that runs once during startup
-    Used to autostart some essential apps related to Dotfiles.
-    """
     from config import IS_WAYLAND
 
+    if IS_WAYLAND:
+        cmd = (
+            "systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP && "
+            "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=wlroots && "
+            "systemctl --user start qtile-session-bind.service"
+        )
+        subprocess.Popen(
+            cmd,
+            shell=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+
     base_commands = [
-        "systemctl --user restart pipewire",
         "blueman-applet",
         "udiskie",
         "flameshot",
@@ -22,22 +31,17 @@ def autostart() -> None:
     ]
 
     wayland_commands = [
-        "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP",
-        "systemctl --user start wlsunset.service",
         "foot --server",
         "awww-daemon",
         "wallrandom",
         "swaync",
     ]
 
-    commands = base_commands
-    if IS_WAYLAND:
-        commands.extend(wayland_commands)
+    commands = base_commands + (wayland_commands if IS_WAYLAND else [])
 
     for cmd in commands:
         subprocess.Popen(
-            cmd,
-            shell=True,
+            shlex.split(cmd),
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
         )

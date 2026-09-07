@@ -1,41 +1,57 @@
 {
   flake = {
     nixosModules.essentials = {pkgs, ...}: {
-      systemd.user.services.polkit-gnome-authentication-agent-1 = {
-        description = "polkit-gnome-authentication-agent-1";
-        wantedBy = ["graphical-session.target"];
-        wants = ["graphical-session.target"];
-        after = ["graphical-session.target"];
-        serviceConfig = {
-          Type = "simple";
-          ExecStart = "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1";
-          Restart = "on-failure";
-          RestartSec = 1;
-          TimeoutStopSec = 10;
+      security.polkit.enable = true;
+
+      xdg.portal = {
+        enable = true;
+        wlr = {
+          # enable = true;
+          settings = {
+            screencast = {
+              force_mod_linear = 1;
+              max_fps = 60;
+            };
+          };
+        };
+        extraPortals = [
+          (pkgs.xdg-desktop-portal-wlr.overrideAttrs
+            (old: {
+              version = "0.8.4-unstable";
+              src = pkgs.fetchFromGitHub {
+                owner = "emersion";
+                repo = "xdg-desktop-portal-wlr";
+                rev = "c0255d7b047b7263629ab5a314661045ff7f65e3";
+                hash = "sha256-W+0FrP5dlmf/dxcXt6pv4HFbpvJABNRl4TEghCSIy9c=";
+              };
+            }))
+          pkgs.xdg-desktop-portal-gtk
+        ];
+        config.common.default = ["wlr" "gtk"];
+      };
+
+      systemd.user.targets.qtile-session = {
+        unitConfig = {
+          Description = "Qtile Wayland Session";
+          BindsTo = ["graphical-session.target"];
+          Wants = ["graphical-session-pre.target"];
+          After = ["graphical-session-pre.target"];
         };
       };
 
-      xdg.portal = {
-        enable = true;
-        config.common.default = "*";
-        extraPortals = with pkgs; [
-          xdg-desktop-portal-wlr
-          xdg-desktop-portal-gtk
-        ];
+      systemd.user.services.qtile-session-bind = {
+        unitConfig = {
+          Description = "Bind Qtile to graphical-session.target";
+        };
+        serviceConfig = {
+          Type = "oneshot";
+          ExecStart = "${pkgs.systemd}/bin/systemctl --user start qtile-session.target";
+        };
       };
     };
 
-    homeModules.essentials = {pkgs, ...}: {
+    homeModules.essentials = {
       services.polkit-gnome.enable = true;
-
-      xdg.portal = {
-        enable = true;
-        config.common.default = "*";
-        extraPortals = with pkgs; [
-          xdg-desktop-portal-wlr
-          xdg-desktop-portal-gtk
-        ];
-      };
     };
   };
 }

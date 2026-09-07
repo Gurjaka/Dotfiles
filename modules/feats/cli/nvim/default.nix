@@ -76,6 +76,7 @@
         gopls
         lua-language-server
         nixd
+        marksman
         pyright
         ruff
         stylua

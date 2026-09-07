@@ -92,6 +92,7 @@
       nerd-fonts.fira-code
       nerd-fonts.jetbrains-mono
       monaspace
+      maple-mono.NF
     ];
 
     system.stateVersion = "26.05";

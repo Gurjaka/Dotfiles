@@ -12,25 +12,16 @@
     cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
 
     flake-parts.url = "github:hercules-ci/flake-parts";
-    import-tree.url = "github:vic/import-tree";
 
-    ndg = {
-      url = "github:feel-co/ndg/05b763972c24a5be69f0dd891205ee9b2dc7b68a";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    import-tree.url = "github:vic/import-tree";
 
     agenix = {
       url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # qtile-flake = {
-    #   url = "github:gurjaka/qtile/animations-wlroots";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
-
     qtile-flake = {
-      url = "git+file:///home/gurami/dev/qtile";
+      url = "github:gurjaka/qtile/animations-wlroots";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -39,18 +30,13 @@
       flake = false;
     };
 
-    ghostty = {
-      url = "github:ghostty-org/ghostty";
+    juna = {
+      url = "git+https://codeberg.org/juna-lab/juna";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # juna = {
-    #   url = "git+https://codeberg.org/juna-lab/juna";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
-
-    juna = {
-      url = "git+file:///home/gurami/dev/juna";
+    kabra = {
+      url = "git+https://codeberg.org/gurjaka/kabra";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

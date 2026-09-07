@@ -9,7 +9,7 @@
       homePath = "/home/gurami";
       flakePath = "${homePath}/dotfiles";
 
-      font = "FiraCode Nerd Font";
+      font = "JetBrainsMono Nerd Font";
 
       userEmail = "esartia.gurika@gmail.com";
       userGit = "Gurjaka";
@@ -69,14 +69,13 @@
         scripts
 
         # Desktop
-        discord
         librewolf
         flameshot
         foot
         fuzzel
         qtile
         swaync
-        wlsunset
+        vesktop
         zathura
         mangohud
 

@@ -39,7 +39,7 @@
 
           "general.autoScroll" = true;
           "sidebar.verticalTabs" = true;
-          "sidebar.visibility" = "hide-sidebar";
+          # "sidebar.visibility" = "hide-sidebar";
           "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
           "privacy.clearOnShutdown.cookies" = false;
           "privacy.clearOnShutdown.sessions" = false;

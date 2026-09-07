@@ -41,7 +41,6 @@
         android-tools
         fzf
         gcc
-        gemini-cli
         lazygit
         ripgrep
         yt-dlp

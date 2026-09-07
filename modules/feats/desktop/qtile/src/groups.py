@@ -32,8 +32,8 @@ def create_groups() -> list:
                 on_focus_lost_hide=False,
             ),
             DropDown(
-                "discord",
-                "discord",
+                "vesktop",
+                "vesktop --enable-features=WebRTCPipeWireCapturer,WaylandWindowDecorations --ozone-platform=wayland",
                 match=Match(wm_class="discord"),
                 opacity=1,
                 height=0.8,

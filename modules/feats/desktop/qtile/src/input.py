@@ -39,6 +39,6 @@ def get_wl_input_rules() -> dict:
             kb_repeat_rate=60,
             kb_layout="us",
             kb_variant="dvp",
-            kb_options="caps:escape",
+            kb_options="caps:escape,compose:ralt",
         ),
     }

@@ -1,22 +1,88 @@
 {
-  self,
-  inputs,
-  ...
-}: {
-  flake.homeModules.discord = {
-    pkgs,
+  flake.homeModules.vesktop = {
     font,
     junaTheme,
     ...
   }: {
-    imports = [self.homeModules.discordSettings];
-    home.packages = [
-      (pkgs.discord.override {
-        withVencord = true;
-      })
-      # inputs.mpd-rpc.packages."${pkgs.stdenv.hostPlatform.system}".default
-    ];
-    xdg.configFile."Vencord/themes/theme.css".text = ''
+    programs.vesktop = {
+      enable = true;
+      settings = {
+        appBadge = false;
+        arRPC = true;
+        checkUpdates = false;
+        customTitleBar = false;
+        disableMinSize = true;
+        splashBackground = "${junaTheme.colors.base00}";
+        splashColor = "${junaTheme.colors.base05}";
+        splashTheming = true;
+        staticTitle = true;
+        hardwareAcceleration = true;
+        discordBranch = "stable";
+      };
+
+      vencord = {
+        useSystem = true;
+        settings = {
+          autoUpdate = false;
+          autoUpdateNotification = false;
+          notifyAboutUpdates = false;
+          useQuickCss = true;
+
+          enabledThemes = [
+            "juna.theme.css"
+          ];
+
+          plugins = {
+            ChatInputButtonAPI.enabled = true;
+            CommandsAPI.enabled = true;
+            MessageAccessoriesAPI.enabled = true;
+            MessageEventsAPI.enabled = true;
+            MessagePopoverAPI.enabled = true;
+            MessageUpdaterAPI.enabled = true;
+            ServerListAPI.enabled = true;
+            BetterGifPicker.enabled = true;
+            BetterNotesBox.enabled = true;
+            BetterRoleContext.enabled = true;
+            BetterRoleDot.enabled = true;
+            BetterSettings.enabled = true;
+            BetterUploadButton.enabled = true;
+            BiggerStreamPreview.enabled = true;
+            BlurNSFW.enabled = true;
+            CallTimer.enabled = true;
+            ClearURLs.enabled = true;
+            DisableCallIdle.enabled = true;
+            EmoteCloner.enabled = true;
+            FakeNitro.enabled = true;
+            FakeProfileThemes.enabled = true;
+            FavoriteEmojiFirst.enabled = true;
+            FavoriteGifSearch.enabled = true;
+            FixCodeblockGap.enabled = true;
+            FixSpotifyEmbeds.enabled = true;
+            FixYoutubeEmbeds.enabled = true;
+            ForceOwnerCrown.enabled = true;
+            InvisibleChat.enabled = true;
+            NoBlockedMessages.enabled = true;
+            NotificationVolume.enabled = true;
+            OnePingPerDM.enabled = true;
+            PermissionFreeWill.enabled = true;
+            PermissionsViewer.enabled = true;
+            PinDMs.enabled = true;
+            ReadAllNotificationsButton.enabled = true;
+            ShowHiddenChannels.enabled = true;
+            ShowMeYourName.enabled = true;
+            SilentTyping.enabled = true;
+            SpotifyControls.enabled = true;
+            SpotifyCrack.enabled = true;
+            SpotifyShareCommands.enabled = true;
+            UserSettingsAPI.enabled = true;
+            ViewIcons.enabled = true;
+            WhoReacted.enabled = true;
+          };
+        };
+      };
+    };
+
+    xdg.configFile."vesktop/themes/juna.theme.css".text = ''
       @import url('https://refact0r.github.io/midnight-discord/build/midnight.css');
 
       body {

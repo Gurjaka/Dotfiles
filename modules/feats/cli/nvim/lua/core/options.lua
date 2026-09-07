@@ -39,3 +39,5 @@ vim.o.ttyfast = true
 vim.o.showmode = false
 vim.o.signcolumn = "yes"
 vim.o.cursorline = true
+
+vim.lsp.enable("marksman")

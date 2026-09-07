@@ -4,6 +4,10 @@ from mode import mode
 
 # Layouts
 layouts = [
+    # layout.Scroll(
+    #     **mode.current,
+    #     add_at_focus=False,
+    # ),
     layout.MonadTall(**mode.current),
     layout.Max(**mode.current),
 ]

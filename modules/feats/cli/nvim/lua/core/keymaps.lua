@@ -112,3 +112,47 @@ vim.keymap.set("n", "<leader>r", function()
 	-- Close with 'q' in normal mode
 	vim.api.nvim_buf_set_keymap(buf, "n", "q", "<cmd>close<CR>", { noremap = true, silent = true })
 end, { desc = "Run current file in floating terminal" })
+
+-- Kabra live preview for markdown
+local M = {}
+local kabra_job = nil
+local server_job = nil
+local out_dir = "/tmp/kabra-preview"
+
+function M.start()
+	if kabra_job or server_job then
+		vim.notify("Kabra preview is already running!", vim.log.levels.WARN)
+		return
+	end
+
+	vim.fn.mkdir(out_dir, "p")
+
+	kabra_job = vim.fn.jobstart({ "kabra", "--assets=./assets/", "--src=./", "--out=" .. out_dir, "--watch" }, {
+		detach = false,
+	})
+
+	server_job = vim.fn.jobstart({ "live-server", out_dir, "--port=7331", "--hard" }, {
+		detach = false,
+	})
+
+	vim.defer_fn(function()
+		vim.system({ "xdg-open", "http://localhost:7331" })
+	end, 500)
+end
+
+function M.stop()
+	if kabra_job then
+		vim.fn.jobstop(kabra_job)
+		kabra_job = nil
+	end
+	if server_job then
+		vim.fn.jobstop(server_job)
+		server_job = nil
+	end
+	vim.notify("Kabra preview stopped.", vim.log.levels.INFO)
+end
+
+vim.api.nvim_create_user_command("KabraPreview", M.start, {})
+vim.api.nvim_create_user_command("KabraStop", M.stop, {})
+
+return M

@@ -22,6 +22,16 @@ def create_keys():
         EzKey("M-j", lazy.layout.down(), desc="Move focus down"),
         EzKey("M-k", lazy.layout.up(), desc="Move focus up"),
         EzKey(
+            "M-C-<equal>",
+            lazy.layout.grow_window(),
+            desc="Grow focused window height in column (Scroll layout)",
+        ),
+        EzKey(
+            "M-C-<minus>",
+            lazy.layout.shrink_window(),
+            desc="Shrink focused window height in column (Scroll layout)",
+        ),
+        EzKey(
             "M-<space>",
             lazy.layout.next(),
             desc="Move window focus to other window",
@@ -110,7 +120,7 @@ def create_keys():
             desc="Exec color picker application",
         ),
         # Scratchpad
-        EzKey("M-y", lazy.group["scratchpad"].dropdown_toggle("discord")),
+        EzKey("M-y", lazy.group["scratchpad"].dropdown_toggle("Vesktop")),
         EzKey("M-r", lazy.group["scratchpad"].dropdown_toggle("Telegram")),
         EzKey("M-s", lazy.group["scratchpad"].dropdown_toggle("Music")),
         EzKey(
