@@ -188,11 +188,11 @@
         "rev": "ec14e3a9b8736c76291b46d8da94675f6886e903",
         "revCount": 87,
         "type": "git",
-        "url": "https://codeberg.org/juna-lab/juna"
+        "url": "file:///home/gurami/dev/juna"
       },
       "original": {
         "type": "git",
-        "url": "https://codeberg.org/juna-lab/juna"
+        "url": "file:///home/gurami/dev/juna"
       }
     },
     "kabra": {

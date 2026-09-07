@@ -20,6 +20,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # qtile-flake = {
+    #   url = "git+file:///home/gurami/dev/qtile";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
+
     qtile-flake = {
       url = "github:qtile/qtile";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -31,9 +36,14 @@
     };
 
     juna = {
-      url = "git+https://codeberg.org/juna-lab/juna";
+      url = "git+file:///home/gurami/dev/juna";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # juna = {
+    #   url = "git+https://codeberg.org/juna-lab/juna";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
 
     kabra = {
       url = "git+https://codeberg.org/gurjaka/kabra";
