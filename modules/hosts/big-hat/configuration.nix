@@ -7,6 +7,7 @@
     lib,
     config,
     pkgs,
+    username,
     ...
   }: {
     imports = [
@@ -35,19 +36,6 @@
         enable = true;
         insertNameservers = config.networking.nameservers;
       };
-    };
-
-    users.users.gurami = {
-      isNormalUser = true;
-      extraGroups = [
-        "wheel"
-        "networkmanager"
-        "audio"
-        "pipewire"
-        "gamemode"
-      ];
-
-      shell = pkgs.fish;
     };
 
     hardware = {
@@ -83,6 +71,71 @@
         man-pages-posix
         nix-prefetch-git
         udiskie
+      ];
+    };
+
+    nati.wantedApps = [
+      "btop"
+      "fastfetch"
+      "foot"
+      "fuzzel"
+      "rmpc"
+      "qtile"
+      "swaync"
+      "vesktop"
+      "mpdris"
+      "ruff"
+      "librewolf"
+      "mangohud"
+    ];
+
+    users.users.${username} = {
+      isNormalUser = true;
+      extraGroups = [
+        "wheel"
+        "networkmanager"
+        "audio"
+        "pipewire"
+        "gamemode"
+      ];
+
+      shell = pkgs.fish;
+
+      packages = with pkgs; [
+        # File Management
+        qbittorrent
+        thunar
+        unzip
+        zip
+
+        # Media Tools
+        (flameshot.override {enableWlrSupport = true;})
+        imv
+        mpv
+        pavucontrol
+        wl-clipboard
+        wl-color-picker
+
+        # Communication
+        telegram-desktop
+
+        # Development Tools
+        alejandra
+        android-tools
+        fzf
+        gcc
+        inputs.kabra.packages.${pkgs.stdenv.hostPlatform.system}.kabra
+        lazygit
+        live-server
+        nix-output-monitor
+        ripgrep
+        zig
+
+        # Media Tools
+        awww
+        eza
+        mpc
+        playerctl
       ];
     };
 

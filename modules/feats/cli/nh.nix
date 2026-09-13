@@ -1,5 +1,5 @@
 {
-  flake.homeModules.nh = {flakePath, ...}: {
+  flake.nixosModules.nh = {flakePath, ...}: {
     programs.nh = {
       enable = true;
       flake = flakePath;

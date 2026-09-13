@@ -1,9 +1,9 @@
 {
-  flake.homeModules.qt = {
+  flake.nixosModules.qt = {
     qt = {
       enable = true;
-      platformTheme.name = "gtk";
-      style.name = "adwaita-dark";
+      platformTheme = "gtk2";
+      style = "gtk2";
     };
   };
 }

@@ -1,7 +1,8 @@
 import subprocess
 
 from libqtile.log_utils import logger
-from theme import colors
+
+from theme_loader import colors
 
 
 class Mode:

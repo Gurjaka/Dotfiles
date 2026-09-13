@@ -1,10 +1,6 @@
 {
-  flake.homeModules.mime = {
-    lib,
-    config,
-    ...
-  }: {
-    xdg.mimeApps = {
+  flake.nixosModules.mime = {
+    xdg.mime = {
       enable = true;
       defaultApplications = {
         "text/*" = "nvim.desktop";
@@ -30,14 +26,6 @@
         "x-scheme-handler/unknown" = "librewolf.desktop";
         "inode/directory" = "thunar.desktop";
       };
-    };
-    home.activation = lib.mkIf config.xdg.mimeApps.enable {
-      OverrideMime = lib.hm.dag.entryBefore ["checkLinkTargets"] ''
-        export mimelist=~/.config/mimeapps.list
-        if [ -e "$mimelist" ]; then
-        	rm -f "$mimelist"
-        fi
-      '';
     };
   };
 }

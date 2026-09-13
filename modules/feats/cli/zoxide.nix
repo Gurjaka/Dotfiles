@@ -1,5 +1,5 @@
 {
-  flake.homeModules.zoxide = {
+  flake.nixosModules.zoxide = {
     programs.zoxide = {
       enable = true;
       enableFishIntegration = true;

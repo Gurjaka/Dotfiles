@@ -215,6 +215,21 @@
         "url": "https://codeberg.org/gurjaka/kabra"
       }
     },
+    "mnw": {
+      "locked": {
+        "lastModified": 1784154424,
+        "narHash": "sha256-HRn4O1X2ShYtbq5Egji72/aemyc2cIQicjRZD9hBqM8=",
+        "owner": "Gerg-L",
+        "repo": "mnw",
+        "rev": "0151d9fa87992cbeb67c86616fb9170dcec830b6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Gerg-L",
+        "repo": "mnw",
+        "type": "github"
+      }
+    },
     "ndg": {
       "inputs": {
         "nixpkgs": [
@@ -322,11 +337,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1788598281,
-        "narHash": "sha256-5ReEhRV8w1f0ZNplHB2fglksQ18skxYgJRDEV/EJPhU=",
+        "lastModified": 1788976632,
+        "narHash": "sha256-NPkGE9MUZ8o4PoPrqRBKrJaDONFLbveICG6AMcpCk2E=",
         "owner": "gurjaka",
         "repo": "qtile",
-        "rev": "c9bc389b621e7885b3b53479b7d9ea0f10136b3d",
+        "rev": "cb76e2c379ca58b9ad5e839d26498175247f6bc5",
         "type": "github"
       },
       "original": {
@@ -345,6 +360,7 @@
         "import-tree": "import-tree",
         "juna": "juna",
         "kabra": "kabra",
+        "mnw": "mnw",
         "nixpkgs": "nixpkgs_2",
         "qtile-extras-flake": "qtile-extras-flake",
         "qtile-flake": "qtile-flake"

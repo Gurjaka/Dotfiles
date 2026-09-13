@@ -3,7 +3,11 @@
   inputs,
   ...
 }: {
-  flake.nixosModules.solaire = {pkgs, ...}: {
+  flake.nixosModules.solaire = {
+    pkgs,
+    username,
+    ...
+  }: {
     imports = [
       self.nixosModules.solaire-hardware
       inputs.agenix.nixosModules.default
@@ -15,18 +19,6 @@
     networking = {
       hostName = "solaire";
       networkmanager.enable = true;
-    };
-
-    users.users.gurami = {
-      isNormalUser = true;
-      extraGroups = [
-        "wheel"
-        "networkmanager"
-        "audio"
-        "pipewire"
-      ];
-
-      shell = pkgs.fish;
     };
 
     services = {
@@ -56,6 +48,76 @@
     services.blueman.enable = true;
 
     nixpkgs.config.allowUnfree = true;
+
+    nati.wantedApps = [
+      "btop"
+      "fastfetch"
+      "foot"
+      "fuzzel"
+      "rmpc"
+      "qtile"
+      "swaync"
+      "vesktop"
+      "mpdris"
+      "ruff"
+      "librewolf"
+      "mangohud"
+    ];
+
+    users.users.${username} = {
+      isNormalUser = true;
+      extraGroups = [
+        "wheel"
+        "networkmanager"
+        "audio"
+        "pipewire"
+      ];
+
+      shell = pkgs.fish;
+
+      packages = with pkgs; [
+        # File Management
+        localsend
+        thunar
+        unzip
+        zip
+
+        # Media Tools
+        (flameshot.override {enableWlrSupport = true;})
+        imv
+        mpv
+        wl-color-picker
+
+        # Productivity
+        pavucontrol
+
+        # Networking
+        networkmanagerapplet
+        wl-clipboard
+
+        # Communication
+        telegram-desktop
+
+        # Development Tools
+        nix-output-monitor
+        alejandra
+        android-tools
+        fzf
+        gcc
+        lazygit
+        ripgrep
+        yt-dlp
+
+        # Media Tools
+        ani-cli
+        brightnessctl
+        eza
+        manga-cli
+        mpc
+        playerctl
+        awww
+      ];
+    };
 
     environment = {
       sessionVariables = {

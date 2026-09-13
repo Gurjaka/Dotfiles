@@ -26,6 +26,7 @@
         # Cli
         bash
         tmux
+        nvim
       ];
     };
   };

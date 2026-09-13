@@ -49,9 +49,5 @@
         };
       };
     };
-
-    homeModules.essentials = {
-      services.polkit-gnome.enable = true;
-    };
   };
 }
