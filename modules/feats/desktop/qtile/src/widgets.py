@@ -3,7 +3,7 @@ import os
 from libqtile import qtile
 from qtile_extras import widget
 from qtile_extras.widget.decorations import PowerLineDecoration
-from theme import colors
+from theme_loader import colors
 
 stroke_color = colors["base01"]
 
@@ -31,9 +31,7 @@ def search() -> None:
 def create_widget_list() -> list:
     """Create and return the widget list for the bar."""
 
-    base_color = (
-        colors["base15"] if colors["theme"] == "nord" else colors["base10"]
-    )
+    base_color = colors["base15"]
 
     widgets = [
         widget.TextBox(

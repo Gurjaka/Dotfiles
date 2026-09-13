@@ -1,0 +1,325 @@
+/*
+  Parfait - toolbar.css
+  https://github.com/reizumii/parfait
+*/
+
+/* toolbar items */
+toolbar .toolbarbutton-1,
+findbar toolbarbutton {
+  border-radius: var(--pf-border-radius-sm);
+  --toolbarbutton-background-color-hover: var(--pf-toolbar-bgcolor-hover);
+  --toolbarbutton-background-color-active: var(--pf-toolbar-bgcolor-active);
+}
+toolbar .toolbarbutton-1:not(#PlacesChevron, .toolbarbutton-combined-buttons-dropmarker) {
+  min-width: var(--pf-toolbaritem-size);
+  min-height: var(--pf-toolbaritem-size);
+  max-width: var(--pf-toolbaritem-size);
+  max-height: var(--pf-toolbaritem-size);
+  padding: 0 !important;
+
+  .toolbarbutton-icon {
+    transition: var(--pf-ts-25);
+    transition-timing-function: var(--pf-fx-bounce) !important;
+    background-color: transparent !important;
+  }
+  & > .toolbarbutton-badge-stack {
+    background-color: transparent !important;
+    --border-color-card: transparent;
+  }
+  &:not([disabled]) {
+    &[checked],
+    &:hover {
+      background-color: var(--pf-toolbar-bgcolor-hover);
+    }
+    &[open],
+    &:active {
+      background-color: var(--pf-toolbar-bgcolor-active);
+    }
+    &:hover:active {
+      fill: var(--pf-icon-color-active) !important;
+    }
+    &:not(#back-button, #forward-button, #reload-button):active .toolbarbutton-icon {
+      scale: 0.95;
+    }
+  }
+}
+:root[fxastatus="signedin"] #fxa-avatar-image {
+  width: calc(var(--icon-size) + 4px) !important;
+  height: calc(var(--icon-size) + 4px) !important;
+}
+#ipprotection-button:not([overflowedItem="true"], [cui-areatype="panel"]) {
+  min-width: unset !important;
+  max-width: unset !important;
+}
+.private-browsing-indicator-with-label,
+#fxa-avatar-label {
+  display: none;
+}
+
+/* toolbar */
+#navigator-toolbox {
+  border-bottom: 0 !important;
+  margin-top: 0 !important;
+
+  &:not(.fullscreen-floating-toolbox) {
+    z-index: unset !important;
+  }
+}
+#nav-bar {
+  min-height: var(--pf-navbar-height) !important;
+  border-top: 0 !important;
+  align-items: center;
+  will-change: unset !important;
+
+  :root:not([chromehidden~="toolbar"]) & {
+    padding-inline-start: var(--pf-navbar-padding-left) !important;
+  }
+}
+#nav-bar-customization-target {
+  align-items: center;
+  gap: var(--pf-toolbaritem-gap);
+}
+#PanelUI-menu-button {
+  margin-inline: var(--pf-toolbaritem-gap) var(--pf-separation) !important;
+}
+
+/* hide sidebar active state */
+#navigator-toolbox[tabs-hidden] #sidebar-button[checked]:not(:hover) {
+  background-color: transparent !important;
+}
+
+/* ti: animations */
+@media not -moz-pref("parfait.animations.enabled", false) {
+  #back-button:not([disabled]):hover:active .toolbarbutton-icon {
+    transform: translateX(-2px);
+  }
+  #forward-button:not([disabled]):hover:active .toolbarbutton-icon {
+    transform: translateX(2px);
+  }
+  #reload-button:not([disabled]) {
+    transition: all var(--pf-ts-15) var(--pf-fx-bounce);
+
+    &:hover:active .toolbarbutton-icon {
+      transform: rotate(90deg);
+    }
+  }
+  #reload-button,
+  #stop-button {
+    & > .toolbarbutton-icon {
+      fill: var(--toolbarbutton-icon-fill) !important;
+      animation: pf-bounce var(--pf-ts-25) var(--pf-fx-bounce);
+    }
+    .toolbarbutton-animatable-box { display: none !important; }
+  }
+}
+@keyframes pf-bounce {
+  0% { scale: 0.6; }
+  100% { scale: 1; }
+}
+
+/* ts: prevent navbar from expanding */
+:root:not([customizing]) {
+  #vertical-spacer {
+    max-width: 0 !important;
+    min-width: 0 !important;
+
+    &::before {
+      content: "";
+      width: var(--pf-sidebar-width);
+      height: var(--pf-navbar-height);
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1;
+    }
+    :root:not([customtitlebar]) #navigator-toolbox[tabs-hidden] & {
+      display: flex !important;
+    }
+  }
+  /* keep toolbar items on top of vertical spacer */
+  #nav-bar-customization-target > :is(toolbarbutton, toolbaritem) {
+    z-index: 2;
+  }
+
+  /* menu bar */
+  #toolbar-menubar {
+    position: fixed;
+  }
+  #toolbar-menubar:not([inactive]) {
+    top: var(--pf-menubar-top, var(--pf-menubar-y));
+    right: var(--pf-separation);
+    z-index: 5;
+    min-height: 34px !important;
+    border-radius: var(--pf-border-radius-sm);
+    background-color: var(--panel-background-color) !important;
+    border: 1px solid var(--pf-border-color) !important;
+    box-shadow: var(--pf-shadow-md);
+    padding: 4px !important;
+  }
+
+  /* bookmarks toolbar */
+  @media -moz-pref("sidebar.verticalTabs") {
+    #PersonalToolbar {
+      position: fixed;
+      position-anchor: --pf-browser;
+      bottom: calc(0px - var(--pf-bookmarks-height));
+      left: calc(anchor(--pf-browser left) + var(--pf-bookmarks-margin));
+      right: calc(anchor(--pf-browser right) + var(--pf-bookmarks-margin));
+      z-index: 3;
+      height: var(--pf-bookmarks-height);
+      padding: 4px !important;
+      background-color: var(--pf-panel-bgcolor) !important;
+      border: 1px solid var(--pf-border-color) !important;
+      border-radius: var(--pf-border-radius-md);
+      box-shadow: var(--pf-shadow-md);
+      overflow: unset !important;
+      opacity: 0;
+      transition: var(--pf-ts-25) !important;
+      transition-delay: var(--pf-ts-25) !important;
+      --pf-bookmarks-margin: calc(var(--pf-separation) * (0 + var(--pf-borderless, 0)));
+
+      &:has(#personal-toolbar-empty:not([hidden])) {
+        display: none;
+      }
+      &:hover,
+      &:has(.bookmark-item[open]) {
+        opacity: 1;
+        bottom: var(--pf-separation);
+      }
+      &::before,
+      &::after {
+        content: "";
+        width: 100%;
+        height: var(--pf-browser-separation);
+        position: absolute;
+        left: 0;
+      }
+      &::before { top: calc(0px - var(--pf-browser-separation)); }
+      &::after { bottom: calc(0px - var(--pf-browser-separation)); }
+    }
+  }
+}
+toolbarbutton.bookmark-item:not(.subviewbutton) {
+  --toolbarbutton-border-radius: var(--pf-border-radius-sm);
+}
+
+/* horizontal layout */
+@media not -moz-pref("sidebar.verticalTabs") {
+  :root:not([chromehidden~="toolbar"], [taskbartab]) {
+    #navigator-toolbox {
+      --toolbar-background-color: transparent;
+    }
+    #nav-bar {
+      order: -1;
+      &:-moz-window-inactive { opacity: var(--inactive-titlebar-opacity); }
+    }
+    #TabsToolbar-customization-target {
+      align-items: center;
+      margin-right: var(--pf-toolbaritem-gap);
+      gap: var(--pf-toolbaritem-gap);
+    }
+    #tabs-newtab-button {
+      list-style-image: var(--pf-icon-plus-square) !important;
+    }
+    #urlbar-container {
+      max-width: var(--urlbar-container-min-width);
+      margin-right: auto !important;
+      anchor-name: --pf-urlbar;
+      --urlbar-container-min-width: 240px;
+    }
+    #wrapper-urlbar-container ~ :not(#wrapper-urlbar-container ~ :not([hidden]) ~ :not([hidden])),
+    #urlbar-container ~ :not(#urlbar-container ~ :not([hidden]) ~ :not([hidden])) {
+      anchor-name: --pf-navbar;
+    }
+    #TabsToolbar {
+      position: absolute;
+      position-anchor: --pf-urlbar;
+      left: calc(anchor(right) + var(--urlbar-margin-inline));
+      right: anchor(--pf-navbar left);
+    }
+    .titlebar-spacer,
+    &:not([customizing]) :is(#nav-bar, #TabsToolbar) toolbarspring {
+      min-width: 0 !important;
+      max-width: 0 !important;
+      margin-inline-end: calc(var(--pf-toolbaritem-gap) * -1);
+    }
+    :is(toolbarbutton, toolbarpaletteitem) ~ #tabbrowser-tabs {
+      border-inline-start: 0 !important;
+      padding-inline-start: 0 !important;
+      margin-inline-start: 0 !important;
+    }
+    &[customtitlebar]:not([macOSNativeFullscreen]) #nav-bar > .titlebar-buttonbox-container {
+      display: flex !important;
+    }
+    #TabsToolbar > .titlebar-buttonbox-container {
+      display: none !important;
+    }
+    /* hl: breakpoints */
+    @media (max-width: 600px) {
+      #nav-bar-customization-target > :is(toolbarbutton, toolbaritem):not(#urlbar-container, #unified-extensions-button, #nav-bar-overflow-button) {
+        display: none;
+      }
+    }
+    @media (max-width: 800px) {
+      #TabsToolbar-customization-target { visibility: collapse; }
+    }
+  }
+  #scrollbutton-up:not([disabled]) {
+    border-right: 1px solid var(--pf-border-color-light) !important;
+  }
+  #scrollbutton-down:not([disabled]) {
+    border-left: 1px solid var(--pf-border-color-light) !important;
+  }
+}
+
+/* horizontal toolbar autohide */
+@media -moz-pref("browser.fullscreen.autohide") and (not -moz-pref("sidebar.verticalTabs")) {
+  :root[inFullscreen]:not([inDOMFullscreen]) > body > #navigator-toolbox[style^="margin-top"] {
+    margin-top: calc(var(--pf-navbar-margin) - var(--pf-browser-separation)) !important;
+    padding-bottom: var(--pf-browser-separation) !important;
+    transition: none !important;
+
+    @media (-moz-platform: macos) {
+      .titlebar-buttonbox-container { display: none; }
+    }
+  }
+}
+
+/* taskbar tabs */
+:root[taskbartab] {
+  .titlebar-spacer[type="post-tabs"],
+  toolbarspring {
+    display: none;
+  }
+  #taskbar-tabs-favicon {
+    border-radius: var(--pf-favicon-radius);
+  }
+  .urlbar-background {
+    --pf-toolbar-bgcolor: transparent !important;
+  }
+}
+
+/* document picture-in-picture */
+@media (display-mode: picture-in-picture) {
+  :root {
+    --pf-urlbar-height: 24px;
+    --pf-toolbaritem-size: 24px;
+
+    @media (-moz-windows-mica) {
+      background: transparent !important;
+      --toolbox-background-color: transparent !important;
+    }
+  }
+  #nav-bar {
+    padding-right: var(--pf-navbar-padding-block) !important;
+  }
+  .urlbar-input-box {
+    padding-left: var(--pf-navbar-padding-block) !important;
+  }
+  #urlbar-input {
+    font-size: 1.075rem !important;
+  }
+  .urlbar-background {
+    background: transparent !important;
+  }
+}

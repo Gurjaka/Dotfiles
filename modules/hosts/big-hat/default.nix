@@ -6,7 +6,8 @@
   flake = let
     hostSpec = rec {
       hostname = "big-hat";
-      homePath = "/home/gurami";
+      username = "gurami";
+      homePath = "/home/${username}";
       flakePath = "${homePath}/dotfiles";
 
       font = "JetBrainsMono Nerd Font";
@@ -15,6 +16,7 @@
       userGit = "Gurjaka";
 
       shell = "fish";
+      colorscheme = self.colorscheme;
     };
   in {
     nixosConfigurations.big-hat = inputs.nixpkgs.lib.nixosSystem {
@@ -24,7 +26,6 @@
         big-hat
         age-big-hat
         boot
-        # btrfs
         console
         documentation
         nix
@@ -33,9 +34,21 @@
         services
         sound
         vm
+        nati-custom
+        scripts
 
         # Cli
+        bash
+        direnv
         fish
+        git
+        nh
+        starship
+        tmux
+        zoxide
+        mpd
+        nvim
+        yazi
 
         # Desktop
         essentials
@@ -43,46 +56,8 @@
         qtile
         xserver
         amd
-      ];
-    };
-    homeConfigurations.big-hat = inputs.home-manager.lib.homeManagerConfiguration {
-      extraSpecialArgs = hostSpec;
-      pkgs = inputs.nixpkgs.legacyPackages."x86_64-linux";
-      modules = with self.homeModules; [
-        # Cli
-        big-hat
-        bash
-        btop
-        direnv
-        fastfetch
-        fish
-        git
-        mpd
-        nh
-        nvim
-        starship
-        ruff
-        rmpc
-        tmux
-        yazi
-        zoxide
-        scripts
-
-        # Desktop
         librewolf
-        flameshot
-        foot
-        fuzzel
-        qtile
-        swaync
-        vesktop
-        zathura
-        mangohud
-
-        # Theme
-        cursor
-        gtk
-        juna
+        mime
       ];
     };
   };

@@ -20,13 +20,15 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    mnw.url = "github:Gerg-L/mnw";
+
     # qtile-flake = {
     #   url = "git+file:///home/gurami/dev/qtile";
     #   inputs.nixpkgs.follows = "nixpkgs";
     # };
 
     qtile-flake = {
-      url = "github:qtile/qtile";
+      url = "github:gurjaka/qtile/animations-wlroots";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

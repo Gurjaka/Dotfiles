@@ -1,9 +1,13 @@
-{
-  flake.homeModules.starship = {
+{inputs, ...}: {
+  flake.nixosModules.starship = {
+    pkgs,
     lib,
-    junaTheme,
+    colorscheme,
     ...
-  }: {
+  }: let
+    junaAllThemes = import "${inputs.juna}/themes" {inherit pkgs;};
+    junaTheme = junaAllThemes.${colorscheme};
+  in {
     programs.starship = {
       enable = true;
       enableFishIntegration = true;

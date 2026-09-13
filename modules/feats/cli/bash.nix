@@ -1,35 +1,15 @@
 {
   flake = {
     nixosModules.bash = {
-      programs.bash.enable = true;
-    };
-
-    homeModules.bash = {
       pkgs,
-      hostname,
       flakePath,
       homePath,
+      hostname,
       ...
     }: {
       programs.bash = {
         enable = true;
-        enableCompletion = true;
-        historyFileSize = 10000;
-        historyFile = "${homePath}/.bash_history";
-        historyControl = ["ignoredups"];
-        historyIgnore = [
-          "rm *"
-          "pkill *"
-          "cp *"
-        ];
-        initExtra = ''
-          eval "$(starship init bash)"
-          eval "$(zoxide init bash)"
-        '';
-        bashrcExtra = ''
-          [ -f ${pkgs.fzf}/share/fzf/key-bindings.bash ] && source ${pkgs.fzf}/share/fzf/key-bindings.bash
-          [ -f ${pkgs.fzf}/share/fzf/completion.bash ] && source ${pkgs.fzf}/share/fzf/completion.bash
-        '';
+
         shellAliases = {
           v = "nvim";
           cd = "z";
@@ -40,7 +20,6 @@
           update = "nix flake update --flake ${flakePath}";
           garbage = "nh clean all";
           ufda = "echo 'use flake' | tee .envrc && direnv allow";
-          za = "zathura";
           md = "mkdir";
           hs = "nh home switch ${flakePath} -c ${hostname}";
           rm = "rm -i --preserve-root";
@@ -59,6 +38,22 @@
             echo -e "\n\033[1;34m──────────────────────────────────────\033[0m\n"
           '';
         };
+
+        interactiveShellInit = ''
+          # History configuration
+          export HISTFILE="${homePath}/.bash_history"
+          export HISTFILESIZE=10000
+          export HISTSIZE=10000
+          export HISTCONTROL="ignoredups"
+          export HISTIGNORE="rm *:pkill *:cp *"
+
+          # Interactive initializations (starship, zoxide, fzf)
+          eval "$(${pkgs.starship}/bin/starship init bash)"
+          eval "$(${pkgs.zoxide}/bin/zoxide init bash)"
+
+          [ -f ${pkgs.fzf}/share/fzf/key-bindings.bash ] && source ${pkgs.fzf}/share/fzf/key-bindings.bash
+          [ -f ${pkgs.fzf}/share/fzf/completion.bash ] && source ${pkgs.fzf}/share/fzf/completion.bash
+        '';
       };
     };
   };
