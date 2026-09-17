@@ -8,6 +8,7 @@
     config,
     pkgs,
     username,
+    colorscheme,
     ...
   }: {
     imports = [
@@ -136,6 +137,8 @@
         eza
         mpc
         playerctl
+
+        inputs.nati.packages.${pkgs.stdenv.hostPlatform.system}.default
       ];
     };
 
@@ -147,6 +150,18 @@
       monaspace
       maple-mono.NF
     ];
+
+    systemd.user.services.nati-boot = {
+      description = "Apply nati theme configuration on session startup";
+      wantedBy = ["graphical-session.target"];
+      after = ["graphical-session-pre.target"];
+
+      serviceConfig = {
+        Type = "oneshot";
+        RemainAfterExit = true;
+        ExecStart = "${inputs.nati.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/nati switch ${colorscheme}";
+      };
+    };
 
     system.stateVersion = "26.05";
   };

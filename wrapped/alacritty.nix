@@ -74,4 +74,8 @@ in rec {
   templates = palette: {
     "alacritty.toml" = toString (builtins.readFile (settingsFormat.generate configFile (alacrittyToml palette)));
   };
+
+  onSwitch = ''
+    alacritty msg get-config
+  '';
 }

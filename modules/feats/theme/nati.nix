@@ -6,11 +6,10 @@
     username,
     homePath,
     font,
+    junaAllThemes,
     ...
   }: let
     cfg = config.nati;
-    junaAllThemes = import "${inputs.juna}/themes" {inherit pkgs;};
-
     wrapLib = import ../../../lib/wrappers.nix {inherit pkgs lib;};
 
     allApps = import ../../../wrapped/all.nix {inherit pkgs lib inputs homePath font;};
@@ -80,6 +79,19 @@
     iconPackages = lib.unique (
       lib.mapAttrsToList (_: themeData: themeData.icon.package) junaAllThemes
     );
+
+    onSwitchScripts =
+      lib.mapAttrs'
+      (name: app: lib.nameValuePair name (pkgs.writeShellScript "nati-onswitch-${name}" app.onSwitch))
+      (lib.filterAttrs (_: app: app ? onSwitch) wantedApps);
+
+    onSwitchDir = pkgs.linkFarm "nati-onswitch" (
+      lib.mapAttrsToList (name: script: {
+        inherit name;
+        path = script;
+      })
+      onSwitchScripts
+    );
   in {
     options.nati.wantedApps = lib.mkOption {
       type = lib.types.listOf lib.types.str;
@@ -96,11 +108,12 @@
       [
         "d %h/.local/theme 0755 - - -"
         "L+ %h/.local/theme/manifest.json - - - - ${themeManifest}"
+        "L+ %h/.local/theme/onswitch - - - - ${onSwitchDir}"
       ]
       ++ lib.concatMap
       (name: allApps.${name}.tmpFilesRules or [])
       cfg.wantedApps;
 
-    config.environment.systemPackages = gtkPackages ++ iconPackages;
+    config.environment.systemPackages = gtkPackages ++ iconPackages ++ [pkgs.nordzy-cursor-theme];
   };
 }
