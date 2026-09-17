@@ -4,10 +4,9 @@
     lib,
     homePath,
     colorscheme,
+    junaAllThemes,
     ...
   }: let
-    junaAllThemes = import "${inputs.juna}/themes" {inherit pkgs;};
-
     themeSwitchT = ''
       _G.Juna = _G.Juna or {}
 

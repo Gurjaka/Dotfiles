@@ -317,4 +317,8 @@
       }
     '';
   };
+
+  onSwitch = ''
+    swaync-client -rs || true
+  '';
 }

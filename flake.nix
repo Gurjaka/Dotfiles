@@ -47,6 +47,11 @@
     #   inputs.nixpkgs.follows = "nixpkgs";
     # };
 
+    nati = {
+      url = "git+https://codeberg.org/gurjaka/nati";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     kabra = {
       url = "git+https://codeberg.org/gurjaka/kabra";
       inputs.nixpkgs.follows = "nixpkgs";

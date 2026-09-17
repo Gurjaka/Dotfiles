@@ -1,11 +1,10 @@
-{inputs, ...}: {
+{
   flake.nixosModules.starship = {
-    pkgs,
     lib,
     colorscheme,
+    junaAllThemes,
     ...
   }: let
-    junaAllThemes = import "${inputs.juna}/themes" {inherit pkgs;};
     junaTheme = junaAllThemes.${colorscheme};
   in {
     programs.starship = {

@@ -31,4 +31,8 @@
       theme[proc_box]    = "${palette.base15}"
     '';
   };
+
+  onSwitch = ''
+    pkill -USR2 -u "$(id -u)" -f btop 2>/dev/null;
+  '';
 }

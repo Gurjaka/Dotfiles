@@ -230,6 +230,26 @@
         "type": "github"
       }
     },
+    "nati": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1789668165,
+        "narHash": "sha256-wHNr9TrTqe/7Du9Cd0d/nc874a9xX6SwnNGNr3ow0bY=",
+        "ref": "refs/heads/main",
+        "rev": "b2abe863e6015318fed839050e31b3c3b00972cd",
+        "revCount": 3,
+        "type": "git",
+        "url": "https://codeberg.org/gurjaka/nati"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://codeberg.org/gurjaka/nati"
+      }
+    },
     "ndg": {
       "inputs": {
         "nixpkgs": [
@@ -361,6 +381,7 @@
         "juna": "juna",
         "kabra": "kabra",
         "mnw": "mnw",
+        "nati": "nati",
         "nixpkgs": "nixpkgs_2",
         "qtile-extras-flake": "qtile-extras-flake",
         "qtile-flake": "qtile-flake"

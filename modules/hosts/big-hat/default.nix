@@ -17,6 +17,7 @@
 
       shell = "fish";
       colorscheme = self.colorscheme;
+      junaAllThemes = import "${inputs.juna}/themes" {pkgs = inputs.nixpkgs.legacyPackages."x86_64-linux";};
     };
   in {
     nixosConfigurations.big-hat = inputs.nixpkgs.lib.nixosSystem {
