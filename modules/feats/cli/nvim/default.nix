@@ -8,7 +8,7 @@
     ...
   }: let
     themeSwitchT = ''
-      _G.Juna = _G.Juna or {}
+      _G.ThemeSwitcher = _G.ThemeSwitcher or {}
 
       local theme_table = {
         ${lib.concatStringsSep ",\n            "
@@ -32,7 +32,7 @@
         end
       end
 
-      function _G.Juna.reload()
+      function _G.ThemeSwitcher.reload(force)
         local f = io.open(theme_file, "r")
         if not f then return end
         local content = f:read("*l")
@@ -47,23 +47,46 @@
           if ok then
             vim.g.current_theme = new_theme
           else
-            vim.notify("Juna: Failed to set " .. nvim_name .. ": " .. err, vim.log.levels.ERROR)
+            vim.notify("ThemeSwitcher: Failed to set " .. nvim_name .. ": " .. err, vim.log.levels.ERROR)
           end
         end
       end
 
-      if _G.Juna.timer then
-        _G.Juna.timer:stop()
-        _G.Juna.timer:close()
+      if _G.ThemeSwitcher.fs_event then
+        _G.ThemeSwitcher.fs_event:stop()
+        _G.ThemeSwitcher.fs_event:close()
+        _G.ThemeSwitcher.fs_event = nil
       end
 
       local uv = vim.uv or vim.loop
-      _G.Juna.timer = uv.new_timer()
-      _G.Juna.timer:start(1000, 1000, vim.schedule_wrap(function()
-        _G.Juna.reload()
-      end))
+      _G.ThemeSwitcher.fs_event = uv.new_fs_event()
 
-      vim.api.nvim_create_user_command("ReloadTheme", _G.Juna.reload, {})
+      local function start_watcher()
+        if not _G.ThemeSwitcher.fs_event then return end
+
+        _G.ThemeSwitcher.fs_event:start(theme_file, { watch_entry = true }, function(err, filename, events)
+          if err then return end
+
+          -- Handle atomic writes/renames where the inode changes:
+          -- Re-start watcher to follow the new file path if renamed/unlinked
+          if events and (events.rename or events.change) then
+            _G.ThemeSwitcher.fs_event:stop()
+            vim.defer_fn(function()
+              start_watcher()
+            end, 20)
+          end
+
+          vim.schedule(function()
+            _G.ThemeSwitcher.reload()
+          end)
+        end)
+      end
+
+      start_watcher()
+
+      _G.ThemeSwitcher.reload()
+
+      vim.api.nvim_create_user_command("ReloadTheme", function() _G.Juna.reload(true) end, {})
     '';
 
     themeSettings = let
