@@ -60,22 +60,24 @@
       };
     };
   };
-in rec {
-  themed = true;
-  configFile = "alacritty.toml";
-  wrapper = pkgs: wrapLib:
-    wrapLib.wrapThemed {
-      name = "alacritty";
-      pkg = pkgs.alacritty;
-      bin = "alacritty";
-      configFlag = "--config-file";
-      configFile = configFile;
+in {
+  programs.nati.apps.alacritty = {
+    enable = true;
+    wrapper = pkgs: wrapLib:
+      wrapLib.wrapThemed {
+        name = "alacritty";
+        pkg = pkgs.alacritty;
+        bin = "alacritty";
+        configFlag = "--config-file";
+        configFile = "alacritty.toml";
+      };
+    templates = palette: {
+      "alacritty.toml".content =
+        toString (builtins.readFile
+          (settingsFormat.generate "alacritty.toml" (alacrittyToml palette)));
     };
-  templates = palette: {
-    "alacritty.toml" = toString (builtins.readFile (settingsFormat.generate configFile (alacrittyToml palette)));
+    onSwitch = ''
+      alacritty msg get-config
+    '';
   };
-
-  onSwitch = ''
-    alacritty msg get-config
-  '';
 }

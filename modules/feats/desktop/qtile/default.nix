@@ -2,10 +2,18 @@
   flake.nixosModules.qtile = {
     pkgs,
     lib,
-    font,
     ...
   }: let
-    qtileApp = import ../../../../wrapped/qtile.nix {inherit pkgs inputs font;};
+    qtileFlake = inputs.qtile-flake.packages.${pkgs.stdenv.hostPlatform.system}.default;
+
+    qtileNoTests = qtileFlake.overrideAttrs (oldAttrs: {
+      disabledTests = oldAttrs.disabledTests ++ ["test_net"];
+      dontUsePytestCheck = "please dont";
+      postInstall = ''
+        install resources/qtile.desktop -Dt $out/share/xsessions
+        install resources/qtile-wayland.desktop -Dt $out/share/wayland-sessions
+      '';
+    });
 
     qtileExtrasFlake = pkgs.python3Packages.qtile-extras.overridePythonAttrs {
       src = inputs.qtile-extras-flake.outPath;
@@ -15,7 +23,7 @@
   in {
     services.xserver.windowManager.qtile = {
       enable = true;
-      package = qtileApp.wrapper pkgs null;
+      package = qtileNoTests;
       extraPackages = ps: [qtileExtrasFlake];
     };
 

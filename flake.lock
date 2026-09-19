@@ -237,11 +237,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1789668165,
-        "narHash": "sha256-wHNr9TrTqe/7Du9Cd0d/nc874a9xX6SwnNGNr3ow0bY=",
+        "lastModified": 1789850993,
+        "narHash": "sha256-PhzeUnn5SSQ+Hr/HhIKSyNXH2vu4WQuWuk+D1Q6duzE=",
         "ref": "refs/heads/main",
-        "rev": "b2abe863e6015318fed839050e31b3c3b00972cd",
-        "revCount": 3,
+        "rev": "698d1425337e2ee7aec0dd19a6e1c50559a1e924",
+        "revCount": 6,
         "type": "git",
         "url": "https://codeberg.org/gurjaka/nati"
       },
