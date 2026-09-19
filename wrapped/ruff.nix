@@ -35,14 +35,16 @@
     };
   };
 in {
-  themed = false;
-  wrapper = pkgs: wrapLib:
-    wrapLib.wrap {
-      name = "ruff";
-      pkg = pkgs.ruff;
-      bin = "ruff";
-      configFlag = "config --config";
-      configFile = "ruff.toml";
-      configText = toString (settingsFormat.generate "ruff.toml" settings);
-    };
+  programs.nati.apps.ruff = {
+    enable = true;
+    wrapper = pkgs: wrapLib:
+      wrapLib.wrap {
+        name = "ruff";
+        pkg = pkgs.ruff;
+        bin = "ruff";
+        configFlag = "config --config";
+        configFile = "ruff.toml";
+        configText = toString (settingsFormat.generate "ruff.toml" settings);
+      };
+  };
 }

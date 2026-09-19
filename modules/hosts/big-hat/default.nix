@@ -18,6 +18,7 @@
       shell = "fish";
       colorscheme = self.colorscheme;
       junaAllThemes = import "${inputs.juna}/themes" {pkgs = inputs.nixpkgs.legacyPackages."x86_64-linux";};
+      wrapLib = inputs.nati.lib.wrappers;
     };
   in {
     nixosConfigurations.big-hat = inputs.nixpkgs.lib.nixosSystem {
@@ -59,6 +60,8 @@
         amd
         librewolf
         mime
+
+        inputs.nati.nixosModules.default
       ];
     };
   };

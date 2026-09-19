@@ -8,12 +8,24 @@
     config,
     pkgs,
     username,
-    colorscheme,
     ...
   }: {
     imports = [
       self.nixosModules.big-hat-hardware
       inputs.agenix.nixosModules.default
+      ../../../wrapped/foot.nix
+      ../../../wrapped/btop.nix
+      ../../../wrapped/fastfetch.nix
+      ../../../wrapped/foot.nix
+      ../../../wrapped/fuzzel.nix
+      ../../../wrapped/rmpc.nix
+      ../../../wrapped/qtile.nix
+      ../../../wrapped/swaync.nix
+      ../../../wrapped/vesktop.nix
+      ../../../wrapped/mpdris.nix
+      ../../../wrapped/ruff.nix
+      ../../../wrapped/librewolf.nix
+      ../../../wrapped/mangohud.nix
     ];
 
     boot.kernelPackages = lib.mkForce (
@@ -75,20 +87,20 @@
       ];
     };
 
-    nati.wantedApps = [
-      "btop"
-      "fastfetch"
-      "foot"
-      "fuzzel"
-      "rmpc"
-      "qtile"
-      "swaync"
-      "vesktop"
-      "mpdris"
-      "ruff"
-      "librewolf"
-      "mangohud"
-    ];
+    # nati.wantedApps = [
+    #   "btop"
+    #   "fastfetch"
+    #   "foot"
+    #   "fuzzel"
+    #   "rmpc"
+    #   "qtile"
+    #   "swaync"
+    #   "vesktop"
+    #   "mpdris"
+    #   "ruff"
+    #   "librewolf"
+    #   "mangohud"
+    # ];
 
     users.users.${username} = {
       isNormalUser = true;
@@ -137,8 +149,6 @@
         eza
         mpc
         playerctl
-
-        inputs.nati.packages.${pkgs.stdenv.hostPlatform.system}.default
       ];
     };
 
@@ -150,18 +160,6 @@
       monaspace
       maple-mono.NF
     ];
-
-    systemd.user.services.nati-boot = {
-      description = "Apply nati theme configuration on session startup";
-      wantedBy = ["graphical-session.target"];
-      after = ["graphical-session-pre.target"];
-
-      serviceConfig = {
-        Type = "oneshot";
-        RemainAfterExit = true;
-        ExecStart = "${inputs.nati.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/nati switch ${colorscheme}";
-      };
-    };
 
     system.stateVersion = "26.05";
   };
