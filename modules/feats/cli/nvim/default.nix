@@ -86,7 +86,7 @@
 
       _G.ThemeSwitcher.reload()
 
-      vim.api.nvim_create_user_command("ReloadTheme", function() _G.Juna.reload(true) end, {})
+      vim.api.nvim_create_user_command("ReloadTheme", function() _G.ThemeSwitcher.reload(true) end, {})
     '';
 
     themeSettings = let
@@ -98,6 +98,8 @@
       highlight Normal guibg=${currentTheme.colors.base00}
       highlight NormalFloat guibg=${currentTheme.colors.base01}
       highlight SignColumn guibg=${currentTheme.colors.base00}
+
+      ReloadTheme
     '';
 
     themePlugins = map (theme: theme.nvim.package) (builtins.attrValues junaAllThemes);
