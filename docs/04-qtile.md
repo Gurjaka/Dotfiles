@@ -1,17 +1,14 @@
 # Qtile Window Manager
 
-This document describes the Qtile window manager configuration, a dynamic tiling window manager written in Python. It has been extensively customized for optimal performance with Wayland and NixOS, integrating seamlessly with the Juna theming system to provide a consistent and dynamic visual experience.
-
----
+This document describes the Qtile window manager configuration, a dynamic tiling window manager written in Python. It has been extensively customized for optimal performance with Wayland and NixOS, integrating seamlessly with the Nati runtime theming system to provide a consistent and dynamic visual experience.
 
 ## Why Qtile?
 
 -   **Python-powered**: Easily extensible and customizable.
--   **Wayland backend**: Utilizes a modern Wayland backend built with a custom local Qtile development branch supporting native wlroots animations, offering smooth rendering, enhanced security, and improved input handling.
+-   **Wayland backend**: Built against the `github:gurjaka/qtile/animations-wlroots` branch with native wlroots animations, offering fluid rendering, enhanced security, and low latency.
 -   **Keyboard-centric**: Designed for complete keyboard control, promoting speed and focus.
 -   **Dynamic tiling**: Windows automatically arranged for maximum efficiency.
 
----
 ## Key Config Details
 
 ### Mod Key and Core Applications
@@ -25,32 +22,24 @@ This document describes the Qtile window manager configuration, a dynamic tiling
 
 ### Autostart Hooks
 
-On startup, the configuration launches essential services and utilities to ensure system readiness and smooth operation:
+On startup, the configuration imports environment variables and launches essential services:
 
--   `systemctl --user restart pipewire` — Audio server for sound management
--   `systemctl --user restart app-com.mitchellh.ghostty.service` — Ghostty terminal service
--   `blueman-applet` — Bluetooth tray applet for easy device control
--   `udiskie` — Automatic mounting for removable drives
--   `flameshot` — Screenshot tool ready to capture on demand
--   `focus-mode` — Custom script to minimize distractions and enhance productivity
--   `mpDris2` & `mpd-notify` — MPD integration for notifications and media controls
+-   `systemctl --user import-environment` & session binding
+-   `blueman-applet` — Bluetooth tray applet for device management
+-   `udiskie` — Automatic mounting daemon for removable media
+-   `flameshot` — Screenshot utility
+-   `mpDris2` & `mpd-notify` — MPD media player controls and track notifications
 
-**If running on Wayland:**
+**Wayland-specific services:**
 
--   `systemctl restart --user wlsunset.service` — Day/night light filter
--   `foot --server` — Start Foot terminal server for Wayland native terminal
--   `awww-daemon` & `wallrandom` — Wallpaper daemon and randomizer script
--   `swaync` — Notification daemon
-
-**If host is desktop:**
-
--   `firefox` — Launch browser
--   `discord --disable-gpu` — Start Discord with GPU acceleration disabled for stability
+-   `foot --server` — Wayland-native Foot terminal server
+-   `awww-daemon` & `wallrandom` — Animated wallpaper daemon and theme-synced wallpaper randomizer
+-   `swaync` — SwayNotificationCenter notification daemon
 
 ### Fullscreen Rules
+
 Certain applications like `flameshot` automatically open fullscreen to avoid interruptions.
 
----
 ## Keybindings Breakdown
 
 - Navigation: `mod + h/j/k/l` to move focus left/down/up/right.
@@ -61,7 +50,6 @@ Certain applications like `flameshot` automatically open fullscreen to avoid int
 - Spawn terminal, browser, launcher, file manager, editor, with easy combos.
 - Volume, brightness, media keys mapped for quick control.
 
----
 
 ## Groups & Workspaces
 
@@ -74,28 +62,22 @@ Certain applications like `flameshot` automatically open fullscreen to avoid int
 
 - Keybindings let you switch groups or move windows between them.
 
----
 ## Layouts
 
 -   **MonadTall** for tiling — clean and efficient vertical stacking.
 -   **Max** for fullscreen applications.
 
----
-
 ## Widgets & Bar
-
+ 
 - Stylish powerline decorations with custom colors matching the active theme.
 - Shows current group, layout, window name, search box, system tray, memory, battery (on laptop), volume, keyboard layout, and clock.
+- Dynamic theme loading: Qtile imports its palette from `$XDG_RUNTIME_DIR/nati/theme.py` via `theme_loader.py`. When `toggle-theme` runs, Nati executes `qtile cmd-obj -o cmd -f reload_config` to reload the bar and widget aesthetics instantly with zero restart.
 - Interactive logo that opens the NixOS Wiki on click.
-
----
 
 ## Mouse Controls
 
 - Drag floating windows with `mod + left-click` or resize with `mod + right-click`.
 - Note: `bring_front_click` is disabled to prevent accidental window raising on click. Bring window to front manually or with `mod + middle-click`.
-
----
 
 ## Additional Config
 
