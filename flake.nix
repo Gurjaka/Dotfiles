@@ -57,9 +57,8 @@
     inputs.flake-parts.lib.mkFlake {inherit inputs;} {
       systems = inputs.nixpkgs.lib.systems.flakeExposed;
 
-      imports = with inputs; [
-        home-manager.flakeModules.home-manager
-        (import-tree [./modules ./docs])
+      imports = [
+        (inputs.import-tree [./modules ./docs])
       ];
 
       flake.colorscheme = "nord";

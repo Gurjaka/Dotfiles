@@ -51,9 +51,13 @@ Here you’ll find my <strong>minimal</strong>, <strong>suckless</strong>, and <
 
 ## Theme & Philosophy
 
-This dotfiles collection combines aesthetics and functionality, powered by the [Juna theming system](https://codeberg.org/juna-lab/juna).
+This dotfiles collection combines aesthetics and functionality, powered by the [Nati theming engine](https://codeberg.org/gurjaka/nati) with palettes from [Juna](https://codeberg.org/Gurjaka/juna).
 
-> The visual style is inspired by the [Nord](https://www.nordtheme.com/) theme’s calm aesthetic (our default), and the Juna system enables dynamic theme switching across the entire system.
+> The visual style is inspired by the [Nord](https://www.nordtheme.com/) theme’s calm aesthetic (our default), and the Nati runtime engine enables dynamic, zero-rebuild theme switching across the entire system.
+
+<div align="center">
+  <img alt="Theme switching demo" src="assets/theme_switch.gif" width="700px">
+</div>
 
 **Core values:**
 
@@ -64,7 +68,7 @@ This dotfiles collection combines aesthetics and functionality, powered by the [
   Ensures fast startup times, responsive interactions, and streamlined workflows.
 
 - **Maintainability**
-  Modular, declarative, and reproducible through Nix and Home Manager.
+  Modular, declarative, and reproducible through native NixOS modules and declarative program wrappers.
 
 - **Wayland-first**
   Adopts Wayland, the modern Linux display protocol, for enhanced security, performance, and flexibility.
@@ -74,10 +78,10 @@ This dotfiles collection combines aesthetics and functionality, powered by the [
 
 Explore the following sections:
 
-- Qtile config and customizations
-- Neovim setup, plugins, and LSP details
-- Terminal and shell environment configs
-- Nix flakes, home-manager modules, and reproducibility
+- Qtile config and animations
+- Neovim setup, `mnw` packaging, and event-driven theming
+- Terminal and shell environment configs (Foot, Fish, Bash)
+- Nix flakes, native NixOS modules, program wrappers, and reproducibility
 - Utilities, scripts, and workflow tips
 
 ---

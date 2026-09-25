@@ -352,7 +352,6 @@ run_installed_system_installer() {
             read -r switch_now
             if [[ "$switch_now" =~ ^[Yy]$ ]]; then
                 sudo nixos-rebuild switch --flake ".#$hostname"
-                nix run home-manager -- switch --flake ".#$hostname"
                 success "Deployment finished!"
             fi
             ;;
@@ -376,7 +375,6 @@ run_installed_system_installer() {
             fi
 
             sudo nixos-rebuild switch --flake ".#$hostname"
-            nix run home-manager -- switch --flake ".#$hostname"
             success "Host '$hostname' applied successfully."
             ;;
         3)
@@ -430,12 +428,11 @@ let
 in {
   nixosConfigurations.big-hat = inputs.nixpkgs.lib.nixosSystem {
     specialArgs = hostSpec; # Passed down to all NixOS module inputs
-    modules = with self.nixosModules; [ ... ];
-  };
-  homeConfigurations.big-hat = inputs.home-manager.lib.homeManagerConfiguration {
-    extraSpecialArgs = hostSpec; # Passed down to all Home Manager module inputs
-    pkgs = inputs.nixpkgs.legacyPackages."x86_64-linux";
-    modules = with self.homeModules; [ ... ];
+    modules = with self.nixosModules; [
+      big-hat
+      # ... other modules and wrapped apps
+      inputs.nati.nixosModules.default
+    ];
   };
 }
 ```

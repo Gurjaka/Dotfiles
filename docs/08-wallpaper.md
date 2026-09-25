@@ -1,21 +1,18 @@
 # Wallpaper Integration
 
-This project integrates the Juna theming system for seamless management of wallpaper collections. Juna automatically couples various wallpaper sets with the active color scheme, providing a cohesive visual experience where wallpapers consistently complement the chosen system theme.
-
----
+This project integrates the **Nati theming system** for dynamic wallpaper management. Nati links curated wallpaper sets matched to each color scheme directly into the runtime environment, providing a cohesive aesthetic where wallpapers automatically complement the chosen system theme.
 
 ## Dynamic Wallpaper Switching (`wallrandom`)
 
-The `wallrandom` script dynamically selects and applies wallpapers based on the current Juna-managed theme, utilizing [`awww`](https://codeberg.org/LGFae/awww) for smooth, animated transitions during wallpaper changes.
+The `wallrandom` script dynamically selects and applies wallpapers based on the active theme, utilizing [`awww`](https://codeberg.org/LGFae/awww) for smooth, animated transitions.
 
-The script, located at `modules/feats/scripts/default.nix`, works as follows:
+The script is defined in [`modules/feats/scripts/_wallrandom.nix`](https://codeberg.org/Gurjaka/dotfiles/src/branch/main/modules/feats/scripts/_wallrandom.nix) and works as follows:
 
-*   Detects the current `colorscheme` as defined in `flake.nix`.
-*   Accesses wallpapers automatically set up by Juna in `~/.config/wallpapers/<current-theme>`.
-*   Picks a random wallpaper from the theme-matched folder.
-*   Applies it with a smooth `awww` transition.
-
----
+*   Accesses theme wallpapers provided at runtime in `$XDG_RUNTIME_DIR/nati/wallpapers/<current-theme>`.
+*   Picks a random wallpaper from the theme-matched directory (supporting `.jpg`, `.jpeg`, `.png`, `.webp`).
+*   Ensures the `awww-daemon` is active.
+*   Applies the image with a fluid 165 FPS animated transition (`--transition-type grow --transition-duration 1`).
+*   Triggered automatically upon theme switching via `toggle-theme`.
 
 ## Usage
 
@@ -25,4 +22,4 @@ Once `wallrandom` is in your `$PATH`, just run:
 wallrandom
 ```
 
-To instantly change the wallpaper, bind this script to a keyboard shortcut in your window manager. Additionally, running this script after a theme change will apply a new wallpaper that matches the updated aesthetic.
+You can bind this script to a keyboard shortcut in Qtile to cycle through wallpapers within the current theme palette on demand.
