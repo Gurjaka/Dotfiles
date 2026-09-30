@@ -182,11 +182,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1785420851,
-        "narHash": "sha256-opwZTG8Qd2pFLa0WAXf8NdReLSNHWG0aiF4nTtGULeA=",
+        "lastModified": 1790342217,
+        "narHash": "sha256-YgkDckfkdHkqoTPtsG+C4cOTQ6XodvRUxn4G5s0dmjg=",
         "ref": "refs/heads/main",
-        "rev": "b346b02e52d120832fe8e90339da2022844bacde",
-        "revCount": 21,
+        "rev": "168b46f0952f691d34bf587e1dd4bbb9aa3c3bec",
+        "revCount": 23,
         "type": "git",
         "url": "https://codeberg.org/gurjaka/kabra"
       },
@@ -217,11 +217,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1789850993,
-        "narHash": "sha256-PhzeUnn5SSQ+Hr/HhIKSyNXH2vu4WQuWuk+D1Q6duzE=",
+        "lastModified": 1790426974,
+        "narHash": "sha256-OOwsoBsE9dabh3lyi6TwlQOQK3Ssp6JZeo6M9Yh+tlI=",
         "ref": "refs/heads/main",
-        "rev": "698d1425337e2ee7aec0dd19a6e1c50559a1e924",
-        "revCount": 6,
+        "rev": "228058ede11e37c6f317ca13053829191a6f9ff8",
+        "revCount": 15,
         "type": "git",
         "url": "https://codeberg.org/gurjaka/nati"
       },
