@@ -9,6 +9,7 @@
     services.mpd = {
       enable = true;
       user = username;
+      startWhenNeeded = true;
       settings = {
         music_directory = mus;
         bind_to_address = "localhost";
@@ -20,5 +21,7 @@
         ];
       };
     };
+
+    systemd.services.mpd.environment.XDG_RUNTIME_DIR = "/run/user/1000";
   };
 }
