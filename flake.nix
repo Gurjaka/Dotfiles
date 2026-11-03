@@ -51,6 +51,11 @@
       url = "git+https://codeberg.org/gurjaka/kabra";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    parfait = {
+      url = "github:reizumii/parfait";
+      flake = false;
+    };
   };
 
   outputs = inputs:

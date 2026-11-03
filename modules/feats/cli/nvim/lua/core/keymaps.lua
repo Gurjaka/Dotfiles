@@ -118,6 +118,57 @@ local M = {}
 local kabra_job = nil
 local server_job = nil
 local out_dir = "/tmp/kabra-preview"
+local port = 7331
+
+local function pick_page(name)
+	local pages = vim.fn.globpath(out_dir, "**/*.html", false, true)
+	table.sort(pages)
+	local function rel(p)
+		return p:sub(#out_dir + 2)
+	end
+	for _, p in ipairs(pages) do
+		if vim.fn.fnamemodify(p, ":t:r") == name then
+			return rel(p)
+		end
+	end
+	return pages[1] and rel(pages[1]) or nil
+end
+
+local function port_open(cb)
+	local tcp = vim.uv.new_tcp()
+	tcp:connect("127.0.0.1", port, function(err)
+		tcp:close()
+		cb(err == nil)
+	end)
+end
+
+local function open_when_ready(name, tries)
+	local page = pick_page(name)
+	if not page then
+		if tries > 0 then
+			vim.defer_fn(function()
+				open_when_ready(name, tries - 1)
+			end, 200)
+		else
+			vim.notify("Kabra produced no HTML files", vim.log.levels.WARN)
+		end
+		return
+	end
+
+	port_open(function(ok)
+		vim.schedule(function()
+			if ok then
+				vim.system({ "xdg-open", ("http://localhost:%d/%s"):format(port, page) })
+			elseif tries > 0 then
+				vim.defer_fn(function()
+					open_when_ready(name, tries - 1)
+				end, 200)
+			else
+				vim.notify("live-server never started on port " .. port, vim.log.levels.ERROR)
+			end
+		end)
+	end)
+end
 
 function M.start()
 	if kabra_job or server_job then
@@ -125,19 +176,21 @@ function M.start()
 		return
 	end
 
+	local name = vim.fn.expand("%:t:r")
+
+	-- clear stale pages from previous sessions
+	vim.fn.delete(out_dir, "rf")
 	vim.fn.mkdir(out_dir, "p")
 
-	kabra_job = vim.fn.jobstart({ "kabra", "--assets=./assets/", "--src=./", "--out=" .. out_dir, "--watch" }, {
-		detach = false,
-	})
+	local cmd = { "kabra", "--src=./", "--out=" .. out_dir, "--watch" }
+	if vim.fn.isdirectory("./assets") == 1 then
+		table.insert(cmd, 2, "--assets=./assets/")
+	end
+	kabra_job = vim.fn.jobstart(cmd, { detach = false })
 
-	server_job = vim.fn.jobstart({ "live-server", out_dir, "--port=7331", "--hard" }, {
-		detach = false,
-	})
+	server_job = vim.fn.jobstart({ "live-server", out_dir, "--port=" .. port, "--hard" }, { detach = false })
 
-	vim.defer_fn(function()
-		vim.system({ "xdg-open", "http://localhost:7331" })
-	end, 500)
+	open_when_ready(name, 15)
 end
 
 function M.stop()

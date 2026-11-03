@@ -36,15 +36,13 @@
   };
 in {
   programs.nati.apps.ruff = {
-    enable = true;
+    enable = false;
     wrapper = pkgs: wrapLib:
-      wrapLib.wrap {
+      wrapLib.wrapFlags {
         name = "ruff";
         pkg = pkgs.ruff;
         bin = "ruff";
-        configFlag = "config --config";
-        configFile = "ruff.toml";
-        configText = toString (settingsFormat.generate "ruff.toml" settings);
+        flags = "--config ${settingsFormat.generate "ruff.toml" settings}";
       };
   };
 }
