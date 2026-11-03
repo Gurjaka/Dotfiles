@@ -3,7 +3,7 @@
     enable = true;
     installViaNati = false;
     templates = palette: {
-      "librewolf-custom.css" = {
+      "custom.css" = {
         content = ''
           :root {
             --pf-accent-color: ${palette.base09};

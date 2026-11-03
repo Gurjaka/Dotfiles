@@ -4,7 +4,6 @@
       pkgs,
       flakePath,
       homePath,
-      hostname,
       ...
     }: {
       programs.bash = {
@@ -21,7 +20,6 @@
           garbage = "nh clean all";
           ufda = "echo 'use flake' | tee .envrc && direnv allow";
           md = "mkdir";
-          hs = "nh home switch ${flakePath} -c ${hostname}";
           rm = "rm -i --preserve-root";
           cp = "cp -i";
           mv = "mv -i";

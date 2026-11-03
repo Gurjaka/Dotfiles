@@ -1,4 +1,4 @@
-{
+{inputs, ...}: {
   flake.nixosModules.librewolf = {
     pkgs,
     lib,
@@ -37,22 +37,22 @@
       "privacy.sanitize.sanitizeOnShutdown" = false;
       "svg.context-properties.content.enabled" = true;
       "parfait.animations.enabled" = true;
-      "parfait.blur.enabled" = false;
+      "parfait.blur.enabled" = true;
       "parfait.theme.roundness.preset" = 0;
-      "parfait.window.borderless" = false;
+      "parfait.window.borderless" = true;
       "parfait.bg.accent-color" = false;
       "parfait.bg.contrast" = 2;
       "parfait.bg.gradient" = false;
       "parfait.bg.opacity" = 4;
       "parfait.bg.transparent" = false;
-      "parfait.tabs.groups.color" = false;
+      "parfait.tabs.groups.color" = true;
       "parfait.sidebar.width.preset" = 2;
       "parfait.toolbar.sidebar-gutter" = true;
       "parfait.toolbar.unified-sidebar" = true;
       "parfait.traffic-lights.enabled" = false;
       "parfait.traffic-lights.mono" = false;
-      "parfait.urlbar.url.center" = false;
-      "parfait.urlbar.results.compact" = false;
+      "parfait.urlbar.url.center" = true;
+      "parfait.urlbar.results.compact" = true;
       "parfait.urlbar.search-mode.glow" = true;
       "parfait.new-tab.logo" = 1;
       "parfait.new-tab.bg.pattern" = false;
@@ -128,15 +128,18 @@
 
     environment.etc."librewolf/policies/policies.json".source = policiesFile;
 
-    systemd.user.tmpfiles.rules = [
-      "d %h/.librewolf/gurami/chrome 0755 default users -"
-      "d %h/.librewolf/gurami/chrome/parfait 0755 default users -"
-      "L+ %h/.librewolf/default/chrome/userChrome.css - - - - ${./parfait/userChrome.css}"
-      "L+ %h/.librewolf/default/chrome/userContent.css - - - - ${./parfait/userContent.css}"
-      "L+ %h/.librewolf/default/chrome/parfait/parfait.css - - - - ${./parfait/parfait/parfait.css}"
-      "L+ %h/.librewolf/default/chrome/parfait/page.css - - - - ${./parfait/parfait/pages.css}"
-      "L+ %h/.librewolf/default/chrome/parfait/components - - - - ${./parfait/parfait/components}"
-      "L+ %h/.librewolf/default/chrome/parfait/icons - - - - ${./parfait/parfait/icons}"
+    systemd.user.tmpfiles.rules = let
+      parfait = inputs.parfait;
+      profile = "%h/.librewolf/default";
+    in [
+      "d ${profile}/chrome 0755 - - -"
+      "d ${profile}/chrome/parfait 0755 - - -"
+      "L+ ${profile}/chrome/userChrome.css - - - - ${parfait}/userChrome.css"
+      "L+ ${profile}/chrome/userContent.css - - - - ${parfait}/userContent.css"
+      "L+ ${profile}/chrome/parfait/parfait.css - - - - ${parfait}/parfait/parfait.css"
+      "L+ ${profile}/chrome/parfait/page.css - - - - ${parfait}/parfait/pages.css"
+      "L+ ${profile}/chrome/parfait/components - - - - ${parfait}/parfait/components"
+      "L+ ${profile}/chrome/parfait/icons - - - - ${parfait}/parfait/icons"
       "L+ %h/.librewolf/librewolf.overrides.cfg - - - - ${overridesFile}"
     ];
   };

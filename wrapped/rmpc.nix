@@ -30,7 +30,7 @@
               browser_song_sort: [Disc, Track, Artist, Title],
               directories_sort: SortFormat(group_by_type: true, reverse: false),
               album_art: (
-                  method: Disabled,
+                  method: Auto,
                   max_size_px: (width: 1200, height: 1200),
                   disabled_protocols: ["http://", "https://"],
                   vertical_align: Center,

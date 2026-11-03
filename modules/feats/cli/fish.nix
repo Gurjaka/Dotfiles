@@ -1,10 +1,6 @@
 {
   flake.
-    nixosModules.fish = {
-    hostname,
-    flakePath,
-    ...
-  }: {
+    nixosModules.fish = {flakePath, ...}: {
     programs.fish = {
       enable = true;
 
@@ -35,7 +31,6 @@
         "garbage" = "nh clean all";
         "gbf" = "nix-store --gc --print-dead";
         "md" = "mkdir -p";
-        "hs" = "nh home switch ${flakePath} -c ${hostname}";
         "rm" = "rm -i --preserve-root";
         "cp" = "cp -i";
         "mv" = "mv -i";
