@@ -91,8 +91,6 @@
       };
     };
 
-    security.acme.acceptTerms = true;
-
     services = {
       tailscale = {
         enable = true;
@@ -347,8 +345,6 @@
         virtualHosts = {
           "gurjaka.dev".root = "/data/website";
           ${srv.DOMAIN} = {
-            forceSSL = true;
-            enableACME = true;
             extraConfig = ''
               client_max_body_size 512M;
             '';
@@ -359,13 +355,9 @@
           "vt-notes.gurjaka.dev".root = "/data/vt-notes";
           "nati.gurjaka.dev".root = "/data/nati-web";
           "dash.gurjaka.dev" = {
-            forceSSL = true;
-            enableACME = true;
             locations."/".proxyPass = "http://127.0.0.1:8082";
           };
           "photos.gurjaka.dev" = {
-            forceSSL = true;
-            enableACME = true;
             locations."/".proxyPass = "http://localhost:2283";
           };
         };
