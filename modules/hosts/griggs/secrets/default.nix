@@ -30,6 +30,18 @@
         file = ./forgejo-runner.age;
         mode = "0440";
       };
+      codeberg-runner = {
+        file = ./codeberg-runner.age;
+        mode = "0440";
+      };
+      kavita-token = {
+        file = ./kavita-token.age;
+        mode = "0440";
+      };
+      devoc-env = {
+        file = ./devoc-env.age;
+        mode = "0440";
+      };
     };
   };
 }

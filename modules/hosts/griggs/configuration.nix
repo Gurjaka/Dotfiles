@@ -10,6 +10,23 @@
     ...
   }: let
     dataPath = "/data";
+    voiceBase = "https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten/medium";
+    voice = pkgs.linkFarm "piper-voice-thorsten" [
+      {
+        name = "de_DE-thorsten-medium.onnx";
+        path = pkgs.fetchurl {
+          url = "${voiceBase}/de_DE-thorsten-medium.onnx";
+          hash = "sha256-fmR2LY5RGLtXjy7qYgfho1qODDBZUBC2ZvmD/Ie7eBk=";
+        };
+      }
+      {
+        name = "de_DE-thorsten-medium.onnx.json";
+        path = pkgs.fetchurl {
+          url = "${voiceBase}/de_DE-thorsten-medium.onnx.json";
+          hash = "sha256-l0re55BTOtsnOhrIj0kCfSobjw8s9JBZVKR5HnkmToU=";
+        };
+      }
+    ];
   in {
     imports = [
       self.nixosModules.griggs-hardware
@@ -21,8 +38,14 @@
 
     networking = {
       hostName = "griggs";
-      networkmanager.enable = true;
+      networkmanager = {
+        enable = true;
+        insertNameservers = config.networking.nameservers;
+      };
       nameservers = ["1.1.1.1" "1.0.0.1"];
+      enableIPv6 = false;
+
+      resolvconf.enable = true;
 
       firewall = {
         enable = true;
@@ -71,7 +94,12 @@
     security.acme.acceptTerms = true;
 
     services = {
-      tailscale.enable = true;
+      tailscale = {
+        enable = true;
+        extraSetFlags = [
+          "--accept-dns=false"
+        ];
+      };
 
       thermald.enable = true;
 
@@ -287,27 +315,29 @@
 
       gitea-actions-runner = {
         package = pkgs.forgejo-runner;
-        instances.default = {
-          enable = true;
-          name = "griggs-runner";
-          url = "http://127.0.0.1:3000";
-          tokenFile = config.age.secrets.forgejo-runner.path;
-          labels = [
-            "native:host"
-          ];
-          settings.container.network = "host";
+        instances = {
+          default = {
+            enable = true;
+            name = "griggs-runner";
+            url = "http://127.0.0.1:3000";
+            tokenFile = config.age.secrets.forgejo-runner.path;
+            labels = [
+              "native:host"
+            ];
+            settings.container.network = "host";
 
-          hostPackages = with pkgs; [
-            bash
-            coreutils
-            curl
-            gawk
-            gitMinimal
-            gnused
-            nodejs
-            wget
-            nix
-          ];
+            hostPackages = with pkgs; [
+              bash
+              coreutils
+              curl
+              gawk
+              gitMinimal
+              gnused
+              nodejs
+              wget
+              nix
+            ];
+          };
         };
       };
 
@@ -327,6 +357,8 @@
           };
           "dotfiles.gurjaka.dev".root = "/data/dotfiles-web";
           "kabra.gurjaka.dev".root = "/data/kabra-web";
+          "vt-notes.gurjaka.dev".root = "/data/vt-notes";
+          "nati.gurjaka.dev".root = "/data/nati-web";
           "dash.gurjaka.dev" = {
             forceSSL = true;
             enableACME = true;
@@ -369,8 +401,10 @@
       cloudflared = {
         enable = true;
         tunnels = {
-          "8746835b-2020-4a00-939b-490ded218825" = {
+          "a7ba0275-f276-43f2-9f27-45dfc881ad05" = {
             credentialsFile = config.age.secrets.cloudflare-tunnel.path;
+            protocol = "quic";
+            edgeIPVersion = "4";
 
             ingress = {
               "dash.gurjaka.dev" = "http://localhost:8082";
@@ -379,7 +413,10 @@
               "www.gurjaka.dev" = "http://localhost:80";
               "dotfiles.gurjaka.dev" = "http://localhost:80";
               "kabra.gurjaka.dev" = "http://localhost:80";
+              "vt-notes.gurjaka.dev" = "http://localhost:80";
+              "nati.gurjaka.dev" = "http://localhost:80";
               "photos.gurjaka.dev" = "http://localhost:2283";
+              "devoc.gurjaka.dev" = "http://localhost:8083";
             };
 
             default = "http_status:404";
@@ -427,7 +464,43 @@
       }"
     ];
 
+    systemd.paths.devoc-restart = {
+      wantedBy = ["multi-user.target"];
+      pathConfig.PathChanged = "/data/devoc/.deployed";
+    };
+
     systemd.services = {
+      devoc = {
+        wantedBy = ["multi-user.target"];
+        after = ["network-online.target"];
+        wants = ["network-online.target"];
+        unitConfig.ConditionPathExists = "/data/devoc/server.js";
+        path = [pkgs.piper-tts];
+        environment = {
+          HOST = "127.0.0.1";
+          PORT = "8083";
+          GEMINI_MODEL = "gemini-3.5-flash-lite";
+          PIPER_MODEL = "${voice}/de_DE-thorsten-medium.onnx";
+          TTS_CACHE_DIR = "/var/cache/devoc";
+        };
+        serviceConfig = {
+          ExecStart = "${pkgs.nodejs}/bin/node /data/devoc/server.js";
+          EnvironmentFile = config.age.secrets.devoc-env.path;
+          DynamicUser = true;
+          CacheDirectory = "devoc";
+          Restart = "on-failure";
+          NoNewPrivileges = true;
+          ProtectSystem = "strict";
+          ProtectHome = true;
+          PrivateTmp = true;
+        };
+      };
+
+      devoc-restart = {
+        serviceConfig.Type = "oneshot";
+        script = "${config.systemd.package}/bin/systemctl try-restart devoc.service";
+      };
+
       cloudflared-dns-routes = {
         description = "Setup Cloudflare Tunnel DNS Routes Dynamically";
         after = ["network-online.target" "cloudflared.service"];
@@ -447,7 +520,7 @@
           # No more escaping backslashes needed!
           ExecStart = let
             cf = "${pkgs.cloudflared}/bin/cloudflared";
-            tunnelUUID = "8746835b-2020-4a00-939b-490ded218825";
+            tunnelUUID = "a7ba0275-f276-43f2-9f27-45dfc881ad05";
             domains = builtins.attrNames config.services.cloudflared.tunnels."${tunnelUUID}".ingress;
             domainList = builtins.concatStringsSep " " domains;
           in
@@ -473,14 +546,15 @@
 
         # Add these lines to lift strict systemd execution sandboxing
         CapabilityBoundingSet = ["CAP_NET_RAW" "CAP_NET_BIND_SERVICE"];
-        ProtectSystem = "unprotected";
+        ProtectSystem = "no";
         ProtectHome = "false";
         PrivateTmp = false;
         UMask = "0022";
       };
-      "cloudflared-tunnel-8746835b-2020-4a00-939b-490ded218825".environment.TUNNEL_TRANSPORT_PROTOCOL = "http2";
 
       gitea-runner-default.serviceConfig.ReadWritePaths = [
+        "/data/dotfiles-web"
+        "/data/devoc"
         "/data/website"
       ];
 

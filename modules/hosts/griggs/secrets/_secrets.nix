@@ -16,7 +16,9 @@ in {
   "navidrome.age".publicKeys = users ++ systems;
   "forgejo.age".publicKeys = users ++ systems;
   "filebrowser.age".publicKeys = users ++ systems;
-  "asklaw.age".publicKeys = users ++ systems;
   "gemini_api.age".publicKeys = users ++ systems;
   "griggs_discord_token.age".publicKeys = users ++ systems;
+  "kavita-token.age".publicKeys = users ++ systems;
+  "devoc-env.age".publicKeys = users ++ systems;
+  "codeberg-runner.age".publicKeys = users ++ systems;
 }
