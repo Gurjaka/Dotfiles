@@ -313,32 +313,31 @@
         ];
       };
 
-      gitea-actions-runner = {
-        package = pkgs.forgejo-runner;
-        instances = {
-          default = {
-            enable = true;
-            name = "griggs-runner";
-            url = "http://127.0.0.1:3000";
-            tokenFile = config.age.secrets.forgejo-runner.path;
-            labels = [
-              "native:host"
-            ];
-            settings.container.network = "host";
+      forgejo-runner.instances.default = {
+        enable = true;
 
-            hostPackages = with pkgs; [
-              bash
-              coreutils
-              curl
-              gawk
-              gitMinimal
-              gnused
-              nodejs
-              wget
-              nix
-            ];
+        settings = {
+          runner.labels = ["native:host"];
+
+          server.connections.griggs-runner = {
+            url = "http://127.0.0.1:3000";
+            uuid = "a12bce98-68c2-4437-b012-99f8add5f41e";
           };
         };
+
+        secrets.server.connections.griggs-runner.token_url =
+          config.age.secrets.forgejo-runner.path;
+
+        hostPackages = with pkgs; [
+          bash
+          coreutils
+          curl
+          gawk
+          gnused
+          nodejs
+          wget
+          nix
+        ];
       };
 
       nginx = let
@@ -540,11 +539,10 @@
         };
       };
 
-      gitea-runner-default.serviceConfig = {
+      forgejo-runner-default.serviceConfig = {
         PrivateNetwork = false;
         RestrictAddressFamilies = ["AF_INET" "AF_INET6" "AF_UNIX" "AF_NETLINK"];
 
-        # Add these lines to lift strict systemd execution sandboxing
         CapabilityBoundingSet = ["CAP_NET_RAW" "CAP_NET_BIND_SERVICE"];
         ProtectSystem = "no";
         ProtectHome = "false";
@@ -552,11 +550,7 @@
         UMask = "0022";
       };
 
-      gitea-runner-default.serviceConfig.ReadWritePaths = [
-        "/data/dotfiles-web"
-        "/data/devoc"
-        "/data/website"
-      ];
+      forgejo-runner-default.serviceConfig.ReadWritePaths = ["/data"];
 
       forgejo.preStart = let
         adminCmd = "${lib.getExe config.services.forgejo.package} admin user";
