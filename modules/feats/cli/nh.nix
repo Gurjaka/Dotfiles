@@ -1,13 +1,11 @@
-{
-  flake.nixosModules.nh = {flakePath, ...}: {
-    programs.nh = {
+{flakePath, ...}: {
+  programs.nh = {
+    enable = true;
+    flake = flakePath;
+    clean = {
       enable = true;
-      flake = flakePath;
-      clean = {
-        enable = true;
-        dates = "weekly";
-        extraArgs = "--keep 3 --keep-since 3d";
-      };
+      dates = "weekly";
+      extraArgs = "--keep 3 --keep-since 3d";
     };
   };
 }

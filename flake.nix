@@ -6,10 +6,6 @@
 
     cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
 
-    flake-parts.url = "github:hercules-ci/flake-parts";
-
-    import-tree.url = "github:vic/import-tree";
-
     agenix = {
       url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -48,14 +44,18 @@
     };
   };
 
-  outputs = inputs:
-    inputs.flake-parts.lib.mkFlake {inherit inputs;} {
-      systems = inputs.nixpkgs.lib.systems.flakeExposed;
-
-      imports = [
-        (inputs.import-tree [./modules ./docs])
-      ];
-
-      flake.colorscheme = "nord";
+  outputs = inputs @ {nixpkgs, ...}: let
+    duke = import ./lib.nix {
+      inherit nixpkgs;
+      lib = nixpkgs.lib;
     };
+  in {
+    formatter = duke.forAllSystems (pkgs: pkgs.alejandra);
+
+    nixosConfigurations = {
+      big-hat = import ./modules/hosts/big-hat/default.nix {inherit inputs duke;};
+      griggs = import ./modules/hosts/griggs/default.nix {inherit inputs duke;};
+      solaire = import ./modules/hosts/solaire/default.nix {inherit inputs duke;};
+    };
+  };
 }
