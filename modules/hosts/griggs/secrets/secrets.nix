@@ -21,4 +21,6 @@ in {
   "kavita-token.age".publicKeys = users ++ systems;
   "devoc-env.age".publicKeys = users ++ systems;
   "codeberg-runner.age".publicKeys = users ++ systems;
+  "tg-token-rebase.age".publicKeys = users ++ systems;
+  "tg-chat-rebase.age".publicKeys = users ++ systems;
 }
