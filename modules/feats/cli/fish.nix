@@ -1,4 +1,8 @@
-{flakePath, ...}: {
+{
+  flakePath,
+  config,
+  ...
+}: {
   programs.fish = {
     enable = true;
 
@@ -52,38 +56,54 @@
     };
 
     interactiveShellInit = ''
-      set -g fish_greeting ""
+        set -g fish_greeting ""
 
-      function ufda
-        echo 'use flake' > .envrc
-        echo '.envrc' >> .git/info/exclude
-        direnv allow
-      end
+        function ufda
+          echo 'use flake' > .envrc
+          echo '.envrc' >> .git/info/exclude
+          direnv allow
+        end
 
-      function mkcd
-        mkdir -p $argv[1] && cd $argv[1]
-      end
+        function mkcd
+          mkdir -p $argv[1] && cd $argv[1]
+        end
 
-      function please
-        eval command sudo $history[1]
-      end
+        function please
+          eval command sudo $history[1]
+        end
 
-      function showalias
-        echo -e "\n\033[1;34m───────────[ Your Aliases ]───────────\033[0m\n"
+        function showalias
+          echo -e "\n\033[1;34m───────────[ Your Aliases ]───────────\033[0m\n"
 
-        alias | while read -l line
-          set -l parts (string split -m 2 ' ' $line)
-          if test (count $parts) -ge 3
-            set -l name $parts[2]
-            set -l value $parts[3]
+          alias | while read -l line
+            set -l parts (string split -m 2 ' ' $line)
+            if test (count $parts) -ge 3
+              set -l name $parts[2]
+              set -l value $parts[3]
 
-            set value (string trim -c "'" $value)
+              set value (string trim -c "'" $value)
 
-            printf " \033[1;36m%-20s\033[0m → \033[0;37m%s\033[0m\n" $name $value
+              printf " \033[1;36m%-20s\033[0m → \033[0;37m%s\033[0m\n" $name $value
+            end
+          end | sort
+
+          echo -e "\n\033[1;34m──────────────────────────────────────\033[0m\n"
+        end
+
+      function tg --description "Send a Telegram notification"
+          set -l token (cat ${config.age.secrets.tg-token-rebase.path})
+          set -l chat (cat ${config.age.secrets.tg-chat-rebase.path})
+
+          if test (count $argv) -gt 0
+              set msg (string join " " $argv)
+          else
+              set msg (cat)
           end
-        end | sort
 
-        echo -e "\n\033[1;34m──────────────────────────────────────\033[0m\n"
+          curl -s -X POST "https://api.telegram.org/bot$token/sendMessage" \
+              --data-urlencode "chat_id=$chat" \
+              --data-urlencode "text=$msg" \
+              -o /dev/null
       end
     '';
   };
