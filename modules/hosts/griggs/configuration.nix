@@ -456,114 +456,170 @@ in {
     pathConfig.PathChanged = "/data/devoc/.deployed";
   };
 
-  systemd.services = {
-    devoc = {
-      wantedBy = ["multi-user.target"];
-      after = ["network-online.target"];
-      wants = ["network-online.target"];
-      unitConfig.ConditionPathExists = "/data/devoc/server.js";
-      path = [pkgs.piper-tts];
-      environment = {
-        HOST = "127.0.0.1";
-        PORT = "8083";
-        GEMINI_MODEL = "gemini-3.5-flash-lite";
-        PIPER_MODEL = "${voice}/de_DE-thorsten-medium.onnx";
-        TTS_CACHE_DIR = "/var/cache/devoc";
+  systemd = {
+    user = {
+      services = {
+        qtile-rebase = let
+          tg = pkgs.writeShellApplication {
+            name = "tg";
+            runtimeInputs = [pkgs.curl];
+            text = ''
+              token=$(<${config.age.secrets.tg-token-rebase.path})
+              chat=$(<${config.age.secrets.tg-chat-rebase.path})
+
+              if [ $# -gt 0 ]; then
+                msg="$*"
+              else
+                msg=$(cat)
+              fi
+
+              curl -s -X POST "https://api.telegram.org/bot$token/sendMessage" \
+                --data-urlencode "chat_id=$chat" \
+                --data-urlencode "text=$msg" \
+                -o /dev/null
+            '';
+          };
+
+          rebase = pkgs.writeShellApplication {
+            name = "qtile-rebase";
+            runtimeInputs = [pkgs.git pkgs.openssh tg];
+            text = ''
+              branch=animations-wlroots
+
+              workdir=$(mktemp -d)
+              trap 'rm -rf "$workdir"' EXIT
+              cd "$workdir"
+
+              git clone ssh://git@codeberg.org/Gurjaka/qtile.git || {
+                tg "qtile rebase: clone failed"; exit 1
+              }
+              cd qtile
+
+              git checkout "$branch" || {
+                tg "$branch branch can not be found"; exit 1
+              }
+
+              git remote add upstream https://github.com/qtile/qtile.git
+
+              git pull --rebase upstream master || {
+                tg "rebase of $branch onto upstream/master failed"; exit 1
+              }
+
+              git push --force-with-lease origin "$branch" || {
+                tg "push of $branch failed"; exit 1
+              }
+
+              tg "$branch rebased and pushed"
+            '';
+          };
+        in {
+          description = "Rebase our fork of qtile with animations branch";
+          serviceConfig = {
+            Type = "oneshot";
+            ExecStart = "${rebase}/bin/qtile-rebase";
+          };
+        };
       };
-      serviceConfig = {
-        ExecStart = "${pkgs.nodejs}/bin/node /data/devoc/server.js";
-        EnvironmentFile = config.age.secrets.devoc-env.path;
-        DynamicUser = true;
-        CacheDirectory = "devoc";
-        Restart = "on-failure";
-        NoNewPrivileges = true;
-        ProtectSystem = "strict";
-        ProtectHome = true;
-        PrivateTmp = true;
+      timers.qtile-rebase = {
+        description = "Run daily-job every day";
+        wantedBy = ["timers.target"];
+        timerConfig = {
+          OnCalendar = "daily";
+          Persistent = true;
+          RandomizedDelaySec = "5m";
+        };
       };
     };
-
-    devoc-restart = {
-      serviceConfig.Type = "oneshot";
-      script = "${config.systemd.package}/bin/systemctl try-restart devoc.service";
-    };
-
-    cloudflared-dns-routes = {
-      description = "Setup Cloudflare Tunnel DNS Routes Dynamically";
-      after = ["network-online.target" "cloudflared.service"];
-      wants = ["network-online.target"];
-      requires = ["network-online.target"];
-      wantedBy = ["multi-user.target"];
-
-      serviceConfig = {
-        Type = "oneshot";
-        RemainAfterExit = true;
-
-        Environment = [
-          "TUNNEL_ORIGIN_CERT=${config.age.secrets.cert-pem.path}"
-        ];
-
-        # We use a double-single-quote (''') Nix multiline block to write completely clean bash code.
-        # No more escaping backslashes needed!
-        ExecStart = let
-          cf = "${pkgs.cloudflared}/bin/cloudflared";
-          tunnelUUID = "a7ba0275-f276-43f2-9f27-45dfc881ad05";
-          domains = builtins.attrNames config.services.cloudflared.tunnels."${tunnelUUID}".ingress;
-          domainList = builtins.concatStringsSep " " domains;
-        in
-          "${pkgs.bash}/bin/bash -c "
-          + builtins.toJSON ''
-            echo "Waiting up to 10 seconds for stable route connectivity..."
-            for i in {1..10}; do
-              if ping -c 1 -w 1 1.1.1.1 &>/dev/null; then break; fi
-              sleep 1
-            done
-
-            for domain in ${domainList}; do
-              echo "Routing $domain..."
-              ${cf} tunnel route dns ${tunnelUUID} "$domain" || true
-            done
-          '';
+    services = {
+      devoc = {
+        wantedBy = ["multi-user.target"];
+        after = ["network-online.target"];
+        wants = ["network-online.target"];
+        unitConfig.ConditionPathExists = "/data/devoc/server.js";
+        path = [pkgs.piper-tts];
+        environment = {
+          HOST = "127.0.0.1";
+          PORT = "8083";
+          GEMINI_MODEL = "gemini-3.5-flash-lite";
+          PIPER_MODEL = "${voice}/de_DE-thorsten-medium.onnx";
+          TTS_CACHE_DIR = "/var/cache/devoc";
+        };
+        serviceConfig = {
+          ExecStart = "${pkgs.nodejs}/bin/node /data/devoc/server.js";
+          EnvironmentFile = config.age.secrets.devoc-env.path;
+          DynamicUser = true;
+          CacheDirectory = "devoc";
+          Restart = "on-failure";
+          NoNewPrivileges = true;
+          ProtectSystem = "strict";
+          ProtectHome = true;
+          PrivateTmp = true;
+        };
       };
+
+      devoc-restart = {
+        serviceConfig.Type = "oneshot";
+        script = "${config.systemd.package}/bin/systemctl try-restart devoc.service";
+      };
+
+      cloudflared-dns-routes = {
+        description = "Setup Cloudflare Tunnel DNS Routes Dynamically";
+        after = ["network-online.target" "cloudflared.service"];
+        wants = ["network-online.target"];
+        requires = ["network-online.target"];
+        wantedBy = ["multi-user.target"];
+
+        serviceConfig = {
+          Type = "oneshot";
+          RemainAfterExit = true;
+
+          Environment = [
+            "TUNNEL_ORIGIN_CERT=${config.age.secrets.cert-pem.path}"
+          ];
+
+          ExecStart = let
+            cf = "${pkgs.cloudflared}/bin/cloudflared";
+            tunnelUUID = "a7ba0275-f276-43f2-9f27-45dfc881ad05";
+            domains = builtins.attrNames config.services.cloudflared.tunnels."${tunnelUUID}".ingress;
+            domainList = builtins.concatStringsSep " " domains;
+          in
+            "${pkgs.bash}/bin/bash -c "
+            + builtins.toJSON ''
+              echo "Waiting up to 10 seconds for stable route connectivity..."
+              for i in {1..10}; do
+                if ping -c 1 -w 1 1.1.1.1 &>/dev/null; then break; fi
+                sleep 1
+              done
+
+              for domain in ${domainList}; do
+                echo "Routing $domain..."
+                ${cf} tunnel route dns ${tunnelUUID} "$domain" || true
+              done
+            '';
+        };
+      };
+
+      forgejo-runner-default.serviceConfig = {
+        PrivateNetwork = false;
+        RestrictAddressFamilies = ["AF_INET" "AF_INET6" "AF_UNIX" "AF_NETLINK"];
+
+        CapabilityBoundingSet = ["CAP_NET_RAW" "CAP_NET_BIND_SERVICE"];
+        ProtectSystem = "no";
+        ProtectHome = "false";
+        PrivateTmp = false;
+        UMask = "0022";
+      };
+
+      forgejo-runner-default.serviceConfig.ReadWritePaths = ["/data"];
+
+      forgejo.preStart = let
+        adminCmd = "${lib.getExe config.services.forgejo.package} admin user";
+        user = "Gurjaka";
+        passwd = config.age.secrets.forgejo.path;
+      in ''
+        ${adminCmd} create --admin --username ${user} --password "$(cat ${passwd})" --email "griggs@localhost" || true
+      '';
     };
-
-    forgejo-runner-default.serviceConfig = {
-      PrivateNetwork = false;
-      RestrictAddressFamilies = ["AF_INET" "AF_INET6" "AF_UNIX" "AF_NETLINK"];
-
-      CapabilityBoundingSet = ["CAP_NET_RAW" "CAP_NET_BIND_SERVICE"];
-      ProtectSystem = "no";
-      ProtectHome = "false";
-      PrivateTmp = false;
-      UMask = "0022";
-    };
-
-    forgejo-runner-default.serviceConfig.ReadWritePaths = ["/data"];
-
-    forgejo.preStart = let
-      adminCmd = "${lib.getExe config.services.forgejo.package} admin user";
-      user = "Gurjaka";
-      passwd = config.age.secrets.forgejo.path;
-    in ''
-      ${adminCmd} create --admin --username ${user} --password "$(cat ${passwd})" --email "griggs@localhost" || true
-    '';
-    # filebrowser.preStart = let
-    #   fb = "${lib.getExe config.services.filebrowser.package}";
-    #   db = "${config.services.filebrowser.settings.database}";
-    #   user = "Gurjaka";
-    #   passwd = config.age.secrets.filebrowser.path;
-    # in ''
-    #   if [ ! -f "${db}" ]; then
-    #     ${fb} config init --database "${db}"
-    #   fi
-    #
-    #   if ! ${fb} users ls --database "${db}" | grep -q "${user}"; then
-    #     ${fb} users add "${user}" "$(cat ${passwd})" --perm.admin --database "${db}"
-    #     echo "Admin user ${user} created."
-    #   else
-    #     echo "Admin user ${user} already exists, skipping."
-    #   fi
-    # '';
   };
 
   powerManagement.cpuFreqGovernor = "performance";

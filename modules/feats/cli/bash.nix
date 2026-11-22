@@ -2,6 +2,7 @@
   pkgs,
   flakePath,
   homePath,
+  config,
   ...
 }: {
   programs.bash = {
@@ -49,6 +50,24 @@
 
       [ -f ${pkgs.fzf}/share/fzf/key-bindings.bash ] && source ${pkgs.fzf}/share/fzf/key-bindings.bash
       [ -f ${pkgs.fzf}/share/fzf/completion.bash ] && source ${pkgs.fzf}/share/fzf/completion.bash
+
+      tg() {
+          local token chat msg
+
+          token=$(<${config.age.secrets.tg-token-rebase.path}) || return 1
+          chat=$(<${config.age.secrets.tg-chat-rebase.path}) || return 1
+
+          if [ $# -gt 0 ]; then
+              msg="$*"
+          else
+              msg=$(cat)
+          fi
+
+          curl -s -X POST "https://api.telegram.org/bot$token/sendMessage" \
+              --data-urlencode "chat_id=$chat" \
+              --data-urlencode "text=$msg" \
+              -o /dev/null
+      }
     '';
   };
 }

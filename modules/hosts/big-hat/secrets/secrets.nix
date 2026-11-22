@@ -13,4 +13,6 @@ in {
   "qdrant_info.age".publicKeys = users ++ systems;
   "bt-master.age".publicKeys = users ++ systems;
   "bt-vault.age".publicKeys = users ++ systems;
+  "tg-token-rebase.age".publicKeys = users ++ systems;
+  "tg-chat-rebase.age".publicKeys = users ++ systems;
 }
