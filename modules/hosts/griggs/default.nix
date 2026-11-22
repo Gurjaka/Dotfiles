@@ -33,8 +33,10 @@ in
       ])
       # Cli
       ++ (duke.importFrom ../../feats/cli [
+        "fish"
         "bash"
         "tmux"
+        "zoxide"
       ])
       ++ (duke.importFrom ../../feats/cli/nvim [
         "default"

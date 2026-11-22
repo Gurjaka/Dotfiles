@@ -58,7 +58,7 @@ in {
         "networkmanager"
       ];
 
-      shell = pkgs.bash;
+      shell = pkgs.fish;
       openssh.authorizedKeys.keys = [
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDQv3Cpjg+r2Bkipu7Heu+qIhiMiSBFn10qpNJcST+iW esartia.gurika@gmail.com"
       ];
@@ -634,6 +634,8 @@ in {
       neovim
       git
       killall
+      eza
+      fzf
     ];
   };
 
