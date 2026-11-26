@@ -14,7 +14,7 @@
     mnw.url = "github:Gerg-L/mnw";
 
     qtile-flake = {
-      url = "github:gurjaka/qtile/animations-wlroots";
+      url = "git+https://codeberg.org/gurjaka/qtile?ref=refs/heads/animations-wlroots";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
