@@ -19,7 +19,7 @@
     # };
 
     qtile-flake = {
-      url = "github:gurjaka/qtile/animations-wlroots";
+      url = "git+https://codeberg.org/gurjaka/qtile?ref=refs/heads/animations-wlroots";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -28,15 +28,15 @@
       flake = false;
     };
 
-    juna = {
-      url = "git+file:///home/gurami/dev/juna";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # juna = {
-    #   url = "git+https://codeberg.org/juna-lab/juna";
+    #   url = "git+file:///home/gurami/dev/juna";
     #   inputs.nixpkgs.follows = "nixpkgs";
     # };
+
+    juna = {
+      url = "git+https://codeberg.org/juna-lab/juna";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     nati = {
       url = "git+https://codeberg.org/gurjaka/nati";
