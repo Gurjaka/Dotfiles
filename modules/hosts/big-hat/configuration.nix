@@ -33,6 +33,10 @@
     inputs.cachyos-kernel.packages.x86_64-linux.linux-cachyos-bore-lto-zen4
   );
 
+  boot.extraModprobeConfig = ''
+    options amdgpu ppfeaturemask=0xffffffff
+  '';
+
   nix.settings = {
   };
 
@@ -57,6 +61,29 @@
   services = {
     blueman.enable = true;
     tailscale.enable = true;
+    lact = {
+      enable = true;
+      settings = {
+        version = 7;
+        daemon = {
+          log_level = "info";
+          admin_group = "wheel";
+          disable_clocks_cleanup = false;
+        };
+        apply_settings_timer = 5;
+        gpus."1002:747E-1458:2413-0000:03:00.0" = {
+          fan_control_enabled = false;
+          pmfw_options.zero_rpm = true;
+          power_cap = 280.0;
+          performance_level = "manual";
+          max_memory_clock = 1250;
+          voltage_offset = -50;
+          power_profile_mode_index = 0;
+        };
+        current_profile = null;
+        auto_switch_profiles = false;
+      };
+    };
   };
 
   nixpkgs.config.allowUnfree = true;
