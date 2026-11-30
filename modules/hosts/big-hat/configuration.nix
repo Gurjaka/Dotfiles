@@ -16,7 +16,6 @@
       "foot"
       "btop"
       "fastfetch"
-      "foot"
       "fuzzel"
       "rmpc"
       "qtile"
@@ -100,8 +99,7 @@
     pathsToLink = ["/share/bash-completion"];
 
     systemPackages = with pkgs; [
-      inputs.agenix.packages."${system}".default
-      neovim
+      inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
       git
       killall
       libnotify

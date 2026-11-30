@@ -7,73 +7,93 @@
   junaAllThemes,
   ...
 }: let
+  # Filter themes with nvim package and warn about missing ones
+  themeWarnings = lib.concatLists (
+    lib.mapAttrsToList (
+      name: theme:
+        lib.optional (!(theme ? nvim && theme.nvim ? package))
+        "Theme '${name}' is missing an nvim configuration/package; Neovim integration skipped for this theme."
+    )
+    junaAllThemes
+  );
+
+  warnAll = x: builtins.foldl' (acc: msg: lib.warn msg acc) x themeWarnings;
+
+  nvimThemes = lib.filterAttrs (n: v: v ? nvim && v.nvim ? package) junaAllThemes;
+
   themeSwitchT = ''
     _G.ThemeSwitcher = _G.ThemeSwitcher or {}
 
     local theme_table = {
       ${lib.concatStringsSep ",\n            "
       (lib.mapAttrsToList
-        (name: theme: "[\"${name}\"] = { nvim_name = \"${theme.nvim.name or name}\" }")
-        (lib.filterAttrs (n: v: v ? nvim) junaAllThemes))}
+        (name: theme: "[\"${name}\"] = { nvim_name = \"${theme.nvim.name or name}\", base00 = \"${theme.colors.base00}\", base01 = \"${theme.colors.base01}\" }")
+        nvimThemes)}
     }
 
     local theme_file = "${homePath}/.local/theme/.theme_name_nvim"
     vim.g.current_theme = vim.g.current_theme or "${colorscheme}"
-
-    local function set_colorscheme(theme)
-      local nvim_theme_name = theme
-      if theme_table[theme] then
-        nvim_theme_name = theme_table[theme].nvim_name
-      end
-
-      local ok, err = pcall(vim.cmd, "colorscheme " .. nvim_theme_name)
-      if ok then
-        vim.g.current_theme = theme
-      end
-    end
 
     function _G.ThemeSwitcher.reload(force)
       local f = io.open(theme_file, "r")
       if not f then return end
       local content = f:read("*l")
       f:close()
-      if not content or content == "" then return end
+      if not content or content == "" then
+        if not force then
+          vim.defer_fn(function() _G.ThemeSwitcher.reload(true) end, 50)
+        end
+        return
+      end
 
       local new_theme = content:gsub("^%s*(.-)%s*$", "%1")
       if new_theme ~= "" and (new_theme ~= vim.g.current_theme or force) then
-        local nvim_name = theme_table[new_theme] and theme_table[new_theme].nvim_name or new_theme
+        local entry = theme_table[new_theme]
+        local nvim_name = entry and entry.nvim_name or new_theme
 
         local ok, err = pcall(vim.cmd, "colorscheme " .. nvim_name)
         if ok then
           vim.g.current_theme = new_theme
+          if entry and entry.base00 and entry.base01 then
+            pcall(vim.api.nvim_set_hl, 0, "Normal", { bg = entry.base00 })
+            pcall(vim.api.nvim_set_hl, 0, "NormalFloat", { bg = entry.base01 })
+            pcall(vim.api.nvim_set_hl, 0, "SignColumn", { bg = entry.base00 })
+          end
         else
-          vim.notify("ThemeSwitcher: Failed to set " .. nvim_name .. ": " .. err, vim.log.levels.ERROR)
+          vim.notify("ThemeSwitcher: Failed to set " .. nvim_name .. ": " .. tostring(err), vim.log.levels.ERROR)
         end
       end
     end
 
-    if _G.ThemeSwitcher.fs_event then
-      _G.ThemeSwitcher.fs_event:stop()
-      _G.ThemeSwitcher.fs_event:close()
-      _G.ThemeSwitcher.fs_event = nil
-    end
-
     local uv = vim.uv or vim.loop
-    _G.ThemeSwitcher.fs_event = uv.new_fs_event()
 
-    local function start_watcher()
-      if not _G.ThemeSwitcher.fs_event then return end
+    local function setup_watcher()
+      if _G.ThemeSwitcher.fs_event then
+        pcall(function()
+          _G.ThemeSwitcher.fs_event:stop()
+          _G.ThemeSwitcher.fs_event:close()
+        end)
+        _G.ThemeSwitcher.fs_event = nil
+      end
 
-      _G.ThemeSwitcher.fs_event:start(theme_file, { watch_entry = true }, function(err, filename, events)
+      local dir = "${homePath}/.local/theme"
+      vim.fn.mkdir(dir, "p")
+      if vim.fn.filereadable(theme_file) == 0 then
+        local init_f = io.open(theme_file, "w")
+        if init_f then
+          init_f:write("${colorscheme}\n")
+          init_f:close()
+        end
+      end
+
+      local handle = uv.new_fs_event()
+      _G.ThemeSwitcher.fs_event = handle
+
+      handle:start(theme_file, {}, function(err, filename, events)
         if err then return end
 
-        -- Handle atomic writes/renames where the inode changes:
-        -- Re-start watcher to follow the new file path if renamed/unlinked
-        if events and (events.rename or events.change) then
-          _G.ThemeSwitcher.fs_event:stop()
-          vim.defer_fn(function()
-            start_watcher()
-          end, 20)
+        if events and events.rename then
+          vim.defer_fn(setup_watcher, 50)
         end
 
         vim.schedule(function()
@@ -82,7 +102,7 @@
       end)
     end
 
-    start_watcher()
+    setup_watcher()
 
     _G.ThemeSwitcher.reload()
 
@@ -90,9 +110,22 @@
   '';
 
   themeSettings = let
-    currentTheme = junaAllThemes."${colorscheme}";
+    currentTheme =
+      if junaAllThemes ? "${colorscheme}" && junaAllThemes."${colorscheme}" ? nvim
+      then junaAllThemes."${colorscheme}"
+      else
+        lib.warn "Default colorscheme '${colorscheme}' has no nvim configuration; falling back to default." {
+          nvim = {
+            name = "default";
+            settings = "";
+          };
+          colors = {
+            base00 = "NONE";
+            base01 = "NONE";
+          };
+        };
   in ''
-    ${lib.concatStringsSep "\n" (map (theme: theme.nvim.settings) (builtins.attrValues junaAllThemes))}
+    ${lib.concatStringsSep "\n" (lib.filter (s: s != "") (map (theme: theme.nvim.settings or "") (builtins.attrValues nvimThemes)))}
     colorscheme ${currentTheme.nvim.name}
 
     highlight Normal guibg=${currentTheme.colors.base00}
@@ -102,7 +135,7 @@
     ReloadTheme
   '';
 
-  themePlugins = map (theme: theme.nvim.package) (builtins.attrValues junaAllThemes);
+  themePlugins = warnAll (map (theme: theme.nvim.package) (builtins.attrValues nvimThemes));
 in {
   imports = [inputs.mnw.nixosModules.mnw];
 

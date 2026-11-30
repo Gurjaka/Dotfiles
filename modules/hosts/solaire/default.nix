@@ -64,6 +64,7 @@ in
       ++ (duke.importFrom ../../feats/desktop [
         "essentials"
         "xserver"
+        "librewolf"
       ])
       ++ (duke.importFrom ../../feats/desktop/qtile [
         "default"

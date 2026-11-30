@@ -5,6 +5,7 @@
 }:
 pkgs.writeShellScriptBin "fuzzy-tmux" ''
   base="${homePath}/dev"
+  tmux="${pkgs.tmux}/bin/tmux"
   term="''${TERMINAL:-foot}"
   command -v "$term" >/dev/null 2>&1 || term=$(command -v kitty || command -v alacritty || \
     command -v wezterm || command -v xterm)

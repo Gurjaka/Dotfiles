@@ -12,8 +12,8 @@
     parser.add_argument(
         "--root",
         type=Path,
-        default=HOME / "Dotfiles",
-        help=f"Root directory to start the audit from (default: {HOME / 'Dotfiles'})",
+        default=HOME / "dotfiles",
+        help=f"Root directory to start the audit from (default: {HOME / 'dotfiles'})",
     )
     args = parser.parse_args()
     ROOT = args.root
