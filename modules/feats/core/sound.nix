@@ -98,7 +98,8 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
+    # jack.enable is deprecated in modern nixpkgs as it sets global LD_LIBRARY_PATH;
+    # pw-jack wrapper is available when jack support is needed.
 
     wireplumber.extraConfig = {
       alsa-monitor = {

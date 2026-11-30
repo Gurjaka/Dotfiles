@@ -1,10 +1,20 @@
 {
+  config,
+  pkgs,
+  ...
+}: let
+  isAmdGpu = builtins.elem "amdgpu" (config.boot.initrd.kernelModules or []);
+  btopPkg =
+    if isAmdGpu
+    then pkgs.btop-rocm
+    else pkgs.btop;
+in {
   programs.nati.apps.btop = {
     enable = true;
     wrapper = pkgs: wrapLib:
       wrapLib.wrapThemed {
         name = "btop";
-        pkg = pkgs.btop-rocm;
+        pkg = btopPkg;
         bin = "btop";
         configFile = "btop.conf";
         extraFlags = ''--themes-dir \$XDG_RUNTIME_DIR/nati/'';

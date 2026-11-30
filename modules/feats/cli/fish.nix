@@ -1,6 +1,7 @@
 {
   flakePath,
   config,
+  lib,
   ...
 }: {
   programs.fish = {
@@ -90,21 +91,23 @@
           echo -e "\n\033[1;34m──────────────────────────────────────\033[0m\n"
         end
 
-      function tg --description "Send a Telegram notification"
-          set -l token (cat ${config.age.secrets.tg-token-rebase.path})
-          set -l chat (cat ${config.age.secrets.tg-chat-rebase.path})
+      ${lib.optionalString (config ? age && config.age.secrets ? tg-token-rebase && config.age.secrets ? tg-chat-rebase) ''
+        function tg --description "Send a Telegram notification"
+            set -l token (cat ${config.age.secrets.tg-token-rebase.path})
+            set -l chat (cat ${config.age.secrets.tg-chat-rebase.path})
 
-          if test (count $argv) -gt 0
-              set msg (string join " " $argv)
-          else
-              set msg (cat)
-          end
+            if test (count $argv) -gt 0
+                set msg (string join " " $argv)
+            else
+                set msg (cat)
+            end
 
-          curl -s -X POST "https://api.telegram.org/bot$token/sendMessage" \
-              --data-urlencode "chat_id=$chat" \
-              --data-urlencode "text=$msg" \
-              -o /dev/null
-      end
+            curl -s -X POST "https://api.telegram.org/bot$token/sendMessage" \
+                --data-urlencode "chat_id=$chat" \
+                --data-urlencode "text=$msg" \
+                -o /dev/null
+        end
+      ''}
     '';
   };
 }

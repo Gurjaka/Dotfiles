@@ -10,7 +10,8 @@ pkgs.writeShellScriptBin "wallrandom" ''
   FLAKE="${flakePath}/flake.nix"
 
   BASE="$XDG_RUNTIME_DIR/nati/wallpapers"
-  CANDIDATE="$BASE/${colorscheme}"
+  THEME="''${1:-${colorscheme}}"
+  CANDIDATE="$BASE/$THEME"
 
   if [ -d "$CANDIDATE" ]; then
     DIR="$CANDIDATE"

@@ -41,9 +41,12 @@ in
 
     ${inputs.nati.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/nati switch "$selected"
 
-    echo "$selected" > ${homePath}/.local/theme/.theme_name_nvim || true
+    mkdir -p "${homePath}/.local/theme"
+    tmp_nvim="${homePath}/.local/theme/.theme_name_nvim.tmp.$$"
+    echo "$selected" > "$tmp_nvim"
+    mv -f "$tmp_nvim" "${homePath}/.local/theme/.theme_name_nvim" || true
 
-    wallrandom || true
+    wallrandom "$selected" || true
 
     notify-send \
       "$selected Theme" \

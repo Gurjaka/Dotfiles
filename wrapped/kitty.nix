@@ -74,7 +74,7 @@
     };
 
     onSwitch = ''
-      pkill -USR1 -u "$(id -u)" -f kitty 2>/dev/null; then
+      pkill -USR1 -u "$(id -u)" -f kitty 2>/dev/null || true
     '';
   };
 }

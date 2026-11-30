@@ -41,6 +41,7 @@
       -d "#{pane_current_path}" \
       -w 80% \
       -h 80% \
+      -E "fuzzy-tmux"
 
       bind-key -T prefix o display-popup -E "tms"
 

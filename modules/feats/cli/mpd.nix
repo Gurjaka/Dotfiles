@@ -1,6 +1,7 @@
 {
   username,
   homePath,
+  config,
   ...
 }: let
   mus = "${homePath}/music";
@@ -24,6 +25,6 @@ in {
   systemd.services.mpd = {
     wantedBy = ["graphical-session.target"];
     after = ["graphical-session-pre.target"];
-    environment.XDG_RUNTIME_DIR = "/run/user/1000";
+    environment.XDG_RUNTIME_DIR = "/run/user/${toString config.users.users.${username}.uid}";
   };
 }
