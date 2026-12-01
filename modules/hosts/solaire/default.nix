@@ -18,55 +18,53 @@
     junaAllThemes = import "${inputs.juna}/themes" {pkgs = inputs.nixpkgs.legacyPackages."x86_64-linux";};
     wrapLib = inputs.nati.lib.wrappers;
   };
+
+  features = {
+    core = [
+      "boot"
+      "console"
+      "documentation"
+      "intel"
+      "nix"
+      "programs"
+      "security"
+      "services"
+      "sound"
+    ];
+
+    cli = [
+      "bash"
+      "direnv"
+      "fish"
+      "git"
+      "mpd"
+      "nh"
+      "nvim"
+      "starship"
+      "tmux"
+      "yazi"
+      "zoxide"
+    ];
+
+    desktop = [
+      "essentials"
+      "librewolf"
+      "qtile"
+      "xserver"
+    ];
+
+    scripts = ["default"];
+    theme = ["nati"];
+  };
 in
   inputs.nixpkgs.lib.nixosSystem {
     specialArgs = hostSpec // {inherit duke inputs;};
     modules =
       [
-        # System
         ./configuration.nix
+        ./hardware-configuration.nix
         inputs.nati.nixosModules.default
+        inputs.agenix.nixosModules.default
       ]
-      ++ (duke.importFrom ../../feats/core [
-        "boot"
-        "console"
-        "documentation"
-        "nix"
-        "programs"
-        "security"
-        "services"
-        "sound"
-        "intel"
-      ])
-      ++ (duke.importFrom ../../feats/theme [
-        "nati"
-      ])
-      # Cli
-      ++ (duke.importFrom ../../feats/cli [
-        "fish"
-        "bash"
-        "direnv"
-        "git"
-        "mpd"
-        "nh"
-        "starship"
-        "tmux"
-        "yazi"
-        "zoxide"
-      ])
-      ++ (duke.importFrom ../../feats/cli/nvim [
-        "default"
-      ])
-      ++ (duke.importFrom ../../feats/scripts [
-        "default"
-      ])
-      # Desktop
-      ++ (duke.importFrom ../../feats/desktop [
-        "essentials"
-        "xserver"
-        "librewolf"
-      ])
-      ++ (duke.importFrom ../../feats/desktop/qtile [
-        "default"
-      ]);
+      ++ duke.featureModules features;
   }
