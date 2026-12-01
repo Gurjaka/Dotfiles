@@ -7,25 +7,20 @@
   duke,
   ...
 }: {
-  imports =
-    [
-      ./hardware-configuration.nix
-      inputs.agenix.nixosModules.default
-    ]
-    ++ (duke.importFrom ../../../wrapped [
-      "foot"
-      "btop"
-      "fastfetch"
-      "fuzzel"
-      "rmpc"
-      "qtile"
-      "swaync"
-      "vesktop"
-      "mpdris"
-      "ruff"
-      "librewolf"
-      "mangohud"
-    ]);
+  imports = duke.importFrom ../../../wrapped [
+    "foot"
+    "btop"
+    "fastfetch"
+    "fuzzel"
+    "rmpc"
+    "qtile"
+    "swaync"
+    "vesktop"
+    "mpdris"
+    "ruff"
+    "librewolf"
+    "mangohud"
+  ];
 
   boot.kernelPackages = lib.mkForce (
     pkgs.linuxPackagesFor

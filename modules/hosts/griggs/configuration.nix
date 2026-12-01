@@ -24,11 +24,6 @@
     }
   ];
 in {
-  imports = [
-    ./hardware-configuration.nix
-    inputs.agenix.nixosModules.default
-  ];
-
   time.timeZone = "Asia/Tbilisi";
   i18n.defaultLocale = "en_US.UTF-8";
 

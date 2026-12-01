@@ -7,7 +7,21 @@
     "aarch64-linux"
     "aarch64-darwin"
   ];
-in {
-  importFrom = dir: names: map (n: dir + "/${n}.nix") names;
+in rec {
   forAllSystems = f: lib.genAttrs supportedSystems (system: f nixpkgs.legacyPackages.${system});
+
+  importFrom = dir: names:
+    map (n: let
+      file = dir + "/${n}.nix";
+    in
+      if builtins.pathExists file
+      then file
+      else dir + "/${n}")
+    names;
+
+  featureModules = feats:
+    lib.concatLists
+    (lib.mapAttrsToList
+      (dir: names: importFrom (./modules/feats + "/${dir}") names)
+      feats);
 }

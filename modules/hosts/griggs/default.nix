@@ -14,31 +14,34 @@
     colorscheme = "nord";
     wrapLib = inputs.nati.lib.wrappers;
   };
+
+  features = {
+    core = [
+      "boot"
+      "console"
+      "intel"
+      "nix"
+      "security"
+      "services"
+    ];
+
+    cli = [
+      "bash"
+      "fish"
+      "nvim"
+      "tmux"
+      "zoxide"
+    ];
+  };
 in
   inputs.nixpkgs.lib.nixosSystem {
     specialArgs = hostSpec // {inherit duke inputs;};
     modules =
       [
-        # System
         ./configuration.nix
+        ./hardware-configuration.nix
         ./secrets/default.nix
+        inputs.agenix.nixosModules.default
       ]
-      ++ (duke.importFrom ../../feats/core [
-        "boot"
-        "console"
-        "nix"
-        "security"
-        "services"
-        "intel"
-      ])
-      # Cli
-      ++ (duke.importFrom ../../feats/cli [
-        "fish"
-        "bash"
-        "tmux"
-        "zoxide"
-      ])
-      ++ (duke.importFrom ../../feats/cli/nvim [
-        "default"
-      ]);
+      ++ duke.featureModules features;
   }

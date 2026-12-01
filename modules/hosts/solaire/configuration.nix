@@ -5,25 +5,20 @@
   duke,
   ...
 }: {
-  imports =
-    [
-      ./hardware-configuration.nix
-      inputs.agenix.nixosModules.default
-    ]
-    ++ (duke.importFrom ../../../wrapped [
-      "btop"
-      "fastfetch"
-      "foot"
-      "fuzzel"
-      "rmpc"
-      "qtile"
-      "swaync"
-      "vesktop"
-      "mpdris"
-      "ruff"
-      "librewolf"
-      "mangohud"
-    ]);
+  imports = duke.importFrom ../../../wrapped [
+    "btop"
+    "fastfetch"
+    "foot"
+    "fuzzel"
+    "rmpc"
+    "qtile"
+    "swaync"
+    "vesktop"
+    "mpdris"
+    "ruff"
+    "librewolf"
+    "mangohud"
+  ];
 
   time.timeZone = "Asia/Tbilisi";
   i18n.defaultLocale = "en_US.UTF-8";

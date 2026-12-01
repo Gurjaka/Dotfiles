@@ -18,6 +18,47 @@
     junaAllThemes = import "${inputs.juna}/themes" {pkgs = inputs.nixpkgs.legacyPackages."x86_64-linux";};
     wrapLib = inputs.nati.lib.wrappers;
   };
+
+  features = {
+    core = [
+      "amd"
+      "boot"
+      "console"
+      "documentation"
+      "mime"
+      "nix"
+      "programs"
+      "security"
+      "services"
+      "sound"
+      "vm"
+    ];
+
+    cli = [
+      "bash"
+      "direnv"
+      "fish"
+      "git"
+      "mpd"
+      "nh"
+      "nvim"
+      "starship"
+      "tmux"
+      "yazi"
+      "zoxide"
+    ];
+
+    desktop = [
+      "essentials"
+      "gaming"
+      "qtile"
+      "librewolf"
+      "xserver"
+    ];
+
+    theme = ["nati"];
+    scripts = ["default"];
+  };
 in
   inputs.nixpkgs.lib.nixosSystem {
     specialArgs = hostSpec // {inherit duke inputs;};
@@ -25,52 +66,10 @@ in
       [
         # System
         ./configuration.nix
+        ./hardware-configuration.nix
         ./secrets/default.nix
         inputs.nati.nixosModules.default
+        inputs.agenix.nixosModules.default
       ]
-      ++ (duke.importFrom ../../feats/core [
-        "boot"
-        "console"
-        "documentation"
-        "nix"
-        "programs"
-        "security"
-        "services"
-        "sound"
-        "vm"
-        "amd"
-        "mime"
-      ])
-      ++ (duke.importFrom ../../feats/theme [
-        "nati"
-      ])
-      ++ (duke.importFrom ../../feats/scripts [
-        "default"
-      ])
-      # Cli
-      ++ (duke.importFrom ../../feats/cli [
-        "bash"
-        "direnv"
-        "fish"
-        "git"
-        "nh"
-        "starship"
-        "tmux"
-        "zoxide"
-        "mpd"
-        "yazi"
-      ])
-      ++ (duke.importFrom ../../feats/cli/nvim [
-        "default"
-      ])
-      # Desktop
-      ++ (duke.importFrom ../../feats/desktop [
-        "essentials"
-        "gaming"
-        "xserver"
-        "librewolf"
-      ])
-      ++ (duke.importFrom ../../feats/desktop/qtile [
-        "default"
-      ]);
+      ++ duke.featureModules features;
   }
