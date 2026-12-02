@@ -1,0 +1,13 @@
+.{
+    .name = .dotfiles_site,
+    .version = "0.0.1",
+    .fingerprint = 0xd80240b1127ebf54,
+    .minimum_zig_version = "0.17.1",
+    .dependencies = .{
+        .ziex = .{
+            .url = "git+https://github.com/ziex-dev/ziex.git#ff71ba028647143192f69a24314d1a0beda06dac",
+            .hash = "ziex-0.2.0-dev-Z3YcvVY6SwGOoiKUqH9CzD-R10lgFFQeRGIyfLYq9ezz",
+        },
+    },
+    .paths = .{"."},
+}

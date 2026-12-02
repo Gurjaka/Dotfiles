@@ -1,0 +1,110 @@
+
+const zx = @import("zx");
+
+pub fn Page(ctx: zx.PageContext) zx.Component {
+    return (
+        <div @allocator={ctx.arena} style="display: contents">
+            <section class="page-hero">
+                <div class="container">
+                    <h1>Wallpaper</h1>
+                    <p class="page-lead">Palette-synchronized wallpaper collections with randomized selection and animated Wayland transitions through awww.</p>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container doc-content">
+
+                    <h2>Overview</h2>
+                    <p>Wallpaper management is integrated into the system-wide theming workflow. Each Juna palette provides its own collection of wallpapers, allowing the desktop background to follow the currently active color scheme.</p>
+                    <p>The implementation separates collection management image selection, and rendering. Juna provides the wallpaper collections, Nati exposes them at runtime, <code>wallrandom</code> selects an image, and <a href="https://codeberg.org/LGFae/awww" target="_blank" rel="noopener">awww</a> handles rendering and animated transitions.</p>
+
+                    <h2>Wallpaper Pipeline</h2>
+                    <p>Each component has a distinct responsibility in the wallpaper lifecycle:</p>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin: 1.5rem 0;">
+                        <div style="background: var(--surface, #2e3440); border: 1px solid var(--border, #4c566a); border-radius: 8px; padding: 1rem;">
+                            <div style="color: var(--accent, #88c0d0); font-size: 0.75rem; font-weight: 700; margin-bottom: 0.5rem;">01 · COLLECTIONS</div>
+                            <strong>Juna</strong>
+                            <p style="font-size: 0.9rem; margin: 0.5rem 0 0;">Provides palette-specific wallpaper collections.</p>
+                        </div>
+                        <div style="background: var(--surface, #2e3440); border: 1px solid var(--border, #4c566a); border-radius: 8px; padding: 1rem;">
+                            <div style="color: var(--accent, #88c0d0); font-size: 0.75rem; font-weight: 700; margin-bottom: 0.5rem;">02 · RUNTIME</div>
+                            <strong>Nati</strong>
+                            <p style="font-size: 0.9rem; margin: 0.5rem 0 0;">Makes the active palette's wallpaper directory available.</p>
+                        </div>
+                        <div style="background: var(--surface, #2e3440); border: 1px solid var(--border, #4c566a); border-radius: 8px; padding: 1rem;">
+                            <div style="color: var(--accent, #88c0d0); font-size: 0.75rem; font-weight: 700; margin-bottom: 0.5rem;">03 · SELECTION</div>
+                            <strong>wallrandom</strong>
+                            <p style="font-size: 0.9rem; margin: 0.5rem 0 0;">Resolves the palette and randomly selects an image.</p>
+                        </div>
+                        <div style="background: var(--surface, #2e3440); border: 1px solid var(--border, #4c566a); border-radius: 8px; padding: 1rem;">
+                            <div style="color: var(--accent, #88c0d0); font-size: 0.75rem; font-weight: 700; margin-bottom: 0.5rem;">04 · RENDERING</div>
+                            <strong>awww</strong>
+                            <p style="font-size: 0.9rem; margin: 0.5rem 0 0;">Displays the selected wallpaper with an animated transition.</p>
+                        </div>
+                    </div>
+
+                    <h2>Theme Synchronization</h2>
+                    <p>Wallpaper updates are part of the normal Nati theme-switching lifecycle. When <code>toggle-theme</code> invokes <code>nati switch</code>, the selected palette becomes available to the registered switch hooks.</p>
+                    <p>The wallpaper hook invokes <code>wallrandom</code> with the selected palette. The script resolves its corresponding wallpaper directory and requests a new image from the already-running awww daemon.</p>
+
+                    <h3>Selection Process</h3>
+                    <ol>
+                        <li>Read the palette name from the first command-line argument, falling back to <code>$XDG_RUNTIME_DIR/nati/theme_name</code>.</li>
+                        <li>Locate the collection under <code>$XDG_RUNTIME_DIR/nati/wallpapers/$THEME/</code>.</li>
+                        <li>Select a random image from the collection.</li>
+                        <li>Pass the selected image to awww for rendering.</li>
+                    </ol>
+
+                    <div class="callout callout-info">
+                        <strong>Palette-owned collections</strong>
+                        <p>Wallpapers are distributed as part of Juna's palette definitions. Nati exposes the active collections at runtime, keeping wallpaper selection synchronized with the selected theme.</p>
+                    </div>
+
+                    <h2>awww Daemon</h2>
+                    <p><a href="https://codeberg.org/LGFae/awww" target="_blank" rel="noopener">awww</a> is a Wayland wallpaper daemon responsible for displaying images and handling animated transitions.</p>
+                    <p>It is initialized once during Qtile session startup and remains running independently of individual wallpaper changes. Instead of restarting the daemon whenever a new image is selected, <code>wallrandom</code> communicates with it through its command interface.</p>
+
+                    <h3>Transitions</h3>
+                    <p>the configured <code>grow</code> transition animates the change between wallpapers. awww also supports alternative transition styles, including fade and slide.</p>
+
+                    <div class="reload-table-wrap">
+                        <table class="stack-table">
+                            <thead>
+                                <tr>
+                                    <th>Transition</th>
+                                    <th>Effect</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Grow</strong></td>
+                                    <td>Expands the new wallpaper during the transition.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Fade</strong></td>
+                                    <td>Gradually blends between wallpapers.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Slide</strong></td>
+                                    <td>Transitions between images using a sliding effect.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2>Manual Wallpaper Rotation</h2>
+                    <p>Wallpaper selection is not restricted to automatic theme switching. The same utility can be invoked manually to select another image from a palette's collection without changing the active color scheme.</p>
+
+                    <div class="code-block">
+                        <pre><code># Random wallpaper from the active palette
+wallrandom</code></pre>
+                    </div>
+
+                    <p>This makes it possible to explore differentwallpapers while keeping the current desktopappearance and application colors unchanged.</p>
+
+                </div>
+            </section>
+        </div>
+    );
+}

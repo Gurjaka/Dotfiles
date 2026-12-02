@@ -1,0 +1,205 @@
+const zx = @import("zx");
+const builtin = @import("builtin");
+
+const is_debug = builtin.mode == .debug;
+
+pub fn Layout(ctx: zx.LayoutContext, children: zx.Component) zx.Component {
+    return (
+        <html @allocator={ctx.arena} lang="en">
+            <head>
+                <meta charset="UTF-8" />
+                <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+                <meta name="description" content="Gurjaka's NixOS dotfiles — minimal, Wayland-first, runtime-themed." />
+                <title>{(ctx.data.get("title") orelse "gurjaka's dotfiles")} · gurjaka/dotfiles</title>
+                <link rel="icon" href="/assets/nix-snowflake.svg" type="image/svg+xml" />
+                <link rel="stylesheet" href="/main.css" />
+                <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+                <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/nix.min.js"></script>
+                <script defer src="https://cdn.jsdelivr.net/npm/highlightjs-zig@1.0.2/dist/zig.min.js"></script>
+                <script defer="defer" src="/highlight-init.js"></script>
+            </head>
+            <body>
+                <nav class="navbar">
+                    <a href={if (is_debug) ("/") else ("/index.html")} class="nav-brand">gurjaka <span>/ dotfiles</span></a>
+                    <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Toggle navigation" />
+                    <label class="nav-hamburger" for="nav-toggle">Menu</label>
+                    <ul class="nav-links">
+                        <li><a href={if (is_debug) ("/") else ("/index.html")}>Home</a></li>
+                        <li><a href={if (is_debug) ("/overview") else ("/overview.html")}>Overview</a></li>
+                        <li>
+                            <details class="nav-docs">
+                              <summary class="nav-group">Docs</summary>
+                              <ul class="nav-dropdown">
+                                <li><a href={if (is_debug) ("/installation") else ("/installation.html") }>Installation</a></li>
+                                <li><a href={if (is_debug) ("/theming") else ("/theming.html")}>Theming</a></li>
+                                <li><a href={if (is_debug) ("/nix") else ("/nix.html")}>Nix & Flakes</a></li>
+                                <li><a href={if (is_debug) ("/qtile") else ("/qtile.html")}>Qtile</a></li>
+                                <li><a href={if (is_debug) ("/neovim") else ("/neovim.html")}>Neovim</a></li>
+                                <li><a href={if (is_debug) ("/terminal") else ("/terminal.html")}>Terminal</a></li>
+                                <li><a href={if (is_debug) ("/wallpaper") else ("/wallpaper.html")}>Wallpaper</a></li>
+                                <li><a href={if (is_debug) ("/kb-layout") else ("/kb-layout.html")}>Keyboard Layout</a></li>
+                                <li><a href={if (is_debug) ("/usage") else ("/usage.html")}>Usage</a></li>
+                              </ul>
+                            </details>
+                        </li>
+                        <li><a href={if (is_debug) ("/philosophy") else ("/philosophy.html")}>Philosophy</a></li>
+                        <li>
+                            <a href="https://codeberg.org/Gurjaka/Dotfiles" target="_blank" rel="noopener" class="btn btn-outline">
+                                Codeberg ↗
+                            </a>
+                        </li>
+                    </ul>
+                    <ThemeSwitcher @client />
+                </nav>
+
+                <main class="page-content">
+                    {children}
+                </main>
+
+                <footer class="site-footer">
+                    <div class="footer-inner">
+                        <p>
+                            © 2026 Gurjaka's Dotfiles — Crafted with Nix
+                        </p>
+
+                        <a href="#top" style="color: var(--text-muted); font-size: 0.85rem; text-decoration: none;">↑ Back to top</a>
+                    </div>
+                </footer>
+            </body>
+        </html>
+    );
+}
+
+const Theme = enum {
+    nord,
+    catppuccin,
+    everforest,
+    gruvbox,
+    kanagawa,
+    rose_pine,
+    solarized,
+    tokyonight,
+
+    fn name(self: Theme) []const u8 {
+        return switch (self) {
+            .nord => "Nord",
+            .catppuccin => "Catppuccin",
+            .everforest => "Everforest",
+            .gruvbox => "Gruvbox",
+            .kanagawa => "Kanagawa",
+            .rose_pine => "Rosé Pine",
+            .solarized => "Solarized",
+            .tokyonight => "Tokyo Night",
+        };
+    }
+
+    fn value(self: Theme) []const u8 {
+        return switch (self) {
+            .nord => "nord",
+            .catppuccin => "catppuccin",
+            .everforest => "everforest",
+            .gruvbox => "gruvbox",
+            .kanagawa => "kanagawa",
+            .rose_pine => "rose-pine",
+            .solarized => "solarized",
+            .tokyonight => "tokyonight",
+        };
+    }
+
+    fn fromValue(theme_value: []const u8) Theme {
+        if (std.mem.eql(u8, theme_value, "catppuccin")) return .catppuccin;
+        if (std.mem.eql(u8, theme_value, "everforest")) return .everforest;
+        if (std.mem.eql(u8, theme_value, "gruvbox")) return .gruvbox;
+        if (std.mem.eql(u8, theme_value, "kanagawa")) return .kanagawa;
+        if (std.mem.eql(u8, theme_value, "rose-pine")) return .rose_pine;
+        if (std.mem.eql(u8, theme_value, "solarized")) return .solarized;
+        if (std.mem.eql(u8, theme_value, "tokyonight")) return .tokyonight;
+        return .nord;
+    }
+};
+
+fn savedTheme() Theme {
+    if (!zx.platform.isClient()) return .nord;
+    const storage = zx.client.web.window().localStorage();
+    defer storage.deinit();
+    const saved = storage.getItem(zx.allocator, "site-theme") catch return .nord;
+    defer if (saved) |value| zx.allocator.free(value);
+    return Theme.fromValue(saved orelse return .nord);
+}
+
+fn applyTheme(theme: Theme, persist: bool) void {
+    if (!zx.platform.isClient()) return;
+    const document = zx.client.web.document();
+    defer document.deinit();
+    if (document.documentElement()) |root| {
+        defer root.deinit();
+        root.setAttribute("data-theme", theme.value());
+    }
+    if (persist) {
+        const storage = zx.client.web.window().localStorage();
+        defer storage.deinit();
+        storage.setItem("site-theme", theme.value());
+    }
+}
+
+pub fn ThemeSwitcher(ctx: *zx.ComponentContext) zx.Component {
+    const theme = savedTheme();
+    applyTheme(theme, false);
+
+    return (
+        <details class="theme-switcher" @allocator={ctx.allocator}>
+            <summary class="theme-toggle" aria-label="Choose a color theme">
+                <span class="theme-toggle-icon" aria-hidden="true">◐</span>
+                <span class="theme-toggle-label">{theme.name()}</span>
+                <span class="theme-toggle-chevron" aria-hidden="true">⌄</span>
+            </summary>
+            <div class="theme-menu" role="group" aria-label="Choose a color theme">
+                <button type="button" value="nord" aria-pressed={if (theme == .nord) ("true") else ("false")} onclick={ctx.bind(onTheme)}>Nord</button>
+                <button type="button" value="catppuccin" aria-pressed={if (theme == .catppuccin) ("true") else ("false")} onclick={ctx.bind(onTheme)}>Catppuccin</button>
+                <button type="button" value="everforest" aria-pressed={if (theme == .everforest) ("true") else ("false")} onclick={ctx.bind(onTheme)}>Everforest</button>
+                <button type="button" value="gruvbox" aria-pressed={if (theme == .gruvbox) ("true") else ("false")} onclick={ctx.bind(onTheme)}>Gruvbox</button>
+                <button type="button" value="kanagawa" aria-pressed={if (theme == .kanagawa) ("true") else ("false")} onclick={ctx.bind(onTheme)}>Kanagawa</button>
+                <button type="button" value="rose-pine" aria-pressed={if (theme == .rose_pine) ("true") else ("false")} onclick={ctx.bind(onTheme)}>Rosé Pine</button>
+                <button type="button" value="solarized" aria-pressed={if (theme == .solarized) ("true") else ("false")} onclick={ctx.bind(onTheme)}>Solarized</button>
+                <button type="button" value="tokyonight" aria-pressed={if (theme == .tokyonight) ("true") else ("false")} onclick={ctx.bind(onTheme)}>Tokyo Night</button>
+            </div>
+        </details>
+    );
+}
+
+fn onTheme(event: *zx.client.Event) void {
+    const current_target = event.currentTarget() orelse return;
+    defer current_target.deinit();
+    const selected = current_target.getAlloc(zx.client.js.String, zx.allocator, "value") catch return;
+    defer zx.allocator.free(selected);
+    const theme = Theme.fromValue(selected);
+    applyTheme(theme, true);
+
+    const document = zx.client.web.document();
+    defer document.deinit();
+    if (document.querySelector(".theme-toggle-label")) |label| {
+        defer label.deinit();
+        label.setTextContent(theme.name());
+    }
+
+    const buttons = document.querySelectorAll(".theme-menu button");
+    defer buttons.deinit();
+    for (0..buttons.length()) |index| {
+        const node = buttons.item(@intCast(index)) orelse continue;
+        defer node.deinit();
+        const button: zx.client.web.Element = node.as(zx.client.web.Element);
+        const button_theme = button.getAttribute(zx.allocator, "value") catch null;
+        defer if (button_theme) |value| zx.allocator.free(value);
+        const is_selected = if (button_theme) |value| std.mem.eql(u8, value, theme.value()) else false;
+        button.setAttribute("aria-pressed", if (is_selected) "true" else "false");
+    }
+
+    const element: zx.client.web.Element = .{ .h = current_target.value.dup() };
+    defer element.deinit();
+    if (element.closest(".theme-switcher")) |switcher| {
+        defer switcher.deinit();
+        switcher.as(zx.client.web.HTMLDetailsElement).setOpen(false);
+    }
+}
+
+const std = @import("std");

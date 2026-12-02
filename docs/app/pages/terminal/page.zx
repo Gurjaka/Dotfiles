@@ -1,0 +1,196 @@
+
+const zx = @import("zx");
+
+pub fn Page(ctx: zx.PageContext) zx.Component {
+    return (
+        <div @allocator={ctx.arena} style="display: contents">
+            <section class="page-hero">
+                <div class="container">
+                    <h1>Terminal</h1>
+                    <p class="page-lead">A keyboard-driven terminal environment powered by Foot, Fish, and Tmux, with persistent sessions, custom shell utilities, and system-wide theme synchronization.</p>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container doc-content">
+
+                    <h2>Foot Terminal</h2>
+                    <p><a href="https://codeberg.org/dnkl/foot" target="_blank" rel="noopener">Foot</a> is the primary terminal emulator, running in server mode through <code>foot --server</code>, which is initialized automatically by Qtile during session startup.</p>
+                    <p>Instead of starting a separate terminal process for every window, new instances are spawned through <code>footclient</code>. The server keeps the Wayland connection and rendering resources initialized, reducing the overhead of opening additional terminal windows.</p>
+
+                    <h3>Server Architecture</h3>
+                    <p>The server/client architecture separates terminal initialization from individual terminal windows:</p>
+                    <ul>
+                        <li><strong>Foot server</strong> — maintains the shared process and initialized rendering resources.</li>
+                        <li><strong>Foot clients</strong> — create new terminal windows by connecting to the running server.</li>
+                        <li><strong>Shell processes</strong> — run independently inside each client's pseudo-terminal.</li>
+                    </ul>
+                    <p>This keeps terminal startup lightweight while allowing multiple independent shell sessions.</p>
+
+                    <h3>Live Theme Synchronization</h3>
+                    <p>Foot's colors are synchronized with the system-wide Nati theme manager. Rather than restarting the terminal server or closing existing windows, a custom reload script updates active terminal sessions directly.</p>
+                    <p>The script locates the Foot server process and traverses its process tree to discover active clients and their associated shells. It then identifies the pseudo-terminal file descriptors belonging to each session and injects OSC escape sequences to update the terminal palette.</p>
+
+                    <h3>Live Theme Synchronization</h3>
+                    <p>Foot is integrated directly into Nati's theme-switching pipeline. Its configuration is generated declaratively from the active system palette, and existing terminal sessions receive color updates without requiring a server restart or terminal recreation.</p>
+
+                    <p>Rather than relying on configuration reloads, the implementation uses a custom switch hook that distributes <strong>OSC (Operating System Command) escape sequences</strong> directly to the pseudo-terminals of active Foot clients.</p>
+
+                    <h3>Palette Generation</h3>
+                    <p>Nati generates <code>foot.ini</code> from the active palette using a Nix template. The configuration maps the palette's base colors to Foot's foreground, background, selection, and ANSI color definitions.</p>
+
+                    <p>The generated palette includes three ANSI color ranges:</p>
+                    <ul>
+                        <li><strong>Regular colors (0–7)</strong> — the standard ANSI palette.</li>
+                        <li><strong>Bright colors (8–15)</strong> — the bright ANSI palette.</li>
+                        <li><strong>Dim colors (16–23)</strong> — additional dimmed color variants.</li>
+                    </ul>
+
+                    <p>This keeps Foot's color configuration declarative and synchronized with the rest of the desktop.</p>
+
+                    <h3>OSC Sequence Generation</h3>
+                    <p>When a theme switch occurs, the hook reads the generated <code>foot.ini</code> and extracts the colors from its <code>[colors-dark]</code> section. Each hexadecimal color is converted into an RGB-formatted OSC sequence.</p>
+
+                    <div class="reload-table-wrap">
+                        <table class="stack-table">
+                            <thead>
+                                <tr><th>OSC Sequence</th><th>Purpose</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><code>OSC 10</code></td><td>Default foreground color</td></tr>
+                                <tr><td><code>OSC 11</code></td><td>Default background color</td></tr>
+                                <tr><td><code>OSC 17</code></td><td>Selection foreground</td></tr>
+                                <tr><td><code>OSC 19</code></td><td>Selection background</td></tr>
+                                <tr><td><code>OSC 4</code></td><td>ANSI color palette entries (regular, bright, and dim)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p>The resulting escape sequences are collected into a single payload, ready to be delivered to active terminal sessions.</p>
+
+                    <h3>Active Session Discovery</h3>
+                    <p>The switch hook discovers running Foot instances belonging to the current user. It accounts for regular Foot processes, wrapped instances, and processes started with the <code>--server</code> argument.</p>
+
+                    <p>After identifying the server processes, it traverses their child and grandchild processes to locate active clients and their associated shells. For each candidate process, it inspects file descriptors <code>0</code>, <code>1</code>, and <code>2</code>, looking for references to <code>/dev/pts/*</code> devices.</p>
+
+                    <h3>Color Injection</h3>
+                    <p>Discovered PTY devices are deduplicated to avoid sending the same update multiple times. The script then checks whether each device is writable and injects the generated OSC payload directly into it.</p>
+
+                    <p>Writes are performed asynchronously, allowing multiple terminal sessions to receive their updates without waiting for each individual operation to finish. The hook waits for outstanding writes before completing.</p>
+
+                    <div class="callout callout-tip">
+                        <strong>No restart required</strong>
+                        <p>Because the color updates are delivered directly to active pseudo-terminals, existing Foot sessions can adopt the new palette without restarting the Foot server, closing windows, or interrupting running shell processes.</p>
+                    </div>
+
+                    <h3>Fish Configuration Highlights</h3>
+                    <div class="reload-table-wrap">
+                        <table class="stack-table">
+                            <thead>
+                                <tr>
+                                    <th>Feature</th>
+                                    <th>Purpose</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Abbreviations</strong></td>
+                                    <td>Prefer abbreviations over aliases, expanding commands inline as they are typed.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Telegram notifications</strong></td>
+                                    <td>Custom <code>tg()</code> function for sending notifications through Telegram.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Starship</strong></td>
+                                    <td>Cross-shell prompt configured declaratively through <code>programs.starship</code>.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Zoxide</strong></td>
+                                    <td>Smarter directory navigation through the <code>z</code> command.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>The Telegram integration is guarded by the presence of the <code>tg-token-rebase</code> agenix secret. This keeps the notification function available only on hosts where the required credentials are configured.</p>
+
+                    <h2>Shell: Bash</h2>
+                    <p>Bash serves as the fallback shell and the primary scripting environment for scripts that require Bash or POSIX-compatible shell behavior.</p>
+                    <p>It shares the custom <code>tg()</code> notification function and its credential guard with Fish, keeping the notification workflow consistent across both shells.</p>
+                    <p>Many system utilities and scripts under <code>modules/feats/scripts/</code> use Bash shebangs, making a properly configured Bash environment an essential part of the setup.</p>
+
+                    <h2>Tmux</h2>
+                    <p><a href="https://github.com/tmux/tmux" target="_blank" rel="noopener">Tmux</a> provides persistent terminal sessions and window management. Combined with the terminal's lightweight client architecture, it makes it easy to maintain separate development environments and switch between ongoing tasks.</p>
+
+                    <h3>Configuration Highlights</h3>
+                    <div class="reload-table-wrap">
+                        <table class="stack-table">
+                            <thead>
+                                <tr>
+                                    <th>Binding / Feature</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><kbd>Ctrl + a</kbd></td>
+                                    <td>Custom Tmux prefix key.</td>
+                                </tr>
+                                <tr>
+                                    <td><kbd>Prefix + f</kbd></td>
+                                    <td>Open the <code>fuzzy-tmux</code> popup for fuzzy session and window switching.</td>
+                                </tr>
+                                <tr>
+                                    <td><kbd>Prefix + o</kbd></td>
+                                    <td>Additional custom binding, preserved independently of the fuzzy popup.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Theme</strong></td>
+                                    <td>Automatically follows the active Nati palette through a configuration template.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>The custom prefix and fuzzy popup make session navigation accessible without relying on extensive nested key combinations. The theme integration also keeps Tmux visually consistent with the rest of the desktop.</p>
+
+                    <h2>Other CLI Tools</h2>
+                    <p>The terminal environment includes a collection of command-line and TUI utilities for everyday tasks, system monitoring, file management, and NixOS administration.</p>
+
+                    <div class="reload-table-wrap">
+                        <table class="stack-table">
+                            <thead>
+                                <tr>
+                                    <th>Tool</th>
+                                    <th>Purpose</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><a href="https://yazi-rs.github.io/" target="_blank" rel="noopener">Yazi</a></td>
+                                    <td>Terminal-based file manager for navigating and managing files.</td>
+                                </tr>
+                                <tr>
+                                    <td><a href="https://github.com/aristocratos/btop" target="_blank" rel="noopener">btop</a></td>
+                                    <td>Interactive resource monitor with automatic <code>btop-rocm</code> selection on AMD GPU hosts.</td>
+                                </tr>
+                                <tr>
+                                    <td><code>rmpc</code></td>
+                                    <td>Terminal-based MPD client, also available through a Qtile scratchpad dropdown.</td>
+                                </tr>
+                                <tr>
+                                    <td><a href="https://pwmt.org/projects/zathura/" target="_blank" rel="noopener">Zathura</a></td>
+                                    <td>Keyboard-driven PDF and document viewer.</td>
+                                </tr>
+                                <tr>
+                                    <td><code>nh</code></td>
+                                    <td>NixOS management helper. <code>nh os switch .</code> provides a convenient interface for rebuilding and switching system configurations.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+    );
+}

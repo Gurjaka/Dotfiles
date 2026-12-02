@@ -4,4 +4,7 @@ site/
 .envrc
 .direnv
 result*
-public/
+dist/
+.zig-cache/
+zig-pkg/
+dist/
