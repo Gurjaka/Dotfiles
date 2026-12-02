@@ -1,0 +1,64 @@
+const zx = @import("zx");
+
+pub fn Page(ctx: zx.PageContext) zx.Component {
+    return (
+        <div @allocator={ctx.arena} style="display: contents">
+            <section class="page-hero">
+                <div class="container">
+                    <h1>Philosophy</h1>
+                    <p class="page-lead">A few principles behind this setup, the decisions that shape it, and why things are done the way they are.</p>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container doc-content">
+
+                    <h2>Built to Be Understood</h2>
+                    <p>I want this repository to be approachable, especially for people who are new to NixOS. Nothing should feel unnecessarily hidden, and you shouldn't need to understand a framework built on top of another framework just to change a configuration option.</p>
+                    <p>My goal is simple: you read something, and you understand it. Configuration should be explicit, structure should make sense, and the path from an option to its implementation should be easy to follow.</p>
+                    <p>This doesn't mean avoiding every abstraction. It means being deliberate about them. If something makes the configuration harder to understand than the problem it solves, it probably doesn't belong here.</p>
+
+                    <h2>Documentation Is Part of the Project</h2>
+                    <p>A configuration is only as approachable as its documentation. I try to explain not only what something does, but also why it exists and how it fits into the rest of the system.</p>
+                    <p>Where possible, I provide examples and keep the configuration readable enough that you can explore it yourself. You shouldn't have to reverse-engineer the entire repository before making your first change.</p>
+                    <p>I'd like this repository to be a gold mine for people getting started with NixOS: something they can learn from, borrow ideas from, and eventually make their own.</p>
+
+                    <h2>Less Is More</h2>
+                    <p>I prefer using NixOS directly rather than stacking additional layers on top of it. That's why this setup doesn't use Home Manager, flake-parts, or import-tree.</p>
+                    <p>Home Manager, in particular, introduces an abstraction over Nix that I find unnecessarily complicated. Nix wasn't designed around managing your home directory, and I don't see a reason to force that model into my configuration.</p>
+                    <p>I prefer keeping configuration in the NixOS module system, where it can be evaluated, built, and managed together. If everything is represented in the Nix store, the system has a clear source of truth, and there is less room for configuration to drift or break unexpectedly.</p>
+                    <p>Likewise, I don't want additional frameworks deciding how my configuration should be structured. I'd rather write a little more Nix and know exactly what's happening.</p>
+
+                    <h2>Tools Built Around My Needs</h2>
+                    <p>Some of the tools in this repository exist because I wanted to solve a problem without introducing another dependency or adopting an abstraction that didn't fit. Over time, these solutions have grown into small projects of their own.</p>
+                    <p><strong>Duke</strong> is a small Nix library containing reusable helpers for system configurations. It currently provides utilities for working across supported systems, importing modules, and organizing feature modules. It's intentionally small. As the repository grows, or more people find it useful, Duke can grow alongside it.</p>
+                    <p><strong>Juna</strong> is a declarative theming system built for home-manager, providing palettes and configuration generation. It provides a consistent way to define and organize themes across the environment. As this repo dropped home-manager, Juna's sole purpose has become providing themes with curated wallpaper collections.</p>
+                    <p><strong>Nati</strong> is a runtime theme manager that connects Juna's palettes with the applications and components that make up the desktop environment.</p>
+
+                    <p>Both <strong>Juna</strong> and <strong>Nati</strong> were born here, but as idea and code grew they were extracted into standalone projects.</p>
+
+                    <h2>My Actual Development Environment</h2>
+                    <p>This isn't a collection of configurations assembled just to look good in a repository. It's my daily driver. I use it for development, everyday work, experimentation, and pretty much everything else I do on my machine.</p>
+                    <p>That matters because every decision has to survive actual use. If something is inconvenient, unreliable, or unnecessarily complicated, I'll eventually run into it myself.</p>
+                    <p>The environment is built around the tools I use every day, with an emphasis on consistency, keyboard-driven workflows, and keeping the system predictable.</p>
+
+                    <h2>Opinionated, Not Restrictive</h2>
+                    <p>This repository reflects how I like my system to work. It is opinionated, and I'm not going to pretend otherwise. But being opinionated shouldn't make something difficult to customize.</p>
+                    <p>If you prefer a different application, workflow, or configuration, changing it should be straightforward. The structure is there to make the system easier to understand and modify, not to lock you into my preferences.</p>
+                    <p>You don't have to use everything exactly as I do. Take what is useful, change what isn't, and make it yours.</p>
+
+                    <h2>Nothing Hidden Without a Reason</h2>
+                    <p>I value knowing what my system is doing and where its configuration comes from. I don't want layers of tooling silently modifying files, introducing hidden state, or making changes that are difficult to trace.</p>
+                    <p>Keeping configuration declarative and within the Nix store gives me a predictable foundation. I can inspect the source, understand how it is evaluated, and reproduce the result without relying on a collection of manually maintained files.</p>
+                    <p>Convenience is valuable, but not when it comes at the cost of understanding and control.</p>
+
+                    <h2>Always Refining</h2>
+                    <p>This setup is never really finished. I keep learning, making mistakes, discovering better approaches, and revisiting decisions that no longer make sense.</p>
+                    <p>Some parts are experiments, others are solutions to problems I've encountered over time. If something can be simpler, clearer, or more reliable, I'll probably end up changing it.</p>
+                    <p>That's the point: this repository grows with me. It reflects what I've learned, what I use, and how my understanding of the system evolves.</p>
+
+                </div>
+            </section>
+        </div>
+    );
+}

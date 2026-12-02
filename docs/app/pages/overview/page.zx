@@ -1,0 +1,114 @@
+const zx = @import("zx");
+
+// Route: /overview
+pub fn Page(ctx: zx.PageContext) zx.Component {
+    return (
+        <div @allocator={ctx.arena} style="display: contents">
+            <section class="page-hero">
+                <div class="container">
+                    <h1>Overview</h1>
+                    <p class="page-lead">The machines I use and the main pieces of their configuration.</p>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container">
+
+                    // ── Hosts ───────────────────────────
+                    <h2>Hosts</h2>
+                    <div class="overview-cards">
+                        <div class="overview-card">
+                            <h3>big-hat</h3>
+                            <p>My desktop, with an AMD GPU, the CachyOS kernel, and Qtile on Wayland.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3>solaire</h3>
+                            <p>My laptop uses the same theme setup and has Librewolf configured.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3>griggs</h3>
+                            <p>Home server for nginx, Forgejo, Immich, PostgreSQL, and a few other services. It also hosts this site.</p>
+                        </div>
+                    </div>
+
+                    // ── Module tree ─────────────────────
+                    <h2 class="mt-lg">Module Tree</h2>
+                    <p>All modules live under <code>modules/</code> and are selectively imported via <code>duke.importFrom</code>:</p>
+                    <div class="reload-table-wrap">
+                        <table class="stack-table">
+                            <thead>
+                                <tr><th>Directory</th><th>Contents</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr class="group-row"><td colspan="2">modules/feats/</td></tr>
+                                <tr><td class="indent"><code>cli/</code></td><td>bash, fish, nvim, tmux, mpd, zsh…</td></tr>
+                                <tr><td class="indent"><code>core/</code></td><td>nvidia, sound, bluetooth…</td></tr>
+                                <tr><td class="indent"><code>desktop/</code></td><td>qtile, swaync, librewolf, parfait…</td></tr>
+                                <tr><td class="indent"><code>scripts/</code></td><td>toggle-theme, wallrandom, fuzzy-tmux, nix-audit…</td></tr>
+                                <tr><td class="indent"><code>theme/nati.nix</code></td><td> palette + hook wiring</td></tr>
+                                <tr class="group-row"><td colspan="2">modules/hosts/</td></tr>
+                                <tr><td class="indent"><code>big-hat/</code></td><td><code>hardware-configuration.nix</code> + <code>default.nix</code> + <code>configuration.nix</code></td></tr>
+                                <tr><td class="indent"><code>solaire/</code></td><td>Laptop</td></tr>
+                                <tr><td class="indent"><code>griggs/</code></td><td>Home server</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    // ── Custom tools ────────────────────
+                    <h2 class="mt-lg">Custom Tools</h2>
+                    <div class="overview-cards">
+                        <div class="overview-card">
+                            <h3><a href="https://codeberg.org/gurjaka/nati" target="_blank" rel="noopener">Nati</a></h3>
+                            <p>Runtime theming engine. Writes active palette files to <code>$XDG_RUNTIME_DIR/nati/</code> and fires per-app <code>onSwitch</code> hooks — no rebuild required.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3><a href="https://codeberg.org/Gurjaka/juna" target="_blank" rel="noopener">Juna</a></h3>
+                            <p>Color palette library. Provides Base16-style palettes (Nord, Everforest, Kanagawa, …) consumed by Nati at both build time and runtime.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3>duke</h3>
+                            <p>Thin Nix helper library (<code>lib.nix</code>). Provides <code>importFrom</code> for selective module importing without import-tree.</p>
+                        </div>
+                    </div>
+
+                    // ── Theming pipeline ────────────────
+                    <h2 class="mt-lg">Theming Pipeline</h2>
+                    <div class="pipeline">
+                        <div class="pipeline-step">
+                            <span class="pipeline-num">1</span>
+                            <div>
+                                <strong>toggle-theme</strong>
+                                <p>Fuzzel dmenu lists all Juna palettes. User picks one.</p>
+                            </div>
+                        </div>
+                        <div class="pipeline-arrow">→</div>
+                        <div class="pipeline-step">
+                            <span class="pipeline-num">2</span>
+                            <div>
+                                <strong>nati switch name</strong>
+                                <p>Writes config files to <code>$XDG_RUNTIME_DIR/nati/</code>. Fires all <code>onSwitch</code> hooks.</p>
+                            </div>
+                        </div>
+                        <div class="pipeline-arrow">→</div>
+                        <div class="pipeline-step">
+                            <span class="pipeline-num">3</span>
+                            <div>
+                                <strong>Apps reload live</strong>
+                                <p>Foot (OSC sequences), Neovim (fs_event), Qtile (IPC), btop (USR2), SwayNC (swaync-client -rs).</p>
+                            </div>
+                        </div>
+                        <div class="pipeline-arrow">→</div>
+                        <div class="pipeline-step">
+                            <span class="pipeline-num">4</span>
+                            <div>
+                                <strong>wallrandom</strong>
+                                <p>Picks a random wallpaper from the active palette dir and transitions via awww.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+    );
+}

@@ -1,0 +1,148 @@
+const zx = @import("zx");
+
+pub fn Page(ctx: zx.PageContext) zx.Component {
+    return (
+        <div @allocator={ctx.arena} style="display: contents">
+            <section class="page-hero">
+                <div class="container">
+                    <h1>Qtile</h1>
+                    <p class="page-lead">A Python-powered tiling window manager running on a custom wlroots branch, bringing native Wayland window animations to a highly configurable desktop environment.</p>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container doc-content">
+
+                    <h2>Why Qtile?</h2>
+                    <p>My journey with Qtile started when I was first learning Python. Since Qtile is both written and configured in Python, it felt like a natural choice: I could learn the language while building an environment tailored to the way I work.</p>
+
+                    <p>What began as a window manager configuration quickly became something more. Hours spent experimenting with layouts, writing custom functions, and extending the configuration helped me become comfortable with Python and its standard library. Qtile was also the first open-source project I contributed to, making it an important part of my development as a programmer.</p>
+
+                    <p>I've stuck with the project ever since, continuing to contribute and improve the software I use every day with the help of amazing people I met throughout the journey. These dotfiles will remain centered around Qtile until I eventually build my own Wayland compositor — although that's a project for another day.</p>
+
+                    <h2>Key Bindings (Mod = Super)</h2>
+                    <p>My setup runs on a custom animations-wlroots branch of Qtile, which introduces native, compositor-level window animations directly into its Wayland implementation.</p>
+
+                    <p>The result is a smoother desktop experience with fluid window transitions, native Wayland input handling, and the security and architectural advantages of a modern Wayland-based environment.</p>
+
+                    <p>This branch is experimental and has not been merged upstream. Expect occasional bugs, instability, and potential regressions. Use it at your own risk.</p>
+
+                    <h2>Key Bindings (Mod = Super)</h2>
+                    <p>The configuration is built around the Programmer's Dvorak (DVP) keyboard layout. Vim-inspired navigation makes window management consistent and intuitive, while <code>Shift + Alt</code> switches between installed keyboard layouts. A standard US layout is also available for guests and anyone unfamiliar with DVP.</p>
+
+                    <div class="reload-table-wrap">
+                        <table class="stack-table">
+                            <thead>
+                                <tr><th>Category</th><th>Key Combo</th><th>Action</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr class="group-row"><td colspan="3">Navigation &amp; Windows</td></tr>
+                                <tr><td><strong>Focus</strong></td><td><kbd>Mod + h/j/k/l</kbd></td><td>Navigate between windows in all four directions</td></tr>
+                                <tr><td><strong>Move</strong></td><td><kbd>Mod + Shift + h/j/k/l</kbd></td><td>Reposition windows within the layout</td></tr>
+                                <tr><td><strong>Resize</strong></td><td><kbd>Mod + Ctrl + j/k</kbd></td><td>Shrink or expand the focused window</td></tr>
+                                <tr><td><strong>Layout</strong></td><td><kbd>Mod + z</kbd></td><td>Cycle between available layouts</td></tr>
+                                <tr><td><strong>Fullscreen</strong></td><td><kbd>Mod + f</kbd></td><td>Toggle fullscreen</td></tr>
+                                <tr><td><strong>Floating</strong></td><td><kbd>Mod + Shift + space</kbd></td><td>Toggle floating mode for the focused window</td></tr>
+                                <tr><td><strong>Kill</strong></td><td><kbd>Mod + Shift + q</kbd></td><td>Close focused window</td></tr>
+
+                                <tr class="group-row"><td colspan="3">Applications & Launchers</td></tr>
+                                <tr><td><strong>Terminal</strong></td><td><kbd>Mod + Return</kbd></td><td>Launch terminal (footclient)</td></tr>
+                                <tr><td><strong>Launcher</strong></td><td><kbd>Mod + d</kbd></td><td>Fuzzel application launcher</td></tr>
+                                <tr><td><strong>Browser</strong></td><td><kbd>Mod + b</kbd></td><td>Librewolf browser</td></tr>
+                                <tr><td><strong>Editor</strong></td><td><kbd>Mod + c</kbd></td><td>Neovim editor</td></tr>
+                                <tr><td><strong>Files</strong></td><td><kbd>Mod + e</kbd></td><td>Thunar file manager</td></tr>
+                                <tr><td><strong>Notifications</strong></td><td><kbd>Mod + Tab</kbd></td><td>Notification center (swaync)</td></tr>
+
+                                <tr class="group-row"><td colspan="3">Scripts &amp; Utilities</td></tr>
+                                <tr><td><strong>Sessionizer</strong></td><td><kbd>Mod + t</kbd></td><td>Fuzzy tmux-sessionizer</td></tr>
+                                <tr><td><strong>Theme</strong></td><td><kbd>Mod + Ctrl + t</kbd></td><td>Toggle color theme</td></tr>
+                                <tr><td><strong>Wallpaper</strong></td><td><kbd>Mod + w</kbd></td><td>Random wallpaper (wallrandom)</td></tr>
+                                <tr><td><strong>Notes</strong></td><td><kbd>Mod + Shift + n</kbd></td><td>Rofi notes script</td></tr>
+                                <tr><td><strong>Screenshot</strong></td><td><kbd>Mod + Shift + s</kbd></td><td>Flameshot capture to clipboard</td></tr>
+
+                                <tr class="group-row"><td colspan="3">Scratchpads &amp; Media</td></tr>
+                                <tr><td><strong>Scratchpads</strong></td><td><kbd>Mod + y/r/s/a</kbd></td><td>Vesktop / Telegram / Music / Terminal dropdowns</td></tr>
+                                <tr><td><strong>Audio/Brg</strong></td><td><kbd>XF86Audio*</kbd> / <kbd>XF86MonBrightness*</kbd></td><td>Volume, mute, brightness controls</td></tr>
+                                <tr><td><strong>MPD</strong></td><td><kbd>Mod + p</kbd> / <kbd>Mod + Shift + &gt;/&lt;</kbd></td><td>MPD toggle / next / prev track</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2>Groups & Workspaces</h2>
+                    <p>The workspace system uses ten numbered groups (1–0) alongside a dedicated scratchpad for applications that should remain accessible without occupying a permanent workspace.</p>
+
+                    <p>Application matching rules automatically assign frequently used applications to their designated groups, keeping the desktop organized and reducing the need for manual window management.</p>
+                    <ul>
+                        <li>Browsers (Librewolf, Brave, Firefox, Vivaldi) → group 2</li>
+                        <li>Obsidian → group 4</li>
+                        <li>Discord → group 9</li>
+                        <li>Steam → group 0</li>
+                    </ul>
+
+                    <p>The scratchpad provides quick access to dropdown instances of terminal clients and music controls, including rmpc, without interrupting the current workspace.</p>
+
+                    <h2>Bar & Widgets</h2>
+                    <p>The status bar uses a Powerline-inspired design with colors synchronized to the active system theme. Rather than maintaining a separate color configuration, it dynamically imports its palette from <code>$XDG_RUNTIME_DIR/nati/theme.py</code> through <code>theme_loader.py</code>.</p>
+
+                    <p>Theme changes are handled automatically: when toggle-theme is executed, Nati triggers <code>qtile cmd-obj -o cmd -f reload_config</code>, allowing Qtile to reload its configuration and update the bar's appearance without restarting the session.</p>
+
+                    <h2>Autostart</h2>
+                    <p>The session initializes its essential services and background utilities automatically. This keeps the desktop ready to use immediately after login while avoiding unnecessary manual setup.</p>
+
+                    <div class="reload-table-wrap">
+                        <table class="stack-table">
+                            <thead>
+                                <tr>
+                                    <th>Service / Command</th>
+                                    <th>Purpose</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>systemctl --user import-environment</code></td>
+                                    <td>Import Wayland environment variables into the user session</td>
+                                </tr>
+                                <tr>
+                                    <td><code>foot --server</code></td>
+                                    <td>Start the terminal server for instant footclient connections</td>
+                                </tr>
+                                <tr>
+                                    <td><code>awww-daemon &amp; wallrandom</code></td>
+                                    <td>Start the animated wallpaper daemon and themed wallpaper picker</td>
+                                </tr>
+                                <tr>
+                                    <td><code>swaync</code></td>
+                                    <td>Launch the notification daemon</td>
+                                </tr>
+                                <tr>
+                                    <td><code>blueman-applet</code></td>
+                                    <td>Provide Bluetooth system tray integration</td>
+                                </tr>
+                                <tr>
+                                    <td><code>udiskie</code></td>
+                                    <td>Automatically mount removable media</td>
+                                </tr>
+                                <tr>
+                                    <td><code>flameshot</code></td>
+                                    <td>Initialize the screenshot utility</td>
+                                </tr>
+                                <tr>
+                                    <td><code>mpDris2 &amp; mpd-notify</code></td>
+                                    <td>Provide MPD media controls and track notifications</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2>Layouts</h2>
+                    <p>The configuration currently focuses on two layouts, each serving a distinct purpose.</p>
+                    <ul>
+                        <li><strong>MonadTall</strong> — primary tiling, clean vertical stacking</li>
+                        <li><strong>Max</strong> — fullscreen for video, presentations</li>
+                    </ul>
+
+                </div>
+            </section>
+        </div>
+    );
+}

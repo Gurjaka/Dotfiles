@@ -1,0 +1,100 @@
+const zx = @import("zx");
+const builtin = @import("builtin");
+const is_debug = builtin.mode == .debug;
+
+pub fn Page(ctx: zx.PageContext) zx.Component {
+    return (
+        <div @allocator={ctx.arena}>
+            <div class="dashboard-shell">
+                <header class="dashboard-welcome">
+                    <p class="eyebrow">PERSONAL SYSTEM NOTES</p>
+                    <h1>Welcome to my dotfiles.</h1>
+                    <p>A practical look at how I set up NixOS across my machines.</p>
+                </header>
+
+                <section class="dashboard-feature" aria-labelledby="desktop-title">
+                    <div class="feature-copy">
+                        <div class="feature-topline">
+                            <span class="status-dot" aria-hidden="true"></span>
+                            <span>MAIN DESKTOP</span>
+                        </div>
+                        <h2 id="desktop-title">big-hat</h2>
+                        <p>My daily desktop, running NixOS and Qtile (fork) on Wayland.</p>
+                        <div class="system-facts">
+                            <span>AMD graphics</span>
+                            <span>CachyOS kernel</span>
+                            <span>Qtile</span>
+                        </div>
+                        <a class="text-link" href={if (is_debug) ("/overview") else ("/overview.html")}>See the system overview <span aria-hidden="true">→</span></a>
+                    </div>
+                    <img class="feature-image" src="/assets/qtile_base.png" alt="Qtile desktop running on Wayland" />
+                </section>
+
+                <section class="dashboard-section" aria-labelledby="machines-title">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">MACHINES</p>
+                            <h2 id="machines-title">One setup, three hosts</h2>
+                        </div>
+                        <a class="text-link" href={if (is_debug) ("/overview") else ("/overview.html")}>Full overview <span aria-hidden="true">→</span></a>
+                    </div>
+                    <div class="machine-grid">
+                        <article class="machine-card machine-card-featured">
+                            <span class="machine-type">DESKTOP</span>
+                            <h3>big-hat</h3>
+                            <p>Qtile, Wayland, and an AMD GPU.</p>
+                        </article>
+                        <article class="machine-card">
+                            <span class="machine-type">LAPTOP</span>
+                            <h3>solaire</h3>
+                            <p>The same tools, set up for a laptop.</p>
+                        </article>
+                        <article class="machine-card">
+                            <span class="machine-type">HOME SERVER</span>
+                            <h3>griggs</h3>
+                            <p>Runs the services I use at home and hosts this site.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="dashboard-section" aria-labelledby="browse-title">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">BROWSE</p>
+                            <h2 id="browse-title">Explore the setup</h2>
+                        </div>
+                    </div>
+                    <div class="topic-grid">
+                        <a class="topic-card" href={if (is_debug) ("/installation") else ("/installation.html")}>
+                            <span class="topic-index">01</span><span><strong>Installation</strong><small>Set up a host from a minimal NixOS install.</small></span><span class="topic-arrow" aria-hidden="true">→</span>
+                        </a>
+                        <a class="topic-card" href={if (is_debug) ("/nix") else ("/nix.html")}>
+                            <span class="topic-index">02</span><span><strong>Nix & flakes</strong><small>See how the configuration is organized.</small></span><span class="topic-arrow" aria-hidden="true">→</span>
+                        </a>
+                        <a class="topic-card" href={if (is_debug) ("/qtile") else ("/qtile.html")}>
+                            <span class="topic-index">03</span><span><strong>Qtile</strong><small>Window management, groups, and key bindings.</small></span><span class="topic-arrow" aria-hidden="true">→</span>
+                        </a>
+                        <a class="topic-card" href={if (is_debug) ("/neovim") else ("/neovim.html")}>
+                            <span class="topic-index">04</span><span><strong>Neovim</strong><small>Editor packaging and configuration.</small></span><span class="topic-arrow" aria-hidden="true">→</span>
+                        </a>
+                        <a class="topic-card" href={if (is_debug) ("/terminal") else ("/terminal.html")}>
+                            <span class="topic-index">05</span><span><strong>Terminal</strong><small>Foot, shell tools, and command-line apps.</small></span><span class="topic-arrow" aria-hidden="true">→</span>
+                        </a>
+                        <a class="topic-card" href={if (is_debug) ("/theming") else ("/theming.html")}>
+                            <span class="topic-index">06</span><span><strong>Theming</strong><small>How colors are shared across applications.</small></span><span class="topic-arrow" aria-hidden="true">→</span>
+                        </a>
+                    </div>
+                </section>
+
+                <section class="dashboard-bottom">
+                    <div>
+                        <p class="eyebrow">START HERE</p>
+                        <h2>New to this configuration?</h2>
+                        <p>The installation notes walk through adding a host and applying the configuration.</p>
+                    </div>
+                    <a class="button button-dark" href={if (is_debug) ("/installation") else ("/installation.html")}>Read the installation guide <span aria-hidden="true">→</span></a>
+                </section>
+            </div>
+        </div>
+    );
+}

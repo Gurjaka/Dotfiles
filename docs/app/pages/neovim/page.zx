@@ -1,0 +1,129 @@
+const zx = @import("zx");
+
+const watcher =
+  \\local w = vim.uv.new_fs_event()
+  \\
+  \\w:start(theme_file, {}, function(err, _, events)
+  \\  if events.rename then
+  \\    vim.schedule(function()
+  \\      local name = read_theme_file()
+  \\      if name ~= "" then
+  \\        apply_colorscheme(name)
+  \\      end
+  \\    end)
+  \\  end
+  \\end)
+;
+
+pub fn Page(ctx: zx.PageContext) zx.Component {
+    return (
+        <div @allocator={ctx.arena} style="display: contents">
+            <section class="page-hero">
+                <div class="container">
+                    <h1>Neovim</h1>
+                    <p class="page-lead">A declaratively packaged Neovim environment built with mnw, featuring live theme synchronization, preconfigured language servers, and a reproducible development toolchain.</p>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container doc-content">
+
+                    <h2>Packaging: mnw</h2>
+                    <p>The configuration uses <a href="https://github.com/spitulax/mnw" target="_blank" rel="noopener">mnw</a> to package Neovim and its entire ecosystem into a single Nix derivation.</p>
+                    <p>Rather than relying on a traditional plugin manager or downloading dependencies at runtime, mnw bundles Neovim, plugins, Treesitter grammars, and the Lua/VimL configuration into a self-contained environment.</p>
+                    <p>This approach provides several advantages:</p>
+                    <ul>
+                        <li><strong>Reproducibility</strong> — the same configuration and plugin versions are available across machines.</li>
+                        <li><strong>Declarative dependencies</strong> — plugins, language servers, and other tools are managed through Nix.</li>
+                        <li><strong>No runtime synchronization</strong> — no manual <code>:PackerSync</code> or plugin installation is required.</li>
+                        <li><strong>Isolated configuration</strong> — no dependency on mutable <code>~/.local/share/nvim</code> plugin directories.</li>
+                        <li><strong>Reliable deployments</strong> — configuration changes are built and validated before becoming part of the system.</li>
+                    </ul>
+                    <p>The result is a self-contained <code>nvim</code> environment that behaves consistently across rebuilds and machines.</p>
+
+                    <h2>Live Theme Synchronization</h2>
+                    <p>Neovim integrates directly with the system-wide theme manager. Instead of maintaining an independent colorscheme configuration, it watches <code>~/.local/theme/.theme_name_nvim</code> for filesystem changes.</p>
+                    <p>This is implemented using Neovim's <code>vim.uv.new_fs_event()</code> API. When <code>toggle-theme</code> switches the system palette, it atomically replaces the theme file. Neovim detects the resulting <code>rename</code> event, reads the updated theme name, and applies the corresponding colorscheme immediately.</p>
+                    <p>No restart, manual reload, or additional IPC mechanism is required.</p>
+
+                    <h3>Filesystem Watcher</h3>
+                    <p>The following is a simplified representation of the Lua watcher:</p>
+                    <div class="code-block">
+                        <pre><code class="language-lua">{watcher}</code></pre>
+                    </div>
+                    <p>The filesystem callback runs outside Neovim's normal event-loop context, so <code>vim.schedule()</code> is used to safely execute the colorscheme update on the main editor thread.</p>
+                    <p>A manual override is also available through <code>:ReloadTheme</code>, which re-reads the theme file and applies the current colorscheme on demand.</p>
+
+                    <h3>Atomic Theme Updates</h3>
+                    <p>Theme changes use an atomic file replacement:</p>
+                    <div class="code-block">
+                        <pre><code>mv -f tmp "$file"</code></pre>
+                    </div>
+                    <p>The temporary file is fully written before being moved into place. This prevents Neovim from reading a partially written theme name and ensures filesystem notifications correspond to a completed replacement.</p>
+                    <div class="callout callout-tip">
+                        <strong>Why atomic renames?</strong>
+                        <p>Writing directly to the watched file could trigger a filesystem event before the write is complete. Replacing it atomically ensures Neovim reads the complete theme value rather than an intermediate state.</p>
+                    </div>
+
+                    <h2>Build-time Theme Validation</h2>
+                    <p>Theme compatibility is checked during Nix evaluation rather than being deferred until runtime.</p>
+                    <p>When Juna provides a palette name, the configuration verifies that a corresponding Neovim colorscheme is available in the mnw closure. If a matching colorscheme cannot be found, a <code>lib.warn</code> is emitted during evaluation.</p>
+                    <p>This makes missing theme dependencies visible during <code>nixos-rebuild</code>, instead of allowing an invalid theme selection to fail silently when switching palettes.</p>
+                    <p>The goal is to catch configuration inconsistencies as early as possible and keep runtime theme switching predictable.</p>
+
+                    <h2>LSP Development Tooling</h2>
+                    <p>The editor comes with a preconfigured language-server environment. Language servers and supporting tools are bundled through mnw and nixpkgs, keeping the development environment declarative and reproducible.</p>
+
+                    <h3>Configured Language Servers</h3>
+                    <div class="reload-table-wrap">
+                        <table class="stack-table">
+                            <thead>
+                                <tr>
+                                    <th>Language</th>
+                                    <th>Language Server / Tooling</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Nix</strong></td>
+                                    <td><code>nil</code>, <code>nixpkgs-fmt</code></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Lua</strong></td>
+                                    <td><code>lua-language-server</code></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Python</strong></td>
+                                    <td><code>pyright</code></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Bash</strong></td>
+                                    <td><code>bash-language-server</code></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Zig</strong></td>
+                                    <td><code>zls</code></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Rust</strong></td>
+                                    <td><code>rust-analyzer</code></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>TypeScript / JavaScript</strong></td>
+                                    <td><code>typescript-language-server</code></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>CSS / Tailwind</strong></td>
+                                    <td><code>tailwindcss-language-server</code></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>This provides language intelligence out of the box, including diagnostics, code completion, navigation, and other LSP-powered editor features.</p>
+                    <p>With language servers and supporting tools managed by Nix, there's no need to manually install or maintain separate development dependencies.</p>
+
+                </div>
+            </section>
+        </div>
+    );
+}

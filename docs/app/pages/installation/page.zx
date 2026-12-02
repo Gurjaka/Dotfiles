@@ -1,0 +1,97 @@
+const zx = @import("zx");
+
+const clone =
+  \\git clone https://codeberg.org/Gurjaka/Dotfiles.git ~/dotfiles
+  \\cd ~/dotfiles
+;
+
+const host_spec =
+  \\hostSpec = rec {
+  \\  hostname = "host";
+  \\  username = "yourname";
+  \\  homePath = "/home/${username}";
+  \\  flakePath = "${homePath}/dotfiles"; # Or any other location
+  \\
+  \\  font = "JetBrainsMono Nerd Font"; # Or any other
+  \\
+  \\  userEmail = "you@example.com";
+  \\  userGit = "git username";
+  \\
+  \\  shell = pkgs.fish; # or pkgs.bash
+  \\  colorscheme = "nord";
+  \\  junaAllThemes = import "${inputs.juna}/themes" {pkgs = inputs.nixpkgs.legacyPackages."x86_64-linux";};
+  \\  wrapLib = inputs.nati.lib.wrappers;
+  \\};
+;
+
+const apply =
+  \\# Standard
+  \\sudo nixos-rebuild switch --flake .#your-hostname
+  \\# Or via nh
+  \\nix run nixpkgs#nh -- os switch .
+;
+
+pub fn Page(ctx: zx.PageContext) zx.Component {
+    return (
+        <div @allocator={ctx.arena} style="display: contents">
+            <section class="page-hero">
+                <div class="container">
+                    <h1>Installation</h1>
+                    <p class="page-lead">From bare NixOS to a fully themed, single-rebuild dotfiles setup.</p>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container doc-content">
+
+                    <h2>Step 0 — Base NixOS</h2>
+                    <p>Install a minimal NixOS system following the <a href="https://nixos.org/manual/nixos/stable/index.html#ch-installation" target="_blank" rel="noopener">official guide</a>. Once you're rebooted into the system, continue below.</p>
+
+                    <h2>Step 1 — Clone the repository</h2>
+                    <div class="code-block">
+                        <pre><code class="language-bash">{clone}</code></pre>
+                    </div>
+
+                    <h2>Step 2 — Define a host</h2>
+                    <p>Create <code>modules/hosts/{"<"}hostname{">"}/</code> containing:</p>
+                    <ul>
+                        <li><code>hardware-configuration.nix</code> — your machine's auto-generated hardware config</li>
+                        <li><code>default.nix</code> — registers <code>nixosConfigurations.{"<"}hostname{">"}</code>; see <a href="https://codeberg.org/Gurjaka/dotfiles/src/branch/main/modules/hosts/big-hat/default.nix" target="_blank" rel="noopener">big-hat/default.nix</a> as a reference</li>
+                        <li><code>configuration.nix</code> — users, packages, and <code>duke.importFrom</code> feature list</li>
+                    </ul>
+                    <div class="callout callout-tip">
+                        <strong>Tip:</strong> Run <code>git add .</code> before rebuilding — Nix flakes only see Git-tracked files.
+                    </div>
+
+                    <h2>Step 3 — Host specs</h2>
+                    <p>In your <code>default.nix</code>, fill in <code>hostSpec</code>:</p>
+                    <div class="code-block">
+                        <pre><code class="language-nix">{host_spec}</code></pre>
+                    </div>
+
+                    <h2>Step 4 — Apply</h2>
+                    <div class="code-block">
+                        <pre><code class="language-bash">{apply}</code></pre>
+                    </div>
+
+                    <h2>Step 5 — Secrets (agenix)</h2>
+                    <p>If your host uses agenix secrets (Telegram token, SSH keys, etc.), ensure the host's SSH public key is in <code>secrets/secrets.nix</code> <a href="https://codeberg.org/Gurjaka/dotfiles/src/branch/main/modules/hosts/big-hat/secrets">(big-hat/secrets/)</a> before rekeying:</p>
+                    <div class="code-block">
+                        <pre><code>agenix rekey</code></pre>
+                    </div>
+
+                    <h2>Step 6 — Verify</h2>
+                    <ul>
+                        <li>Theme applied (default: Nord) — run <code>toggle-theme</code> to switch</li>
+                        <li>Qtile running with custom bar and wlroots animations</li>
+                        <li>Foot terminal hot-reloads colors on theme switch</li>
+                        <li>Fish/Bash shell initialised with all aliases</li>
+                        <li>SwayNC notification daemon active</li>
+                        <li>Neovim opens with correct LSPs and live theme reloading</li>
+                    </ul>
+
+                </div>
+            </section>
+        </div>
+    );
+}

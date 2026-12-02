@@ -1,0 +1,14 @@
+const zx = @import("zx");
+
+pub fn Page(ctx: zx.PageContext) zx.Component {
+    return (
+        <div @allocator={ctx.arena}>
+            <section class="page-hero">
+                <div class="container">
+                    <h1>Blog</h1>
+                    <p class="page-lead">Will be added later.</p>
+                </div>
+            </section>
+        </div>
+    );
+}

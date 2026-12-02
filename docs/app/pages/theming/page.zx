@@ -1,0 +1,129 @@
+const zx = @import("zx");
+
+const nati_app =
+  \\{
+  \\  pkgs,
+  \\  lib,
+  \\  ...
+  \\}: {
+  \\  programs.nati.apps.foot = {
+  \\    enable = true;
+  \\
+  \\    # Wrapper that adds runtime config flags
+  \\    wrapper = pkgs: wrapLib:
+  \\      wrapLib.wrapThemed {
+  \\        name = "foot";
+  \\        pkg = pkgs.foot;
+  \\        bin = "foot";
+  \\        configFile = "foot.ini";
+  \\      };
+  \\
+  \\    # Config template evaluated against the active palette
+  \\    templates = palette: {
+  \\      "foot.ini" = {
+  \\        content = lib.generators.toINI {} {
+  \\          colors-dark = {
+  \\            foreground = palette.base05;
+  \\            background = palette.base00;
+  \\            # ...
+  \\          };
+  \\        };
+  \\      };
+  \\    };
+  \\
+  \\    # Script executed automatically on theme switch
+  \\    onSwitch = ''
+  \\      # Shell script to reload colors in running instances
+  \\    '';
+  \\  };
+  \\}
+;
+
+pub fn Page(ctx: zx.PageContext) zx.Component {
+    return (
+        <div @allocator={ctx.arena} style="display: contents">
+            <section class="page-hero">
+                <div class="container">
+                    <h1>Dynamic Theming</h1>
+                    <p class="page-lead">Nati + Juna: enjoy instant theme switching without rebuilding your system or home-manager generations.</p>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container doc-content">
+
+                    <h2>Why Nati?</h2>
+                    <p>Traditional NixOS theming means editing <code>flake.nix</code> and waiting for <code>nixos-rebuild</code>. Nati eliminates this entirely:</p>
+                    <ul>
+                        <li><strong>Instant switching</strong> — milliseconds, not tens of seconds</li>
+                        <li><strong>No rebuild</strong> — runtime only, no store writes</li>
+                        <li><strong>Declarative</strong> — configured via native NixOS module (<code>inputs.nati.nixosModules.default</code>)</li>
+                        <li><strong>Live per-app reloading</strong> — IPC, signals, fs-events, OSC sequences</li>
+                    </ul>
+
+                    <p><a href="https://nati.gurjaka.dev/">Documentation ↗</a> · <a href="https://codeberg.org/Gurjaka/nati">Source ↗</a></p>
+
+                    <h2>Switching Themes</h2>
+                    <div class="code-block">
+                        <pre><code>toggle-theme   # interactive Fuzzel picker → nati switch $THEME</code></pre>
+                    </div>
+                    <p>Or bind it in Qtile to a key combo. What happens under the hood:</p>
+                    <ol>
+                        <li>Fuzzel dmenu lists all available Juna palettes</li>
+                        <li><code>nati switch $THEME</code> writes config files to <code>$XDG_RUNTIME_DIR/nati/</code></li>
+                        <li>All registered <code>onSwitch</code> hooks fire simultaneously</li>
+                        <li><code>wallrandom</code> transitions the wallpaper via awww</li>
+                        <li>A desktop notification confirms the switch</li>
+                    </ol>
+
+                    <div class="demo-gif">
+                        <img src="/assets/theme_switch.gif" alt="Live theme-switching demo" loading="lazy" />
+                    </div>
+
+                    <h2>Live Reload Per Application</h2>
+                    <div class="reload-table-wrap">
+                        <table class="stack-table">
+                            <thead>
+                                <tr><th>Application</th><th>Mechanism</th><th>Detail</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>Neovim</strong></td><td><code>vim.uv.new_fs_event()</code></td><td>Watches <code>~/.local/theme/.theme_name_nvim</code>; atomic rename triggers immediate colorscheme reload. Supports manual <code>:ReloadTheme</code>.</td></tr>
+                                <tr><td><strong>Foot</strong></td><td>OSC escape sequences</td><td>Writes <code>\033]10;…</code> sequences directly to active <code>/dev/pts/*</code> of all running Foot instances (server + clients).</td></tr>
+                                <tr><td><strong>Qtile</strong></td><td>IPC config reload</td><td><code>qtile cmd-obj -o cmd -f reload_config</code>. Bar imports colors from <code>$XDG_RUNTIME_DIR/nati/theme.py</code> via <code>theme_loader.py</code>.</td></tr>
+                                <tr><td><strong>SwayNC</strong></td><td>Client IPC</td><td><code>swaync-client -rs</code></td></tr>
+                                <tr><td><strong>btop</strong></td><td><code>SIGUSR2</code></td><td><code>pkill -USR2 btop</code> → reloads <code>--themes-dir $XDG_RUNTIME_DIR/nati/</code></td></tr>
+                                <tr><td><strong>Kitty</strong></td><td><code>SIGUSR1</code></td><td><code>pkill -USR1 kitty</code></td></tr>
+                                <tr><td><strong>Wallpaper</strong></td><td>wallrandom + awww</td><td>Random pick from active palette's wallpaper dir, animated growth transition.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2>App Wrapper Pattern</h2>
+                    <p>Each themeable app lives in <code>wrapped/app.nix</code> and declares a <code>programs.nati.apps.{"<"}name</code> block:</p>
+                    <div class="code-block">
+                        <pre><code class="language-nix">{nati_app}</code></pre>
+                    </div>
+
+                    <h2>Available Palettes</h2>
+                    <div class="palette-chips large">
+                        <span class="chip chip-nord">Nord</span>
+                        <span class="chip chip-everforest">Everforest</span>
+                        <span class="chip chip-kanagawa">Kanagawa</span>
+                        <span class="chip chip-gruvbox">Gruvbox</span>
+                        <span class="chip chip-catppuccin">Catppuccin</span>
+                        <span class="chip chip-rosepine">Rosé Pine</span>
+                        <span class="chip chip-tokyonight">TokyoNight</span>
+                        <span class="chip chip-solarized">Solarized</span>
+                    </div>
+                    <br></br>
+
+                    <p>
+                        Full palette source: <a href="https://codeberg.org/Gurjaka/juna" target="_blank" rel="noopener">Juna palette source ↗</a><br />
+                        Nati docs: <a href="https://nati.gurjaka.dev/" target="_blank" rel="noopener">Nati documentation ↗</a>
+                    </p>
+
+                </div>
+            </section>
+        </div>
+    );
+}

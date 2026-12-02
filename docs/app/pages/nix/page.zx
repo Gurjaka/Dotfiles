@@ -1,0 +1,80 @@
+const zx = @import("zx");
+
+pub fn Page(ctx: zx.PageContext) zx.Component {
+    return (
+        <div @allocator={ctx.arena} style="display: contents">
+            <section class="page-hero">
+                <div class="container">
+                    <h1>Nix & Flakes</h1>
+                    <p class="page-lead">How the whole system is wired together — and why Nix makes it trivial to replicate.</p>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container doc-content">
+
+                    <h2>Why Nix?</h2>
+                    <ul>
+                        <li><strong>Declarative</strong> — the entire system is code. Rebuild it anywhere, identically.</li>
+                        <li><strong>Reproducible</strong> — pinned inputs, locked hashes. No "works on my machine."</li>
+                        <li><strong>Atomic upgrades & rollbacks</strong> — bad update? <code>nixos-rebuild switch --rollback</code> in seconds.</li>
+                        <li><strong>No dependency hell</strong> — packages are isolated; multiple versions coexist cleanly.</li>
+                    </ul>
+
+<h2>Flake Structure</h2>
+<div class="reload-table-wrap">
+    <table class="stack-table">
+        <thead>
+            <tr><th>Attribute</th><th>Contents</th></tr>
+        </thead>
+        <tbody>
+            <tr class="group-row"><td colspan="2"><code>inputs</code></td></tr>
+            <tr><td class="indent"><code>nixpkgs</code>, <code>nati</code>, <code>juna</code>, <code>agenix</code>, <code>mnw</code>, …</td><td>Flake inputs</td></tr>
+            <tr class="group-row"><td colspan="2"><code>outputs</code></td></tr>
+            <tr><td class="indent"><code>nixosConfigurations.big-hat</code></td><td>Desktop</td></tr>
+            <tr><td class="indent"><code>nixosConfigurations.solaire</code></td><td>Laptop</td></tr>
+            <tr><td class="indent"><code>nixosConfigurations.griggs</code></td><td>Home server</td></tr>
+            <tr><td class="indent"><code>nixosModules.*</code></td><td>Generated from the <code>modules/</code> tree</td></tr>
+        </tbody>
+    </table>
+</div>
+<p>Hosts are registered manually. No <code>import-tree</code> magic. <code>duke.importFrom</code> in each host's <code>configuration.nix</code> selectively pulls only the modules that host needs.</p>
+
+                    <h2>No Home Manager — Why It Works</h2>
+                    <p>Home Manager handles user-level config in a separate activation pass. It is also a messy abstraction on top of Nix, which was never meant to touch your home directory in the first place. If everything lives in <code>/nix/store</code>, nothing can break. This repo favors wrappers and NixOS modules instead, with the idea of hiding as little as possible from the user:</p>
+                    <ul>
+                        <li><strong>System packages</strong> — <code>environment.systemPackages</code> or per-user <code>users.users.{"<"}name{">"}.packages</code></li>
+                        <li><strong>Dotfiles / configs</strong> — written to <code>$XDG_RUNTIME_DIR/nati/</code> at runtime by Nati, or baked into wrapper derivations</li>
+                        <li><strong>User services</strong> — <code>systemd.user.services</code> in a NixOS module</li>
+                        <li><strong>Shell init</strong> — <code>programs.fish</code> / <code>programs.bash</code> in NixOS, fully declarative</li>
+                    </ul>
+                    <div class="callout callout-info">
+                        One <code>sudo nixos-rebuild switch</code> provisions everything. No second step, no <code>home-manager switch</code>.
+                    </div>
+
+                    <h2>Program Wrappers (<code>wrapped/</code>)</h2>
+                    <p>Each app that needs runtime config gets a wrapper in <code>wrapped/{"<"}app{">"}.nix</code>. The wrapper uses <code>wrapLib</code> helpers to inject:</p>
+                    <ul>
+                        <li>Config file path (<code>--config $XDG_RUNTIME_DIR/nati/foot.ini</code>)</li>
+                        <li>Theme directory flags (<code>--themes-dir $XDG_RUNTIME_DIR/nati/</code>)</li>
+                        <li>Environment variables and extra arguments</li>
+                    </ul>
+                    <p>The result: the wrapped binary in <code>/run/current-system/sw/bin/</code> always points to the right config, and no config file ever needs to live permanently in <code>$HOME</code>.</p>
+
+                    <h2>Nix for Newcomers</h2>
+                    <p>If you're new to Nix, this repo is a good learning ground because:</p>
+                    <ul>
+                        <li>It avoids layers (no Home Manager, no flake-parts) — there's one place to look for everything</li>
+                        <li>The module pattern is vanilla NixOS — if you understand <code>options</code> and <code>config</code>, you understand this</li>
+                        <li>Each host file is self-documenting: open <code>modules/hosts/big-hat/configuration.nix</code> and you see exactly what that machine runs</li>
+                        <li>Mistakes are safely reversible with <code>nixos-rebuild switch --rollback</code></li>
+                    </ul>
+                    <div class="callout callout-tip">
+                        Start by reading <a href="https://nixos.org/manual/nixos/stable/#ch-configuration" target="_blank" rel="noopener">NixOS module system docs</a>, then trace how <code>duke.importFrom</code> threads modules into a host. That's the whole pattern.
+                    </div>
+
+                </div>
+            </section>
+        </div>
+    );
+}
