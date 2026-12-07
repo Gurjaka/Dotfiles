@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1792507013,
-        "narHash": "sha256-8tKjSQajD3mUND1GaAuaWTcuyUpgcGsh5V+l4ibzC7U=",
+        "lastModified": 1795823210,
+        "narHash": "sha256-yPlK2RCDORlzdflKxIudPZ1fspEGTvHxrdUl54R1mOk=",
         "owner": "ryantm",
         "repo": "agenix",
-        "rev": "5e5b88a0c8e56f291a108c2fe9934054d9745b2e",
+        "rev": "60b6a60f2503f93d131b74c2f7f8600dc6ffbb28",
         "type": "github"
       },
       "original": {
@@ -27,11 +27,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1795655343,
-        "narHash": "sha256-GtEnFlzPM0/WBDF3E/iggCN4cRRfOaJ+kDW71eyy4FI=",
+        "lastModified": 1796626300,
+        "narHash": "sha256-9gLehG6zDSVmPszX+BZCTvOIrLkd9htHNTCQiqBMgPs=",
         "owner": "xddxdd",
         "repo": "nix-cachyos-kernel",
-        "rev": "4a974e2f96527fab5dfd08efb7f04167f66057be",
+        "rev": "f1f1afcb06e6b9bb4cbda17dc00450a29f74af2f",
         "type": "github"
       },
       "original": {
@@ -94,11 +94,11 @@
         "nixpkgs-lib": "nixpkgs-lib"
       },
       "locked": {
-        "lastModified": 1793576659,
-        "narHash": "sha256-V1h85lUaJBQoHFrB2vpXZOE0Ju1MYSnIpsehoVZYlDo=",
+        "lastModified": 1796169493,
+        "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
         "owner": "hercules-ci",
         "repo": "flake-parts",
-        "rev": "ea2630b7470978622c7689a1ff75d2b389175399",
+        "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
         "type": "github"
       },
       "original": {
@@ -115,11 +115,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1786453709,
-        "narHash": "sha256-2t9RjzHZXm0ceXQWf+Puh1ciLYqwnBOxOlsPIY2iXyw=",
+        "lastModified": 1796477391,
+        "narHash": "sha256-UVeK3KB00xN78ID6n4ZJqV1u/49cHTI0Hq9Tw+Zkh8c=",
         "ref": "refs/heads/main",
-        "rev": "ec14e3a9b8736c76291b46d8da94675f6886e903",
-        "revCount": 87,
+        "rev": "fdcd234d866eff554aec934b89ccc131dae6fbc4",
+        "revCount": 88,
         "type": "git",
         "url": "https://codeberg.org/juna-lab/juna"
       },
@@ -211,11 +211,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1795620331,
-        "narHash": "sha256-t0Gmwt43VUwjLIUbWHLi7A7AaJdDE31DQXm3ced5Cho=",
+        "lastModified": 1796525482,
+        "narHash": "sha256-tBU01U4strQiZdyREKbHyNpVVuzfDZ3+eaUkja+A3mI=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "d0ebba32700368b01024c35658574de85793c52e",
+        "rev": "e155c0251757310b6e327168e99feb40543989e1",
         "type": "github"
       },
       "original": {
@@ -227,11 +227,11 @@
     },
     "nixpkgs-lib": {
       "locked": {
-        "lastModified": 1793504054,
-        "narHash": "sha256-ThkfL3D/FhCiZFc9+3BtxwuMmpuK+/bGtXCSo1+yVew=",
+        "lastModified": 1795928076,
+        "narHash": "sha256-2/n+aJ69nHqhMh3//zNOzohEu5bI29vtIhtXQ6Cns3M=",
         "owner": "nix-community",
         "repo": "nixpkgs.lib",
-        "rev": "7851ba61fd862b277cb6a9cef37394bc18bb94e4",
+        "rev": "052e13f3a0d2defdd6ac5024c21fc127d1da09ee",
         "type": "github"
       },
       "original": {
@@ -242,11 +242,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1795234589,
-        "narHash": "sha256-f/VVvxf5RsQgWVhUtefoca5ktVg0DA2bnkMOcmSnozo=",
+        "lastModified": 1796087880,
+        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "2786a2a72088ecf32aea5b3ec52099e6a7cff78f",
+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
         "type": "github"
       },
       "original": {
@@ -259,11 +259,11 @@
     "parfait": {
       "flake": false,
       "locked": {
-        "lastModified": 1795665636,
-        "narHash": "sha256-vXPOdKE+YrO2xRzJuWESUFKjMtp2flcES7apYcuE2Bk=",
+        "lastModified": 1796311235,
+        "narHash": "sha256-eUrFt/6vVD14Iy4suJGit5XnawXQCAt+emn5n18h+IY=",
         "owner": "reizumii",
         "repo": "parfait",
-        "rev": "2e5dda11692e35a2e5b5642f502442ef97f9a598",
+        "rev": "9b3dcadc1af4a3618847e957513d11e1ad5d8021",
         "type": "github"
       },
       "original": {
@@ -295,11 +295,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795550691,
-        "narHash": "sha256-NxSAtB2lkXbzCXbhrnr9GvE5fHQVhSL2fDP9uwynfuI=",
+        "lastModified": 1796675042,
+        "narHash": "sha256-dVFLk1oAbfR9A9lcvkGXBXRjpdwuPcQJrVSzywd9By0=",
         "ref": "refs/heads/animations-wlroots",
-        "rev": "35344ae2efd4e450aa65923f9617bccaaeddc899",
-        "revCount": 6451,
+        "rev": "b5efd16efc1816d02ab0cd1642aa008190bac4a9",
+        "revCount": 6460,
         "type": "git",
         "url": "https://codeberg.org/gurjaka/qtile"
       },
