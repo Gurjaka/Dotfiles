@@ -17,7 +17,7 @@ const host_spec =
   \\  userEmail = "you@example.com";
   \\  userGit = "git username";
   \\
-  \\  shell = pkgs.fish; # or pkgs.bash
+  \\  shell = "fish"
   \\  colorscheme = "nord";
   \\  junaAllThemes = import "${inputs.juna}/themes" {pkgs = inputs.nixpkgs.legacyPackages."x86_64-linux";};
   \\  wrapLib = inputs.nati.lib.wrappers;
