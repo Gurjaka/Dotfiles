@@ -4,12 +4,13 @@
   username,
   junaAllThemes,
   font,
+  colorscheme,
   ...
 }: {
   programs.nati = {
     enable = true;
     user = username;
-    colorscheme = "nord";
+    colorscheme = colorscheme;
     themes =
       lib.mapAttrs (
         _: theme:
