@@ -62,6 +62,7 @@
       set -g status-right "#[fg=colour6] #{b:pane_current_path} #[fg=colour7]│#[fg=colour5] #S "
       set -g status-left-length 0
       set -g status-right-length 100
+      set -g window-status-current-style none
 
       # Inactive windows: dim, no decoration
       set -g window-status-format "#[fg=colour6] #I #[fg=colour7]#W "

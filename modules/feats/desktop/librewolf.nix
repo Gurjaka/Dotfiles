@@ -14,11 +14,15 @@
     )}
   '';
 
+  DownloadDir = "${homePath}/downloads";
+
   prefs = {
     "browser.startup.homepage" = "https://dash.gurjaka.dev";
     "browser.startup.page" = 1;
     "browser.newtabpage.enabled" = true;
     "browser.newtab.url" = "https://dash.gurjaka.dev";
+    "browser.download.folderList" = 2;
+    "browser.download.dir" = DownloadDir;
     "privacy.resistFingerprinting" = false;
     "webgl.disabled" = false;
     "layers.acceleration.force-enabled" = true;
@@ -60,7 +64,8 @@
 
   policies = {
     BlockAboutConfig = true;
-    DefaultDownloadDirectory = "${homePath}/downloads";
+    DefaultDownloadDirectory = DownloadDir;
+    Downloaddirectory = DownloadDir;
     ExtensionSettings = with builtins; let
       extension = shortId: uuid: {
         name = uuid;
