@@ -6,6 +6,9 @@
 
 ### <samp>Welcome to my NixOS Dotfiles repository! Here, you'll find my personal configuration files for NixOS, tailored to create an efficient and productive development environment.</samp>
 
+> [!WARNING]
+> Main development happens on [Codeberg](https://codeberg.org/Gurjaka/dotfiles). There is a read-only mirror on [GitHub](https://github.com/Gurjaka/Dotfiles).
+
 ---
 
 <p align="center">

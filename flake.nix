@@ -1,5 +1,5 @@
 {
-  description = "Gurjaka's NixOS/Home-Manager playground";
+  description = "Gurjaka's NixOS playground";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
