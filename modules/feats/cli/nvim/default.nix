@@ -2,7 +2,6 @@
   inputs,
   pkgs,
   lib,
-  homePath,
   colorscheme,
   junaAllThemes,
   ...
@@ -31,7 +30,9 @@
         nvimThemes)}
     }
 
-    local theme_file = "${homePath}/.local/theme/.theme_name_nvim"
+    local runtime_dir = vim.env.XDG_RUNTIME_DIR or ("/run/user/" .. tostring(vim.fn.getuid()))
+    local state_dir = runtime_dir .. "/nati-state"
+    local theme_file = state_dir .. "/.theme_name_nvim"
     vim.g.current_theme = vim.g.current_theme or "${colorscheme}"
 
     function _G.ThemeSwitcher.reload(force)
@@ -76,8 +77,7 @@
         _G.ThemeSwitcher.fs_event = nil
       end
 
-      local dir = "${homePath}/.local/theme"
-      vim.fn.mkdir(dir, "p")
+      vim.fn.mkdir(state_dir, "p")
       if vim.fn.filereadable(theme_file) == 0 then
         local init_f = io.open(theme_file, "w")
         if init_f then

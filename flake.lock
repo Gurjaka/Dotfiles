@@ -174,11 +174,11 @@
         "zls-overlay": "zls-overlay_2"
       },
       "locked": {
-        "lastModified": 1792520922,
-        "narHash": "sha256-S2G/96grrIVqyMHtlmR02BStCi1FlJT5WoSf1p6sOEU=",
+        "lastModified": 1797023217,
+        "narHash": "sha256-XNk03NkjKcQ/1UdO0XANy1jpS2q3y19MgtvQ/Z720dU=",
         "ref": "refs/heads/main",
-        "rev": "44d471220fc65799f6ea7fe1a7b8547fb6839bc2",
-        "revCount": 17,
+        "rev": "d391757aed78aced86a0d9cf0c70700f77bb5825",
+        "revCount": 23,
         "type": "git",
         "url": "https://codeberg.org/gurjaka/nati"
       },

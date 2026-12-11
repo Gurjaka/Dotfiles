@@ -41,10 +41,10 @@ in
 
     ${inputs.nati.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/nati switch "$selected"
 
-    mkdir -p "${homePath}/.local/theme"
-    tmp_nvim="${homePath}/.local/theme/.theme_name_nvim.tmp.$$"
+    mkdir -p "$XDG_RUNTIME_DIR/nati-state"
+    tmp_nvim="$XDG_RUNTIME_DIR/nati-state/.theme_name_nvim.tmp.$$"
     echo "$selected" > "$tmp_nvim"
-    mv -f "$tmp_nvim" "${homePath}/.local/theme/.theme_name_nvim" || true
+    mv -f "$tmp_nvim" "$XDG_RUNTIME_DIR/nati-state/.theme_name_nvim" || true
 
     wallrandom "$selected" || true
 
